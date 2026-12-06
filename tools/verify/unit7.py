@@ -21,10 +21,10 @@ def half(x):
 res = {}
 
 # ---------- explore ----------
-def arjun(m):            # spend half, then $2 -> $4 left
+def arjun(m):            # spend half, then 2,000 riel -> 4,000 riel left
     h = half(m)
-    return None if h is None else h - 2
-assert unique([m for m in range(1, 1000) if arjun(m) == 4], 'arjun') == 12
+    return None if h is None else h - 2000
+assert unique([m for m in range(1, 100000) if arjun(m) == 4000], 'arjun') == 12000
 
 def double_swap(w, c):   # W doubles C, then C doubles W
     if c > w: return None
@@ -34,13 +34,13 @@ def double_swap(w, c):   # W doubles C, then C doubles W
     return w, c
 ex = unique([(w, 40 - w) for w in range(0, 41) if double_swap(w, 40 - w) == (20, 20)], 'stickers')
 assert ex == (25, 15), ex
-print('explore: Arjun $12, Wei Ming 25, Chloe 15  OK')
+print('explore: Kan 12,000 riel, Dara 25, Sophea 15  OK')
 
-# ---------- a: spend half, then $6, $15 left ----------
+# ---------- a: spend half, then 6,000 riel, 15,000 riel left ----------
 def qa(m):
     h = half(m)
-    return None if h is None else h - 6
-res['t20/a'] = [unique([m for m in range(1, 2000) if qa(m) == 15], 'a')]
+    return None if h is None else h - 6000
+res['t20/a'] = [unique([m for m in range(1, 200000) if qa(m) == 15000], 'a')]
 
 # ---------- b: x3, -7, /4 gives 5 ----------
 res['t20/b'] = [unique([x for x in range(-100, 1000) if Fr(3 * x - 7, 4) == 5], 'b')]

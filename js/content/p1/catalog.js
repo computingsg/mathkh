@@ -1,4 +1,4 @@
-// Year 1 course map. The topic list follows the structure of the source workbook (topics only);
+// Grade 1 course map. The topic list follows the structure of the source workbook (topics only);
 // all questions, stories and art in this site are original and set in Cambodia.
 // Topic ids carry a "p1" prefix so they never clash with other levels (progress is stored by id).
 export const PARTS = [
@@ -29,7 +29,7 @@ export const UNITS = [
     topics: [
       { id: 'p1t09', n: 9, title: 'How Adding Works' },
       { id: 'p1t10', n: 10, title: 'Making Tens' },
-      { id: 'p1L1', n: 'Life', title: 'Maths in Life: Why Is There No RM3 Coupon?', feature: true },
+      { id: 'p1L1', n: 'Life', title: 'Maths in Life: Why Is There No 300-Riel Note?', feature: true },
     ] },
   { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#f2a516',
     topics: [

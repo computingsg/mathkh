@@ -63,8 +63,8 @@ function setLevel(L) {
   document.querySelector('.brand-text small').textContent = L ? L.label : tr('Grade 1 to 6');
   document.body.dataset.level = L ? L.key : 'all';
 }
-const levelSwitch = () => `<nav class="level-switch" aria-label="${tr('Choose a year')}">${Object.values(LEVELS).map(L =>
-  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}<a href="#/">${tr('All years')}</a></nav>`;
+const levelSwitch = () => `<nav class="level-switch" aria-label="${tr('Choose a grade')}">${Object.values(LEVELS).map(L =>
+  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}<a href="#/">${tr('All grades')}</a></nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
 let routeNo = 0;
@@ -107,7 +107,7 @@ function topicLink(t) {
 }
 
 // A feature page shows its kind in the kicker, so the heading drops a repeated "Maths Story:" prefix (English or Khmer).
-const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation|Kisah Matematik|Matematik dalam Kehidupan|Kaedah|Penyiasatan): /, '');
+const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation|រឿងគណិតវិទ្យា|គណិតវិទ្យាក្នុងជីវិត|វិធីសាស្ត្រ|ការស្រាវជ្រាវ) ?[:៖] ?/, '');
 const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : tr('Topic {0}', t.n) + ': ') + bareTitle(t.title);
 const btnAdults = (style = '') => `<a class="btn alt" href="#/about"${style ? ` style="${style}"` : ''}>${tr('For parents & teachers')}</a>`;
 
@@ -193,7 +193,7 @@ const WHO = {
 function renderTopic(id) {
   const t = TOPICS[id];
   const meta = allTopics.find(x => x.id === id);
-  if (!t || !meta) { main.innerHTML = `<div class="card"><h2>${tr("That page isn't ready yet")}</h2><p><a href="#/">${tr('Back to all years')}</a></p></div>`; return; }
+  if (!t || !meta) { main.innerHTML = `<div class="card"><h2>${tr("That page isn't ready yet")}</h2><p><a href="#/">${tr('Back to all grades')}</a></p></div>`; return; }
   document.title = `${meta.title} · ${SITE}`;
   const u = meta.unit;
   const ready = allTopics.filter(x => x.level === meta.level && TOPICS[x.id]);
@@ -326,7 +326,25 @@ const ABOUT_EN = `
   <p>KH Maths Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition <a href="${MY}" rel="noopener">MY Maths Thinkers</a>. Its Primary 1 to 6 pages were localised for Cambodia and translated into Khmer. Each level's topic sequence follows the contents list of a maths-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Kiri the elephant calf and all maths diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. The Khmer translation was machine-assisted; corrections from Cambodian teachers are very welcome. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
 // ABOUT_KM: the Khmer version of ABOUT_EN (same links and markup), written by the shell translator.
-const ABOUT_KM = ABOUT_EN;
+const ABOUT_KM = `
+  <h1>សម្រាប់មាតាបិតា និងគ្រូ</h1>
+  <p><b>KH Maths Thinkers</b> គឺជាលំហាត់ហ្វឹកហាត់ការគិតបែបគណិតវិទ្យាដោយឥតគិតថ្លៃ និងមានអន្តរកម្ម សម្រាប់សិស្សពី<b>ថ្នាក់ទី 1</b> ដល់<b>ថ្នាក់ទី 6</b> នៅប្រទេសកម្ពុជា។ គេហទំព័រនេះជាភាសាអង់គ្លេស ហើយទំព័រនីមួយៗមានជា<b>ភាសាខ្មែរ</b>ផងដែរ៖ ចុច <b>ខ្មែរ</b> នៅខាងលើ។ សំណួរ និងរឿងទាំងអស់កើតឡើងក្នុងជីវិតប្រចាំថ្ងៃនៅកម្ពុជា ចាប់ពីផ្សារ និងតូបគុយទាវ រហូតដល់បុណ្យចូលឆ្នាំខ្មែរ បុណ្យភ្ជុំបិណ្ឌ បុណ្យអុំទូក អង្គរវត្ត ទន្លេមេគង្គ និងជនបទ។ សិស្សនឹងបានជួបកូនដំរីគិរី និងមិត្តភក្តិបួននាក់៖ ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា។</p>
+  <h3>ហេតុអ្វីបង្កើតគេហទំព័រនេះ</h3>
+  <p>សិស្សបឋមសិក្សានៅកម្ពុជាកំពុងរីកចម្រើនយ៉ាងឆាប់រហ័ស។ ក្នុងការវាយតម្លៃលទ្ធផលសិក្សាថ្នាក់បឋមសិក្សានៅអាស៊ីអាគ្នេយ៍ (<b>SEA-PLM 2024</b>) សិស្សថ្នាក់ទី 5 ចំនួន <b>62%</b> បានឈានដល់កម្រិតសមត្ថភាពខ្ពស់ក្នុងមុខវិជ្ជាគណិតវិទ្យា កើនឡើងពី 39% ក្នុងឆ្នាំ 2019 ប៉ុន្តែសិស្សម្នាក់ក្នុងចំណោមប្រាំនាក់នៅតែស្ថិតក្នុងកម្រិតទាបបំផុត ហើយសិស្សមកពីគ្រួសារក្រីក្របំផុតទទួលបានពិន្ទុទាបជាង 20 ពិន្ទុ (<a href="${SEAPLM_LINK}" rel="noopener">UNICEF កម្ពុជា ថ្ងៃទី 22 ខែធ្នូ ឆ្នាំ 2025</a>)។ ទំព័រទាំងនេះជាការដោះស្រាយបញ្ហាដែលជួយឱ្យយល់ច្បាស់ មិនមែនការទន្ទេញជំហាននោះទេ៖ កុមារវែកញែក គូរគំរូរបារ ទស្សន៍ទាយ ហើយសាកល្បង ធ្វើការថយក្រោយ និងពន្យល់។</p>
+  <h3>របៀបប្រើប្រាស់</h3>
+  <ul>
+    <li><b>តោះស្វែងយល់</b>៖ ឧទាហរណ៍ដោះស្រាយខ្លីមួយ ដែលបង្ហាញម្តងមួយជំហាន ដើម្បីឱ្យកុមារគិតជាមុន មុននឹងឃើញជំហានបន្ទាប់។</li>
+    <li><b>ចងចាំ</b>៖ គំនិតសំខាន់ៗក្នុងប្រយោគពីរបី។</li>
+    <li><b>ហ្វឹកហាត់</b>៖ សំណួរដែលមានកម្រិតពី ★ ដល់ ★★★។ ពេលឆ្លើយខុសលើកទីមួយ កុមារនឹងទទួលបាន<i>តម្រុយ</i> ពេលឆ្លើយខុសលើកទីពីរ នឹងឃើញ<i>ដំណោះស្រាយលម្អិត</i> ហើយកុមារអាចសាកម្តងទៀតបាន។ កុមារក៏អាចចុច "បង្ហាញរបៀបធ្វើ" នៅពេលណាក៏បាន។</li>
+    <li><b>ផ្កាយ</b>៖ ទទួលបានតាមប្រធានបទនីមួយៗ (★★★ សម្រាប់ 90% ឬច្រើនជាងនេះ ដោយចម្លើយត្រូវនៅលើកទីមួយមានតម្លៃច្រើនជាងគេ)។ វឌ្ឍនភាពត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ ដូច្នេះគ្មានទិន្នន័យណាមួយត្រូវបានផ្ញើទៅកន្លែងផ្សេងទេ។</li>
+  </ul>
+  <h3>ភាពស៊ីគ្នាជាមួយកម្មវិធីសិក្សាកម្ពុជា</h3>
+  <p>ប្រធានបទទាំងអស់ផ្អែកលើ<b>កម្មវិធីសិក្សាគណិតវិទ្យារបស់ក្រសួងអប់រំ យុវជន និងកីឡា</b> សម្រាប់ថ្នាក់ទី 1 ដល់ទី 6៖ ចំនួន និងប្រមាណវិធី ប្រភាគ ទសភាគ និងភាគរយ ប្រាក់ (រៀល) រង្វាស់ និងពេលវេលា ធរណីមាត្រ ស្ថិតិ និងលំនាំ និងពិជគណិត។ ទំព័រជាច្រើនជា<b>ការពង្រឹងបន្ថែម</b>៖ ពួកវាប្រើខ្លឹមសាររបស់ថ្នាក់នោះក្នុងបញ្ហាដែលមិនមែនជាលំហាត់ធម្មតា។ ទំព័រខ្លះ<b>លើសពីកម្មវិធីសិក្សាបឋមសិក្សា</b>ដោយចេតនា សម្រាប់សិស្សដែលចង់ដឹងចង់ឃើញ ឧទាហរណ៍ ទសភាគខួប ចំនួនអវិជ្ជមាន មាឌនៃស៊ីឡាំង និងកោណ ការរៀបលំដាប់ គោលការណ៍ទ្រុងព្រាប និងលំហាត់ទ្រនិចនាឡិកា។ ប្រធានបទនីមួយៗមានប្រអប់ "កំណត់សម្គាល់សម្រាប់មាតាបិតា និងគ្រូ" ដែលប្រាប់ថាវាស្ថិតនៅត្រង់ណាក្នុងកម្មវិធីសិក្សា កំហុសដែលកើតមានញឹកញាប់ និងគន្លឹះមួយ។ ផែនទីពេញលេញតាមប្រធានបទនីមួយៗ រួមទាំងចន្លោះខ្វះខាត មាននៅក្នុង <a href="${ALIGN_DOC}" rel="noopener">docs/MOEYS-ALIGNMENT.md</a>។</p>
+  <h3>ការវាយបញ្ចូលចម្លើយ</h3>
+  <p>ប្រអប់ចម្លើយទទួលយកចំនួនគត់ ទសភាគ (<code>0.625</code>) ប្រភាគ (<code>7/4</code>) ចំនួនចម្រុះ (<code>1 3/4</code>) និងចំនួនអវិជ្ជមាន (<code>-5</code>) ដែលវាយដោយលេខធម្មតា ឬលេខខ្មែរ (<code>១២៣</code>)។ ប្រភាគត្រូវតែជា<b>ប្រភាគសម្រួលបំផុត</b>៖ ប្រភាគដែលស្មើគ្នា តែមិនទាន់សម្រួល ដូចជា <code>10/24</code> នឹងទទួលបានការរំលឹកថ្នមៗឱ្យ "សម្រួលវា"។ ខ្នាតដូចជា <code>cm</code>, <code>riel</code>, <code>៛</code> ឬ <code>$</code> មិនត្រូវបានគិតទេ ដូច្នេះចម្លើយដំណើរការដូចគ្នាទាំងភាសាអង់គ្លេស និងភាសាខ្មែរ។</p>
+  <h3>ឥណទាន និងអាជ្ញាប័ណ្ណ</h3>
+  <p>KH Maths Thinkers ត្រូវបានកែសម្រួលពី <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> របស់ ComputingSG ដែលជាគេហទំព័រសិង្ហបុរីសម្រាប់ថ្នាក់បឋមសិក្សាទី 1 ដល់មធ្យមសិក្សាទី 1 តាមរយៈកំណែម៉ាឡេស៊ីរបស់វា <a href="${MY}" rel="noopener">MY Maths Thinkers</a>។ ទំព័រថ្នាក់បឋមសិក្សាទី 1 ដល់ទី 6 ត្រូវបានកែសម្រួលឱ្យស្របនឹងប្រទេសកម្ពុជា និងបកប្រែជាភាសាខ្មែរ។ លំដាប់ប្រធានបទនៃថ្នាក់នីមួយៗធ្វើតាមបញ្ជីមាតិកានៃសៀវភៅលំហាត់ការគិតបែបគណិតវិទ្យាមួយ ប៉ុន្តែគ្មានអត្ថបទ ឬរូបភាពណាមួយពីសៀវភៅទាំងនោះត្រូវបានចម្លងមកទេ។ <b>រូបភាពទិដ្ឋភាពត្រូវបានបង្កើតដោយ AI</b> ចំណែកកូនដំរីគិរី និងដ្យាក្រាមគណិតវិទ្យាទាំងអស់ត្រូវបានសរសេរកូដដោយដៃជា SVG ហើយដ្យាក្រាមនីមួយៗត្រូវបានគូរឱ្យត្រូវនឹងចំនួនក្នុងសំណួររបស់វា។ ការបកប្រែជាភាសាខ្មែរធ្វើឡើងដោយមានជំនួយពីម៉ាស៊ីន៖ យើងស្វាគមន៍យ៉ាងខ្លាំងចំពោះការកែតម្រូវពីលោកគ្រូ អ្នកគ្រូកម្ពុជា។ ខ្លឹមសារ និងរូបភាពត្រូវបានចែករំលែកក្រោមអាជ្ញាប័ណ្ណ <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a> ហើយកូដស្ថិតក្រោមអាជ្ញាប័ណ្ណ MIT។</p>
+  <p class="note">ឃើញកំហុស ឬមានគំនិតថ្មី? សូមប្រាប់យើងតាមរយៈ <a href="${ISSUES}" rel="noopener">ទំព័រគម្រោង GitHub</a>។</p>`;
 function renderAbout() {
   document.title = tr('For Parents & Teachers · KH Maths Thinkers');
   main.innerHTML = `<div class="card about" lang="${isKm ? 'km' : 'en'}">${isKm ? ABOUT_KM : ABOUT_EN}</div>`;

@@ -1,84 +1,86 @@
-# MY Maths Thinkers · Year 1 to Year 6
+# KH Maths Thinkers · Grade 1 to Grade 6
 
-Free, interactive maths-thinking (KBAT) practice for Malaysian pupils from Year 1 to Year 6 (Tahun 1 to 6), built on
-KSSR Mathematics. In English, with a **Bahasa Melayu** toggle on every page.
-**Live site:** https://computingsg.github.io/mathmy/ (the home page lists every year; pick any year and jump straight to any topic)
+Free, interactive maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6 (ថ្នាក់ទី១ ដល់ ថ្នាក់ទី៦), built
+on the MoEYS primary mathematics curriculum. In English, with a full **Khmer** (ភាសាខ្មែរ) toggle on every page.
+**Live site:** https://computingsg.github.io/mathkh/ (once GitHub Pages is enabled; the home page lists every grade)
 
-- 🔍 **Let's Explore** (Jom Teroka): worked examples revealed one step at a time
-- 💡 **Remember** (Ingat): the key ideas in a few sentences
-- ✏️ **Practise** (Latihan): questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
+- 🔍 **Let's Explore**: worked examples revealed one step at a time
+- 💡 **Remember**: the key ideas in a few sentences
+- ✏️ **Practise**: questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
 - ⭐ **Stars** per topic, saved only in the child's browser (localStorage)
 
 ## Why
-Malaysia scored 397 in mathematics in PISA 2025, down 11 points, and academics urged teaching that helps pupils grasp
-"the why behind the how", with strong foundations in the early primary years
-([The Star, 9 Sep 2026](https://www.thestar.com.my/news/nation/2026/09/09/academics-urge-mathematics-reforms-to-improve-pisa-literacy)).
-These pages are higher-order-thinking problem solving that builds that understanding, set in everyday Malaysian life:
-the mamak stall, the pasar malam, Hari Raya open houses, Gawai and Kaamatan, the LRT and the kampung. Pupils meet
-Rimau the tiger cub and four friends: Aisyah, Wei Ming, Arjun and Dayang.
+Cambodia's primary pupils are improving fast: in SEA-PLM 2024, 62% of Grade 5 pupils reached high proficiency in
+mathematics, up from 39% in 2019, but one in five were still at the lowest levels and the poorest pupils scored 20
+points lower ([UNICEF Cambodia, 22 Dec 2025](https://www.unicef.org/cambodia/press-releases/cambodias-primary-schools-show-strong-improvements-learning-outcomes-inequality)).
+These pages are problem solving that builds understanding, set in everyday Cambodian life: the market and the noodle
+stall, riel and dollars, Khmer New Year, Pchum Ben and the Water Festival, Angkor Wat, the Mekong and the Tonle Sap.
+Pupils meet Kiri the elephant calf from Mondulkiri and four friends: Dara (Khmer, Phnom Penh), Safiyah (Cham, Kampong
+Cham), Kan (Bunong, Mondulkiri) and Sophea (Khmer, Siem Reap).
 
 ## Credits
 Adapted from [SG Maths Thinkers](https://github.com/computingsg/mathsg) by ComputingSG (Singapore, Primary 1 to
-Secondary 1): its Primary 1 to 6 pages were localised for Malaysia and translated into Bahasa Melayu. Questions and
-stories are **original**. Each year's topic sequence is modelled on the contents list of a maths-thinking workbook; no
-text or images from those books are reproduced. Scene illustrations are **AI-generated**; Rimau the mascot and all maths
-diagrams are hand-coded SVG drawn to match each question.
+Secondary 1), by way of its Malaysian edition [MY Maths Thinkers](https://github.com/computingsg/mathmy): the Primary 1
+to 6 pages were localised for Cambodia and translated into Khmer (machine-assisted; corrections from Cambodian teachers
+are welcome). Questions and stories are **original**. Each grade's topic sequence is modelled on the contents list of a
+maths-thinking workbook; no text or images from those books are reproduced. Scene illustrations are **AI-generated**;
+Kiri the mascot and all maths diagrams are hand-coded SVG drawn to match each question.
 
 ## Contents
 Routes keep the original level keys (`#/p1` … `#/p6`), and progress is stored by topic id.
 
-| Year | Route | Pages | Questions | Topics include |
+| Grade | Route | Pages | Questions | Topics include |
 |---|---|---|---|---|
-| Year 1 | `#/p1` | 32 | 262 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
-| Year 2 | `#/p2` | 33 | 297 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
-| Year 3 | `#/p3` | 34 | 306 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
-| Year 4 | `#/p4` | 32 | 283 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
-| Year 5 | `#/p5` | 34 | 299 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle |
-| Year 6 | `#/p6` | 29 | 261 | clever calculation, recurring decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
+| Grade 1 | `#/p1` | 32 | 262 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
+| Grade 2 | `#/p2` | 33 | 297 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
+| Grade 3 | `#/p3` | 34 | 306 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
+| Grade 4 | `#/p4` | 32 | 283 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
+| Grade 5 | `#/p5` | 34 | 299 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle |
+| Grade 6 | `#/p6` | 29 | 261 | clever calculation, recurring decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
 
-Each year ends with a Challenge Zone, and has Maths Stories and Maths in Life pages along the way.
+Each grade ends with a Challenge Zone, and has Maths Stories and Maths in Life pages along the way.
 
-**KSSR fit.** The content follows KSSR Mathematics (Semakan 2017) for Years 1 to 6; from 2027 Year 1 follows KP2027.
-Many pages are KBAT enrichment, and some deliberately go beyond primary KSSR (recurring decimals, negative numbers,
-cylinders and cones, the pigeonhole principle, clock-hand problems). Each topic's "Notes for parents & teachers" says
-where it fits; the topic-by-topic map is in [docs/KSSR-ALIGNMENT.md](docs/KSSR-ALIGNMENT.md) (per-unit tables in
-`docs/kssr/`).
+**Curriculum fit.** Topics are mapped to the MoEYS *Basic Education Curriculum: Mathematics* for Grades 1 to 6. Most
+pages are enrichment that stretches the grade's content, and some deliberately go beyond primary (recurring decimals,
+negative numbers, cylinders and cones, the pigeonhole principle, clock-hand problems); several topics sit a grade earlier
+than in Cambodia. Each topic's "Notes for parents & teachers" says where it fits; the map and the gaps are in
+[docs/MOEYS-ALIGNMENT.md](docs/MOEYS-ALIGNMENT.md) (per-unit tables in `docs/moeys/`).
 
 Every unit has an independent verification script in `tools/verify/` that recomputes each answer, by brute force where
-possible, and checks that each puzzle has exactly one solution.
+possible, and checks that each puzzle has exactly one solution. Money moved to riel was re-verified there.
 
-## English and Bahasa Melayu
-The **EN | BM** switch in the top bar saves the choice in `localStorage` (`mmt-lang`) and reloads the page; a link with
-`?lang=ms` (or `?lang=en`) sets it once. `<html lang>` is `en-MY` or `ms`. Answer checking is the same in both
-languages: numbers never change, and the answer parser ignores units such as `RM`, `sen`, `cm`, `jam` and `minit`.
+## English and Khmer
+The **EN | ខ្មែរ** switch in the top bar saves the choice in `localStorage` (`kmt-lang`) and reloads the page; a link with
+`?lang=km` (or `?lang=en`) sets it once. Khmer text uses Kantumruy Pro / Noto Sans Khmer (Google Fonts) with a taller
+line height. Numbers stay in Western digits on the page; children may type Khmer digits (០–៩) and they are accepted.
+Answer checking is the same in both languages: the parser ignores units such as `$`, `riel`, `៛`, `រៀល`, `cm` and `នាទី`.
 
-How the BM text gets to the page:
+How the Khmer text gets to the page:
 
 1. **Site shell** (buttons, headings, feedback, the For Adults page): the dictionary in `js/i18n.js`; `t('English')`
-   returns the BM in BM mode.
-2. **Catalog** (year, part and unit titles, blurbs, topic titles): `i18n/ms/catalog.json`, English → BM, fetched at startup.
-3. **Topic content**: translators write `i18n/ms/<level>-<unitfile>.json` (keys from `node tools/i18n/extract.mjs <unit file>`),
+   returns the Khmer in Khmer mode.
+2. **Catalog** (grade, part and unit titles, blurbs, topic titles): `i18n/km/catalog.json`, English → Khmer.
+3. **Topic content**: translators write `i18n/km/<level>-<unitfile>.json` (keys from `node tools/i18n/extract.mjs <unit file>`),
    then
    ```
-   node tools/i18n/build.mjs --check i18n/ms/p1-unit1.json   # check one file (markup, numbers, missing keys)
-   node tools/i18n/build.mjs                                  # build js/i18n/ms/p1.json … p6.json
+   node tools/i18n/build.mjs --check i18n/km/p1-unit1.json   # check one file (markup, numbers, missing keys)
+   node tools/i18n/build.mjs                                  # build js/i18n/km/p1.json … p6.json
    ```
-   Each built entry is `"<topicId>|<path>": [hash of the English, BM]`. Before a topic is shown in BM mode, the browser
-   fetches that year's file once, walks the topic with `js/walk.js` (the same walker as `tools/i18n/walk.mjs`) and swaps
-   in each string whose English hash still matches. A missing, stale or unreachable translation simply stays in English.
+   Each built entry is `"<topicId>|<path>": [hash of the English, Khmer]`. A missing or stale translation (the English
+   changed since) simply stays in English.
 
 See `LOCALISE.md` for the localisation and translation rules.
 
 ## Develop
-A plain static site, with no build step (only the BM content files are built, see above).
+A plain static site, with no build step (only the Khmer content files are built, see above).
 ```
 python3 -m http.server     # then open http://localhost:8000
 node tests.mjs             # checks every answer key against the site's own checker
-node tools/i18n/test.mjs   # BM layer: walker copies agree, catalog.json complete, built files have valid keys, every t() string has BM
+node tools/i18n/test.mjs   # Khmer layer: walker copies agree, catalog.json complete, built files have valid keys, every t() string has Khmer
 for f in tools/verify/*.py tools/verify/p*/*.py; do python3 $f | tail -1; done   # independent recomputation
 ```
-Content lives in `js/content/unitN.js` (Year 4) and `js/content/p1/` … `js/content/p6/` (the other years); each folder
-has a `catalog.js` course map. SVG drawings (Rimau, the pupils and the maths diagrams) are in `js/art.js` and the unit
+Content lives in `js/content/unitN.js` (Grade 4) and `js/content/p1/` … `js/content/p6/` (the other grades); each folder
+has a `catalog.js` course map. SVG drawings (Kiri, the pupils and the maths diagrams) are in `js/art.js` and the unit
 files; AI illustrations are in `img/p1/` … `img/p6/`. See `AUTHORING.md` before adding content.
 
 ### Question types

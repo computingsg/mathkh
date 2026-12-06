@@ -21,8 +21,8 @@ chk('t20 c', [x for x in range(1, 2000) if x - Fr(3, 8) * x == 150], [240])
 chk('t20 d', [h for h in range(1, 1000) if h + Fr(3, 4) * h == 210], [120])
 chk('t20 e', [c for c in range(1, 1000) if Fr(70, 100) * c - Fr(40, 100) * c == 36], [120])
 chk('t20 f', [x for x in range(1, 1000) if x * Fr(120, 100) * Fr(80, 100) == 48], [50])
-def ravi(x): r = x - x / 4; return r - Fr(2, 3) * r
-chk('t20 g', [x for x in range(1, 1000) if ravi(x) == 15], [60])
+def prou(x): r = x - Fr(x) / 4; return r - Fr(2, 3) * r  # riel
+chk('t20 g', [x for x in range(1, 200000) if prou(x) == 15000], [60000])
 chk('t20 h', [m for m in range(1, 1000) if (Fr(40, 100) * m + 10) == Fr(50, 100) * (m + 10) and (Fr(40, 100) * m).denominator == 1], [50])
 chk('t20 i', [c for c in range(1, 1000) if 100 * Fr(90, 100) == Fr(125, 100) * c], [72])
 # L4

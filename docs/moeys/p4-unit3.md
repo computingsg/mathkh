@@ -1,0 +1,7 @@
+# Grade 4 · Unit 3 (Seeing Shapes) · MoEYS alignment
+
+| topic id | English title | MoEYS grade and strand (or "Enrichment") | fit | note |
+|---|---|---|---|---|
+| t07 | Cutting Up Shapes | Grade 3 Measurement (area of rectangles by counting squares); Grade 6 Measurement (perimeter and area) | Enrichment | Cutting shapes into identical (congruent) pieces is not listed in Grades 1–6. Q3, Q6, Q7 use area of a rectangle as length × breadth, which the curriculum reaches through counting squares (Grade 3) and formally later; Q6 halves a triangle by cut-and-move rather than a formula (triangle area by formula is not listed). |
+| t08 | Finding Angles Smartly | Grade 4 Geometry (right angles, angles in degrees with a protractor); Grade 6 Geometry (angle sum of a triangle) | Enrichment | Angles on a straight line, angles at a point and vertically opposite angles are lower secondary (Grade 7); clock-hand angles are not in the curriculum. Q3, Q9 (triangle angle sum, exterior angle) are Grade 6 and beyond. |
+| L2 | Maths in Life: Beautiful Tessellations | Grade 4 Geometry (angles in degrees, regular shapes); Grade 3–6 Measurement (area) | Enrichment | Uses angles at a point = 360° (Grade 7) and interior angles of regular polygons (given in the text). Q7 (tiles on a 6 m × 4 m floor) is core Grade 4 measurement (m, cm). The Malaysian Peranakan-shophouse banner was removed; the setting is now a Cham grandmother's old house in Kampong Cham with patterned cement tiles. |

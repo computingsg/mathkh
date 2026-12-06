@@ -1,4 +1,4 @@
-// P5 Unit 4 · Logical Thinking — original content, Malaysian context.
+// P5 Unit 4 · Logical Thinking — original content, Cambodian context.
 import * as A from '../../art.js';
 import { T, INK, svg } from './draw.js';
 
@@ -6,7 +6,7 @@ const MIN = ['#0f9d94', '#ff6b5b', '#7b61ff', '#f2a516', '#4aa8ff'];
 
 /* ---------- diagrams ---------- */
 // Phone tree: everyone who knows calls one new person each minute. Shows `mins` minutes.
-function phoneTree(mins = 3, first = 'Mrs Pillai') {
+function phoneTree(mins = 3, first = 'Teacher Bopha') {
   // build nodes: each node {m: minute learned, kids: []}; at each minute every node gets one more child
   const root = { m: 0, kids: [] }; const all = [root];
   for (let m = 1; m <= mins; m++) for (const n of all.slice()) { const c = { m, kids: [] }; n.kids.push(c); all.push(c); }
@@ -87,11 +87,11 @@ const t12 = {
   img: { src: 'img/p5/t12-banner.webp', alt: 'Pupils from the school football club passing on a message to each other by phone' },
   explore: {
     img: { src: 'img/p5/t12-explore.webp', alt: 'A teacher making a phone call in the staff room with a branching phone-tree chart on the wall' },
-    setup: 'The school\'s Sports Day (Sukan Tahunan) has moved because of the monsoon rain! Mrs Pillai must tell <b>30 pupils</b> in her class. Each phone call takes <b>1 minute</b>, and nobody can make two calls at once. What is the <b>shortest</b> time needed for everyone to know?',
+    setup: 'The school\'s Sports Day has moved because of heavy rainy-season storms! Teacher Bopha must tell <b>30 pupils</b> in her class. Each phone call takes <b>1 minute</b>, and nobody can make two calls at once. What is the <b>shortest</b> time needed for everyone to know?',
     steps: [
-      { who: 'chloe', mood: 'think', text: 'If Mrs Pillai calls everyone herself, that takes 30 minutes. Too slow!' },
+      { who: 'chloe', mood: 'think', text: 'If Teacher Bopha calls everyone herself, that takes 30 minutes. Too slow!' },
       { who: 'leo', text: 'Make everyone who already knows <b>help</b>. After each call, both people phone someone new. So the number who know <b>doubles</b> every minute:', art: () => phoneTree(3) },
-      { who: 'arjun', text: 'Including Mrs Pillai, 2 people know after 1 minute, 4 after 2 minutes, 8 after 3 minutes…',
+      { who: 'arjun', text: 'Including Teacher Bopha, 2 people know after 1 minute, 4 after 2 minutes, 8 after 3 minutes…',
         art: () => `<table class="tbl"><thead><tr><th>Minute</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Newly told</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td></tr><tr><th>People who know</th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr><tr><th>Pupils told</th><td>1</td><td>3</td><td>7</td><td>15</td><td class="hl">31</td></tr></tbody></table>` },
       { who: 'weiming', text: 'After 4 minutes only 15 pupils know, but after 5 minutes 31 could know. That is more than 30, so <b>5 minutes</b> is enough!' },
       { who: 'leo', mood: 'think', text: 'The pattern: after n minutes, 1 × 2 × 2 × … (n twos) people know, and that includes the first person. If <b>k</b> people start, k times as many know.' },
@@ -104,11 +104,11 @@ const t12 = {
     { title: 'Many starters, longer rounds', text: 'With k starters, k times as many know after each round. If one round takes 3 minutes, multiply the number of rounds by 3.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Mr Tan starts a phone tree. Each minute, everyone who knows calls one new person. How many <b>other</b> people know after 4 minutes, and after 6 minutes?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Mr Sok starts a phone tree. Each minute, everyone who knows calls one new person. How many <b>other</b> people know after 4 minutes, and after 6 minutes?',
       template: 'After 4 minutes: {0} people &nbsp; After 6 minutes: {1} people', blanks: [{ answer: 15, label: 'after 4 minutes' }, { answer: 63, label: 'after 6 minutes' }],
-      hint: 'Including Mr Tan, the number who know doubles every minute: 2, 4, 8, … Then subtract Mr Tan.',
+      hint: 'Including Mr Sok, the number who know doubles every minute: 2, 4, 8, … Then subtract Mr Sok.',
       solution: ['After 4 minutes: 16 people know, so 16 − 1 = <b>15</b> others.', 'After 6 minutes: 64 people know, so 64 − 1 = <b>63</b> others.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Coach Ravi must tell the <b>50</b> players in the school football club (a co-curricular activity) that training is cancelled. Each call takes 1 minute. What is the shortest time needed?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Coach Visal must tell the <b>50</b> players in the school football club that training is cancelled. Each call takes 1 minute. What is the shortest time needed?',
       template: '{0} minutes', blanks: [{ answer: 6 }],
       hint: 'How many players are told after 5 minutes? After 6 minutes?',
       solution: ['After 5 minutes: 32 − 1 = 31 players told. Not enough.', 'After 6 minutes: 64 − 1 = 63 players could be told, which covers all 50.', 'Shortest time: <b>6 minutes</b>.'] },
@@ -116,15 +116,15 @@ const t12 = {
       options: ['Only the teacher makes calls, one after another.', 'Everyone who knows calls one new person every minute.', 'The teacher calls 2 pupils, and they each call everyone else.'], answer: 1,
       hint: 'In which plan does the number of callers keep growing?',
       solution: 'When <b>everyone who knows</b> keeps calling, the number of callers doubles each minute, so the news spreads fastest.' },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Two teachers, Puan Siti and Mr Lee, share the job of telling <b>60 pupils</b> about a change of venue. Each minute, everyone who knows calls one new person. What is the shortest time needed?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Two teachers, Mrs Channy and Mr Heng, share the job of telling <b>60 pupils</b> about a change of venue. Each minute, everyone who knows calls one new person. What is the shortest time needed?',
       template: '{0} minutes', blanks: [{ answer: 5 }],
       hint: 'With 2 starters, the number who know is 4, 8, 16, 32, 64 after 1, 2, 3, 4, 5 minutes. Remember to take away the 2 teachers.',
       solution: ['People who know: 4, 8, 16, 32, 64 after 1 to 5 minutes.', 'Pupils told after 4 minutes: 32 − 2 = 30. After 5 minutes: 64 − 2 = 62.', '62 ≥ 60, so the shortest time is <b>5 minutes</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Auntie Mei tells her relatives about a family reunion dinner. Each phone call takes <b>3 minutes</b>, and everyone who knows keeps calling new relatives. How long does it take to tell <b>20</b> relatives?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Auntie Ly tells her relatives about the family\'s Chinese New Year reunion dinner. Each phone call takes <b>3 minutes</b>, and everyone who knows keeps calling new relatives. How long does it take to tell <b>20</b> relatives?',
       template: '{0} minutes', blanks: [{ answer: 15 }],
       hint: 'First work out how many rounds of calls are needed. Each round takes 3 minutes.',
       solution: ['Relatives told after 4 rounds: 16 − 1 = 15. After 5 rounds: 32 − 1 = 31.', '5 rounds are needed.', '5 × 3 = <b>15 minutes</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'At Petrosains, a demonstration starts with <b>1</b> cell. Every <b>30 minutes</b>, each cell splits into 2. How long does it take until there are <b>64</b> cells?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'At the science museum, a demonstration starts with <b>1</b> cell. Every <b>30 minutes</b>, each cell splits into 2. How long does it take until there are <b>64</b> cells?',
       template: '{0} hours', blanks: [{ answer: 3 }],
       hint: 'After each split the number doubles: 2, 4, 8, … How many splits make 64?',
       solution: ['1 → 2 → 4 → 8 → 16 → 32 → 64: that is 6 splits.', '6 × 30 minutes = 180 minutes = <b>3 hours</b>.'] },
@@ -132,16 +132,16 @@ const t12 = {
       template: '{0} minutes', blanks: [{ answer: 12 }],
       hint: 'Tablets with the update: 4, 8, 16, 32, 64, 128 after 1 to 6 rounds. Each round takes 2 minutes.',
       solution: ['After 5 rounds: 64 tablets. After 6 rounds: 128 ≥ 100.', '6 rounds × 2 minutes = <b>12 minutes</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: '<b>3</b> volunteers start a gotong-royong beach clean-up group in Port Dickson. Every week, each member brings in <b>1</b> new member. After how many weeks does the group first reach at least <b>500</b> members?',
+    { id: 'h', level: 3, type: 'blanks', prompt: '<b>3</b> volunteers start a beach clean-up group in Kep. Every week, each member brings in <b>1</b> new member. After how many weeks does the group first reach at least <b>500</b> members?',
       template: '{0} weeks', blanks: [{ answer: 8 }],
       hint: 'The group doubles every week: 3, 6, 12, 24, … Keep doubling until you pass 500.',
       solution: ['Members: 3 → 6 → 12 → 24 → 48 → 96 → 192 → 384 → 768.', 'After 7 weeks there are 384 (not enough). After 8 weeks there are 768.', 'Answer: <b>8 weeks</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'In a pond at the Perdana Botanical Garden there is <b>1</b> water lily plant in minute 1. Each minute, <b>every</b> plant grows <b>2</b> new plants. In which minute does the number of plants first reach at least <b>500</b>?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'In a pond in the school garden there is <b>1</b> water lily plant in minute 1. Each minute, <b>every</b> plant grows <b>2</b> new plants. In which minute does the number of plants first reach at least <b>500</b>?',
       template: 'Minute {0}', blanks: [{ answer: 7 }],
       hint: 'Each plant plus its 2 new plants makes 3, so the number of plants triples every minute: 1, 3, 9, …',
       solution: ['Minute 1: 1. Minute 2: 3. Minute 3: 9. Minute 4: 27. Minute 5: 81. Minute 6: 243. Minute 7: 729.', 'The total first reaches 500 in <b>minute 7</b>.'] },
   ],
-  adult: '<b>KSSR link:</b> number patterns and multiplication of whole numbers, within KSSR Mathematics Year 5 (Whole Numbers and Operations). Repeated doubling is a first look at <b>powers of 2</b> (taught formally in secondary school), so the topic is <b>Enrichment (KBAT)</b>.<br><b>Common mistakes:</b> forgetting to subtract the person who started; multiplying minutes by the number of people instead of counting rounds; stopping one round too early.<br><b>Tip:</b> act it out in class. One child "calls" another by tapping their shoulder, and everyone tapped joins in. Children are always surprised how quickly the whole class is reached.',
+  adult: '<b>MoEYS link:</b> number patterns and multiplication of whole numbers are in the MoEYS curriculum (Grades 2 to 5: patterns, Number). Repeated doubling is a first look at <b>powers of 2</b> (not in Grades 1–6; taught in lower secondary), so the topic is <b>Enrichment</b>.<br><b>Common mistakes:</b> forgetting to subtract the person who started; multiplying minutes by the number of people instead of counting rounds; stopping one round too early.<br><b>Tip:</b> act it out in class. One child "calls" another by tapping their shoulder, and everyone tapped joins in. Children are always surprised how quickly the whole class is reached.',
 };
 
 /* ===================== Topic 13: Winning Strategies ===================== */
@@ -150,10 +150,10 @@ const t13 = {
   title: 'Winning Strategies',
   intro: 'Some games can be won <b>every single time</b>, if you know the secret! Learn to work backwards from the end of a game and always stay in control.',
   skills: ['Working backwards', 'Remainders', 'Key positions'],
-  img: { src: 'img/p5/t13-banner.webp', alt: 'A grandfather and grandson playing congkak at a stone table on the ground floor of a block of flats' },
+  img: { src: 'img/p5/t13-banner.webp', alt: 'A grandfather and grandson playing a seed-and-hole board game at a stone table on the ground floor of a block of flats' },
   explore: {
-    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of sweets at a school carnival booth' },
-    setup: 'At the school carnival, Hafiz runs a game stall to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Hafiz always seems to win… what is his secret?',
+    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of sweets at a school fun fair booth' },
+    setup: 'At the school fun fair, Kosal runs a game stall to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Hafiz always seems to win… what is his secret?',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Let\'s work backwards. If it is my turn and there are 1, 2 or 3 sticks left, I take them all and win. But if <b>4</b> are left, whatever I take (1, 2 or 3), my opponent takes the rest. 4 is a <b>losing</b> number for whoever must move!' },
       { who: 'leo', text: 'Here\'s the trick. Whatever your opponent takes, you take enough to make the round add up to <b>4</b>: they take 1, you take 3; they take 2, you take 2; they take 3, you take 1. Each round removes exactly 4 sticks.' },
@@ -189,7 +189,7 @@ const t13 = {
       template: '{0}', blanks: [{ answer: 1 }],
       hint: 'Each round should add up to 7. Find the remainder when 50 is divided by 7.',
       solution: ['50 ÷ 7 = 7 remainder 1.', 'Say <b>1</b> first. Then the winning totals are 8, 15, 22, 29, 36, 43, 50.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'There are two piles of seeds for a congkak game: <b>23</b> and <b>31</b>. Players take turns taking <b>any number</b> of seeds from <b>one</b> pile. Whoever takes the last seed wins. You go first. What should you do?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'There are two piles of seeds for a board game: <b>23</b> and <b>31</b>. Players take turns taking <b>any number</b> of seeds from <b>one</b> pile. Whoever takes the last seed wins. You go first. What should you do?',
       template: 'Take {0} seeds from the pile of {1}.', blanks: [{ answer: 8, label: 'number of seeds' }, { answer: 31, label: 'which pile' }],
       hint: 'Make the two piles equal. Then copy whatever your opponent does, on the other pile.',
       solution: ['Take 31 − 23 = <b>8</b> seeds from the pile of <b>31</b>, leaving 23 and 23.', 'Whatever your opponent takes from one pile, take the same number from the other. You will always take the last seed.'] },
@@ -201,12 +201,12 @@ const t13 = {
       template: '{0} sweets', blanks: [{ answer: 4 }],
       hint: 'Leave your opponent with 1 more than a multiple of 5 every time.',
       solution: ['You want to leave 1, 6, 11, …, 46 sweets (1 more than a multiple of 5).', '50 − 46 = 4, so take <b>4</b> sweets first.', 'Then make each round add up to 5. Your opponent ends up with the last sweet.'] },
-    { id: 'i', level: 3, type: 'mcq', prompt: 'A tiger token starts at the bottom-left corner of a <b>5 × 5</b> board. Players take turns moving it <b>one square</b> up, right, or diagonally up-right. Whoever moves it onto the <b>top-right</b> corner wins. Should you go first or second?',
+    { id: 'i', level: 3, type: 'mcq', prompt: 'An elephant token starts at the bottom-left corner of a <b>5 × 5</b> board. Players take turns moving it <b>one square</b> up, right, or diagonally up-right. Whoever moves it onto the <b>top-right</b> corner wins. Should you go first or second?',
       options: ['Go first.', 'Go second.'], answer: 1,
       hint: 'Count how many steps up and right are left. Work backwards: squares where both counts are even are losing for the player to move.',
       solution: ['From the start, 4 steps up and 4 steps right are left.', 'If both numbers are even, every move makes at least one of them odd, and the other player can always make both even again.', 'The start (4, 4) is "even, even", so the first player is in trouble. <b>Go second</b>.'] },
   ],
-  adult: '<b>KSSR link:</b> division with remainders (KSSR Years 2 to 4) and working backwards. Strategy games are <b>Enrichment (KBAT)</b>; they appear in olympiad papers and develop systematic reasoning (an early taste of game theory).<br><b>Common mistakes:</b> using m instead of m + 1; forgetting the "last one loses" adjustment; trying to "win quickly" instead of keeping control.<br><b>Tip:</b> play the games with real sticks or sweets before revealing the rule. Let children discover the losing positions (4, 8, 12, …) themselves.',
+  adult: '<b>MoEYS link:</b> division with remainders (MoEYS Grade 3, Number) and working backwards. Strategy games are <b>Enrichment</b> (not in the Grades 1–6 curriculum); they appear in olympiad papers and develop systematic reasoning (an early taste of game theory).<br><b>Common mistakes:</b> using m instead of m + 1; forgetting the "last one loses" adjustment; trying to "win quickly" instead of keeping control.<br><b>Tip:</b> play the games with real sticks or sweets before revealing the rule. Let children discover the losing positions (4, 8, 12, …) themselves.',
 };
 
 /* ===================== Topic 14: Number Patterns in Shapes ===================== */
@@ -217,8 +217,7 @@ const t14 = {
   skills: ['Patterns', 'Rules with n', 'Working backwards'],
   img: { src: 'img/p5/t14-banner.webp', alt: 'Pupils building growing patterns of squares with ice-cream sticks' },
   explore: {
-    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of tables at a Hari Raya open house with families seated along both sides' },
-    setup: 'For a Hari Raya open house (rumah terbuka) at the community hall, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
+    setup: 'For a Khmer New Year family gathering at the community hall, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
     steps: [
       { who: 'chloe', text: 'Let me draw 1, 2 and 3 tables and count the seats.', art: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">${tables(1)}${tables(2)}${tables(3)}</div>` },
       { who: 'arjun', text: '1 table: 8 seats. 2 tables: 12 seats. 3 tables: 16 seats. Each extra table adds <b>4</b> seats.',
@@ -240,7 +239,7 @@ const t14 = {
       template: '{0} matchsticks', blanks: [{ answer: 31 }],
       hint: 'The first square needs 4 sticks. Each new square needs only 3 more.',
       solution: ['1 square: 4. Each extra square: +3.', 'Rule: 3 × n + 1.', '10 squares: 3 × 10 + 1 = <b>31</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Using the Hari Raya tables (2 people per side), how many guests can sit at <b>20</b> tables joined in a row?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Using the New Year tables (2 people per side), how many guests can sit at <b>20</b> tables joined in a row?',
       art: tables(3),
       template: '{0} guests', blanks: [{ answer: 84 }],
       hint: 'Seats = 4 × number of tables + 4.',
@@ -269,7 +268,7 @@ const t14 = {
       template: '{0} dots', blanks: [{ answer: 64 }],
       hint: 'L-shapes of 1, 3, 5, 7, … dots build up a square. Which square has 15 dots in its last L?',
       solution: ['The L-shapes are 1, 3, 5, …, 15: that is 8 L-shapes.', 'Together they make an 8 by 8 square.', '8 × 8 = <b>64</b> dots.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A kolam pattern grows like this: figure 1 has 4 diamonds, figure 2 has 7, figure 3 has 10, … How many diamonds are in figure <b>20</b>? Which figure has exactly <b>100</b> diamonds?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A diamond pattern woven into a sedge mat grows like this: figure 1 has 4 diamonds, figure 2 has 7, figure 3 has 10, … How many diamonds are in figure <b>20</b>? Which figure has exactly <b>100</b> diamonds?',
       template: 'Figure 20: {0} diamonds &nbsp; Figure {1} has 100', blanks: [{ answer: 61, label: 'diamonds in figure 20' }, { answer: 33, label: 'figure number' }],
       hint: 'Each figure adds 3. Rule: 3 × n + 1.',
       solution: ['Rule: 3 × n + 1 (check: figure 1 has 3 + 1 = 4 ✓).', 'Figure 20: 3 × 20 + 1 = <b>61</b>.', '3 × n + 1 = 100, so 3 × n = 99 and n = <b>33</b>.'] },
@@ -278,7 +277,7 @@ const t14 = {
       hint: 'Count the horizontal sticks and the vertical sticks separately. A 2 × 2 grid has 3 rows of 2 horizontal sticks and 3 columns of 2 vertical sticks.',
       solution: ['An n × n grid has (n + 1) rows of n horizontal sticks, and (n + 1) columns of n vertical sticks.', '5 × 5 grid: 6 × 5 = 30 horizontal and 30 vertical.', 'Total = <b>60</b> sticks.'] },
   ],
-  adult: '<b>KSSR link:</b> number patterns are within KSSR Mathematics Years 4 and 5 (Whole Numbers and Operations: number patterns). Writing a rule with n is <b>Enrichment (KBAT)</b>: algebraic expressions with letters come in Form 1.<br><b>Common mistakes:</b> multiplying by the figure number without the fixed extra (e.g. 4 × 15 = 60 instead of 64); assuming every pattern adds the same amount (triangle numbers do not).<br><b>Tip:</b> always ask children to explain the rule from the picture, not just from the numbers.',
+  adult: '<b>MoEYS link:</b> repeating and number patterns run through the MoEYS curriculum from Grade 1 (Patterns and Algebra). Writing a rule with a letter such as n meets the Grade 6 content (letters for numbers, substituting); for Grade 5 it is a stretch.<br><b>Common mistakes:</b> multiplying by the figure number without the fixed extra (e.g. 4 × 15 = 60 instead of 64); assuming every pattern adds the same amount (triangle numbers do not).<br><b>Tip:</b> always ask children to explain the rule from the picture, not just from the numbers.',
 };
 
 /* ===================== Maths in Life 2: Find the Odd One Out ===================== */
@@ -289,8 +288,8 @@ const L2 = {
   skills: ['Logical reasoning', 'Splitting into three', 'Fewest steps'],
   img: { src: 'img/p5/l2-banner.webp', alt: 'A shopkeeper and two children checking packets of rice with a two-pan balance' },
   explore: {
-    img: { src: 'img/p5/l2-explore.webp', alt: 'A girl weighing coins on a two-pan balance while a classmate takes notes' },
-    setup: 'Uncle Tan at the kedai runcit (provision shop) has <b>9</b> identical-looking packets of rice. One was not filled properly and is <b>lighter</b>. Using a two-pan balance (no weights), what is the fewest number of weighings that is <b>sure</b> to find it?',
+    img: { src: 'img/p5/l2-explore.webp', alt: 'A girl weighing gold-coloured tokens on a two-pan balance while a classmate takes notes' },
+    setup: 'Uncle Meng at the small grocery shop has <b>9</b> identical-looking packets of rice. One was not filled properly and is <b>lighter</b>. Using a two-pan balance (no weights), what is the fewest number of weighings that is <b>sure</b> to find it?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Put 4 on each side? If one side goes up, the light packet is among those 4… then I need more weighings. Hmm.' },
       { who: 'leo', text: 'A balance has <b>three</b> results: left lighter, right lighter, or level. Use all three! Split the 9 packets into <b>3 groups of 3</b> and weigh two groups.', art: () => scale('A: 3', 'B: 3', 0) },
@@ -303,10 +302,10 @@ const L2 = {
     { title: 'Three results', text: 'A balance can tip left, tip right, or stay level. Split the items into 3 groups so that every result tells you something.' },
     { title: 'Equal pans', text: 'The two groups on the pans must be the same size. The third group can be the same size or a little smaller.' },
     { title: 'Powers of 3', text: '1, 2, 3, 4 weighings can find the odd one among up to 3, 9, 27, 81 items (if you know it is lighter, or heavier).' },
-    { title: 'Real life', text: 'Factories check packets, coins and parts in the same way, saving time with as few checks as possible.' },
+    { title: 'Real life', text: 'Factories check packets, tokens and parts in the same way, saving time with as few checks as possible.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'There are <b>27</b> coins and one is lighter. What is the fewest number of weighings that is sure to find it?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'There are <b>27</b> metal tokens and one is lighter. What is the fewest number of weighings that is sure to find it?',
       template: '{0} weighings', blanks: [{ answer: 3 }],
       hint: '27 = 3 × 3 × 3. Each weighing cuts the suspects to a third.',
       solution: ['27 → 9 → 3 → 1: <b>3 weighings</b>.'] },
@@ -330,20 +329,20 @@ const L2 = {
       template: '{0} weighings', blanks: [{ answer: 4 }],
       hint: '3 weighings handle up to 27; 4 weighings handle up to 81.',
       solution: ['27 &lt; 80 ≤ 81, so <b>4</b> weighings are needed and enough.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'How many coins can be checked with <b>4</b> weighings, at most, if one coin is heavier?',
-      template: '{0} coins', blanks: [{ answer: 81 }],
+    { id: 'g', level: 2, type: 'blanks', prompt: 'How many tokens can be checked with <b>4</b> weighings, at most, if one token is heavier?',
+      template: '{0} tokens', blanks: [{ answer: 81 }],
       hint: 'Heavier or lighter, the method is the same.',
       solution: '3 × 3 × 3 × 3 = <b>81</b>.' },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A jeweller has <b>100</b> beads that look the same, and one is heavier. What is the fewest number of weighings that is sure to find it?',
       template: '{0} weighings', blanks: [{ answer: 5 }],
       hint: '4 weighings handle up to 81 and 5 weighings up to 243.',
       solution: ['81 &lt; 100 ≤ 243, so <b>5</b> weighings.', 'For example: 34 v 34 (32 aside) → up to 34 left → 12 v 12 (10 aside) → up to 12 → 4 v 4 → up to 4 → 2 v 2 (or 1 v 1) → 1 v 1.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Uncle Tan has <b>8</b> packets, one lighter. He says: "I can be sure in 2 weighings." Show how by choosing the first weighing.',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Uncle Meng has <b>8</b> packets, one lighter. He says: "I can be sure in 2 weighings." Show how by choosing the first weighing.',
       template: 'Put {0} packets on each pan for the first weighing.', blanks: [{ answer: 3, size: 'sm' }],
       hint: 'You need at most 3 suspects after the first weighing, whatever happens.',
       solution: ['Put <b>3</b> against 3, leaving 2 aside.', 'If one side is lighter, 3 suspects remain: weigh 1 v 1.', 'If they balance, 2 suspects remain: weigh 1 v 1.', 'Either way, 2 weighings are enough. (2 against 2 would leave 4 aside, which might need 3 weighings.)'] },
   ],
-  adult: '<b>About this page:</b> the "counterfeit coin" puzzle is a classic of logical reasoning, and the same idea is used in quality control. <b>KSSR link:</b> multiplication and division (KSSR Years 4 and 5); the powers of 3 and the "three outcomes" reasoning are <b>Enrichment (KBAT)</b>.<br><b>Discussion:</b> ask why splitting into 2 groups is slower than 3: it throws away the information from the "level" result.',
+  adult: '<b>About this page:</b> the "counterfeit coin" puzzle is a classic of logical reasoning, and the same idea is used in quality control. <b>MoEYS link:</b> multiplication and division (MoEYS Grades 4 and 5, Number); the powers of 3 and the "three outcomes" reasoning are <b>Enrichment</b>.<br><b>Discussion:</b> ask why splitting into 2 groups is slower than 3: it throws away the information from the "level" result.',
 };
 
 export default { p5t12: t12, p5t13: t13, p5t14: t14, p5L2: L2 };

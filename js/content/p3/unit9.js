@@ -1,4 +1,4 @@
-// P3 Unit 9 · Adding Up Cases — original content, Malaysian context.
+// P3 Unit 9 · Adding Up Cases — original content, Cambodian context.
 // Topics: passing the ball (count ways step by step); Maths in Life: the postman's route (every street once, repeat the shortest).
 import { svg, T, INK } from './draw.js';
 
@@ -40,15 +40,15 @@ const t23 = {
   skills: ['Ways after each pass', 'Add the ways from everyone else', 'Watch the rules'],
   img: { src: 'img/p3/t23-banner.webp', alt: 'Pupils pass balls to each other in a school sports hall while a PE teacher with a whistle and clipboard looks on' },
   explore: {
-    setup: 'Wei Ming, Aisyah and Dayang pass a ball in PE. Nobody may keep the ball, so each pass goes to one of the other two. Wei Ming starts. In how many ways can the ball be back with <b>Wei Ming</b> after <b>4</b> passes?',
-    img: { src: 'img/p3/t23-explore.webp', alt: 'Wei Ming, Aisyah and Dayang stand in a triangle on a field passing a red ball, with dotted arrows showing the passes' },
-    art: () => wayTable(['Wei Ming', 'Aisyah', 'Dayang'], [[1, 0, 0], [0, 1, 1], [2, 1, 1], [2, 3, 3], [6, 5, 5]], { label: 'Table of ways: before any pass Wei Ming 1; after pass 1: 0, 1, 1; pass 2: 2, 1, 1; pass 3: 2, 3, 3; pass 4: 6, 5, 5' }),
+    setup: 'Dara, Safiyah and Sophea pass a ball in PE. Nobody may keep the ball, so each pass goes to one of the other two. Dara starts. In how many ways can the ball be back with <b>Dara</b> after <b>4</b> passes?',
+    img: { src: 'img/p3/t23-explore.webp', alt: 'Dara, Safiyah and Sophea stand in a triangle on a field passing a red ball, with dotted arrows showing the passes' },
+    art: () => wayTable(['Dara', 'Safiyah', 'Sophea'], [[1, 0, 0], [0, 1, 1], [2, 1, 1], [2, 3, 3], [6, 5, 5]], { label: 'Table of ways: before any pass Dara 1; after pass 1: 0, 1, 1; pass 2: 2, 1, 1; pass 3: 2, 3, 3; pass 4: 6, 5, 5' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: 'Wei Ming to Aisyah to Dayang to… there are so many paths to list!' },
-      { who: 'leo', mood: 'teach', text: 'Use a table. At the start, the ball is with Wei Ming: 1 way. After pass 1, it\'s with Aisyah (1 way) or Dayang (1 way).' },
-      { who: 'aisyah', text: 'To have the ball after pass 2, it must come from one of the <b>other two</b> people. So Wei Ming gets 1 + 1 = 2 ways.' },
+      { who: 'weiming', mood: 'think', text: 'Dara to Safiyah to Sophea to… there are so many paths to list!' },
+      { who: 'leo', mood: 'teach', text: 'Use a table. At the start, the ball is with Dara: 1 way. After pass 1, it\'s with Safiyah (1 way) or Sophea (1 way).' },
+      { who: 'aisyah', text: 'To have the ball after pass 2, it must come from one of the <b>other two</b> people. So Dara gets 1 + 1 = 2 ways.' },
       { who: 'leo', mood: 'teach', text: 'Each box = the sum of the other boxes in the row above. Keep going to pass 4.' },
-      { who: 'chloe', mood: 'happy', text: 'Pass 4, Wei Ming\'s box: 3 + 3 = <b>6 ways</b>!' },
+      { who: 'chloe', mood: 'happy', text: 'Pass 4, Dara\'s box: 3 + 3 = <b>6 ways</b>!' },
     ],
   },
   keys: [
@@ -58,36 +58,36 @@ const t23 = {
     { title: 'Read the answer', text: 'Look at the right person in the row for the last pass.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Three friends pass a ball; each pass goes to one of the other two. Wei Ming starts. In how many ways is the ball back with Wei Ming after <b>2</b> passes?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Three friends pass a ball; each pass goes to one of the other two. Dara starts. In how many ways is the ball back with Dara after <b>2</b> passes?',
       template: '{0} ways', blanks: [{ answer: 2 }],
-      hint: 'After pass 1 it is with Aisyah or Dayang.', solution: ['WM → A → WM and WM → D → WM: <b>2 ways</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Same three friends. In how many ways is the ball back with Wei Ming after <b>3</b> passes?',
+      hint: 'After pass 1 it is with Safiyah or Sophea.', solution: ['Dara → Safiyah → Dara and Dara → Sophea → Dara: <b>2 ways</b>'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Same three friends. In how many ways is the ball back with Dara after <b>3</b> passes?',
       template: '{0} ways', blanks: [{ answer: 2 }],
-      hint: 'Use the table row for pass 3.', solution: ['Row for pass 3: 2, 3, 3. Wei Ming: <b>2 ways</b>', '(WM → A → D → WM and WM → D → A → WM)'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Same three friends. In how many ways is the ball with <b>Aisyah</b> after <b>3</b> passes?',
+      hint: 'Use the table row for pass 3.', solution: ['Row for pass 3: 2, 3, 3. Dara: <b>2 ways</b>', '(Dara → Safiyah → Sophea → Dara and Dara → Sophea → Safiyah → Dara)'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Same three friends. In how many ways is the ball with <b>Safiyah</b> after <b>3</b> passes?',
       template: '{0} ways', blanks: [{ answer: 3 }],
-      hint: 'Row for pass 3.', solution: ['Row for pass 3: 2, 3, 3. Aisyah: <b>3 ways</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Now <b>four</b> friends pass the ball (each pass goes to one of the other three). Arjun starts. In how many ways is the ball back with Arjun after <b>2</b> passes?',
+      hint: 'Row for pass 3.', solution: ['Row for pass 3: 2, 3, 3. Safiyah: <b>3 ways</b>'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Now <b>four</b> friends pass the ball (each pass goes to one of the other three). Kan starts. In how many ways is the ball back with Kan after <b>2</b> passes?',
       template: '{0} ways', blanks: [{ answer: 3 }],
-      hint: 'After pass 1, 3 people have 1 way each.', solution: ['Pass 1: 0, 1, 1, 1. Pass 2: Arjun = 1 + 1 + 1 = <b>3</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Four friends, Arjun starts. In how many ways is the ball back with Arjun after <b>3</b> passes?',
-      art: wayTable(['Arjun', 'B', 'C', 'D'], [[1, 0, 0, 0], [0, 1, 1, 1], [3, 2, 2, 2], ['?', '', '', '']], { label: 'Table for four friends with the pass 3 box for Arjun marked' }),
+      hint: 'After pass 1, 3 people have 1 way each.', solution: ['Pass 1: 0, 1, 1, 1. Pass 2: Kan = 1 + 1 + 1 = <b>3</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Four friends, Kan starts. In how many ways is the ball back with Kan after <b>3</b> passes?',
+      art: wayTable(['Kan', 'B', 'C', 'D'], [[1, 0, 0, 0], [0, 1, 1, 1], [3, 2, 2, 2], ['?', '', '', '']], { label: 'Table for four friends with the pass 3 box for Kan marked' }),
       template: '{0} ways', blanks: [{ answer: 6 }],
-      hint: 'Add the other three boxes in the pass 2 row.', solution: ['Pass 2: 3, 2, 2, 2.', 'Pass 3, Arjun: 2 + 2 + 2 = <b>6</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Three friends, Wei Ming starts. In how many ways is the ball back with Wei Ming after <b>5</b> passes?',
+      hint: 'Add the other three boxes in the pass 2 row.', solution: ['Pass 2: 3, 2, 2, 2.', 'Pass 3, Kan: 2 + 2 + 2 = <b>6</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Three friends, Dara starts. In how many ways is the ball back with Dara after <b>5</b> passes?',
       template: '{0} ways', blanks: [{ answer: 10 }],
-      hint: 'Continue the table: pass 4 was 6, 5, 5.', solution: ['Pass 5: Wei Ming = 5 + 5 = <b>10</b> (the others: 6 + 5 = 11 each).'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Four friends, Arjun starts. In how many ways is the ball back with Arjun after <b>4</b> passes?',
+      hint: 'Continue the table: pass 4 was 6, 5, 5.', solution: ['Pass 5: Dara = 5 + 5 = <b>10</b> (the others: 6 + 5 = 11 each).'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Four friends, Kan starts. In how many ways is the ball back with Kan after <b>4</b> passes?',
       template: '{0} ways', blanks: [{ answer: 21 }],
-      hint: 'Pass 3 row: 6, 7, 7, 7.', solution: ['Pass 3: Arjun 6, each other 3 + 2 + 2 = 7.', 'Pass 4, Arjun: 7 + 7 + 7 = <b>21</b>'] },
+      hint: 'Pass 3 row: 6, 7, 7, 7.', solution: ['Pass 3: Kan 6, each other 3 + 2 + 2 = 7.', 'Pass 4, Kan: 7 + 7 + 7 = <b>21</b>'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Four friends A, B, C and D. A and B have quarrelled, so they <b>will not pass to each other</b>. A starts. In how many ways is the ball with <b>C</b> after <b>3</b> passes?',
       template: '{0} ways', blanks: [{ answer: 5 }],
       hint: 'A can pass only to C or D. B can pass only to C or D.', solution: ['Pass 1: A 0, B 0, C 1, D 1.', 'Pass 2: A = C + D = 2, B = 2, C = D = 1, D = C = 1.', 'Pass 3, C: A + B + D = 2 + 2 + 1 = <b>5</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A bird flies between four trees: East, South, West and North. Each flight goes to another tree, but <b>not back</b> to the tree it has just left, and it <b>never</b> flies between East and South. Starting at East, in how many ways can it be at North after <b>5</b> flights?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A bird flies between four trees round a pagoda: East, South, West and North. Each flight goes to another tree, but <b>not back</b> to the tree it has just left, and it <b>never</b> flies between East and South. Starting at East, in how many ways can it be at North after <b>5</b> flights?',
       template: '{0} ways', blanks: [{ answer: 3 }],
       hint: 'List carefully: from East it can go only to West or North.', solution: ['The routes are E-W-N-E-W-N, E-W-N-S-W-N and E-N-S-W-E-N.', 'So there are <b>3 ways</b>.'] },
   ],
-  adult: '<b>KSSR link:</b> Enrichment (KBAT): not a KSSR topic; it uses only Year 3 addition. This is the "addition principle" in counting: total ways = sum of the ways through each route. It is a first taste of a powerful idea used in computing (dynamic programming).<br><b>Common mistakes:</b> including the person themselves in the sum; forgetting a rule such as "A and B won\'t pass".<br><b>Tip:</b> check small cases by listing, then trust the table.',
+  adult: '<b>MoEYS link:</b> Enrichment: not in the MoEYS Grades 1–6 curriculum; it uses only Grade 3 addition. This is the "addition principle" in counting: total ways = sum of the ways through each route. It is a first taste of a powerful idea used in computing (dynamic programming).<br><b>Common mistakes:</b> including the person themselves in the sum; forgetting a rule such as "A and B won\'t pass".<br><b>Tip:</b> check small cases by listing, then trust the table.',
 };
 
 // ---------- L4 · Maths in Life: the postman's route ----------
@@ -98,9 +98,9 @@ const L4 = {
   title: 'The Postman\'s Route',
   intro: 'A postman must walk along <b>every</b> street at least once and come back to the post office. Can he do it without walking any street twice? Count the streets meeting at each corner. If every corner has an <b>even</b> number, yes! Each <b>odd</b> corner needs to be joined to another odd corner by walking a street again — choose the <b>shortest</b> way.',
   skills: ['Odd and even corners', 'One-stroke drawings', 'Repeat the shortest streets'],
-  img: { src: 'img/p3/l4-banner.webp', alt: 'A postman in a blue uniform posts a letter into a row of letterboxes outside colourful shophouses, with a red postbox by the road' },
+  art: () => graph(PO, POE, { start: 'P', label: 'A map of five streets around the post office, with the length of each street' }),
   explore: {
-    setup: 'Postman Encik Rahman starts at the post office. He must walk along all five streets on the map (lengths in hundreds of metres) and return to the post office. What is the shortest total distance?',
+    setup: 'Postman Mr Sok starts at the post office. He must walk along all five streets on the map (lengths in hundreds of metres) and return to the post office. What is the shortest total distance?',
     art: () => graph(PO, POE, { start: 'P', odd: true, hl: [4], label: 'A map: post office to A 4, A to B 3, B to C 4, C to the post office 3, and a diagonal A to C 5. Corners A and C are odd and the diagonal is shown dashed, walked twice' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'If he walks round the outside, he misses the diagonal street from A to C.' },
@@ -140,7 +140,7 @@ const L4 = {
       art: graph({ S: [1, 0, 'station', 0, -14], A: [3, 0], B: [3.6, 1.2], C: [2.2, 2.4], D: [0, 3] }, [['S', 'A', 3], ['A', 'B', 2], ['B', 'C', 3], ['C', 'S', 3], ['C', 'D', 4], ['D', 'S', 5]], { start: 'S', odd: true, label: 'A delivery map: station to A 3, A to B 2, B to C 3, C to the station 3, C to D 4, D to the station 5' }),
       template: '{0} km', blanks: [{ answer: 23 }],
       hint: 'Find the two odd corners, then the shortest way between them.', solution: ['Odd corners: the station and C (3 roads each).', 'All roads: 3 + 2 + 3 + 3 + 4 + 5 = 20.', 'Shortest station–C: the direct road, 3. Total: <b>23 km</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A caretaker checks every path in this taman (housing estate) and returns to the gate. Shortest total distance?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A caretaker checks every path in this borey (gated housing estate) and returns to the gate. Shortest total distance?',
       art: graph({ g: [0, 1, 'gate', 0, 22], m: [1, 1], r: [2, 1], R: [2, 0], M: [1, 0], G: [0, 0] }, [['g', 'm', 4], ['m', 'r', 4], ['r', 'R', 3], ['R', 'M', 4], ['M', 'G', 4], ['G', 'g', 3], ['m', 'M', 3]], { start: 'g', odd: true, label: 'Two squares side by side: outer paths of 4 along the top and bottom, 3 on the ends, and a middle path of 3' }),
       template: '{0}', blanks: [{ answer: 28 }],
       hint: 'The odd corners are the two ends of the middle path.', solution: ['All paths: 4 × 4 + 3 × 3 = 25.', 'Odd corners are joined by the middle path, 3.', '25 + 3 = <b>28</b>'] },
@@ -152,7 +152,7 @@ const L4 = {
       template: '{0} strokes', blanks: [{ answer: 2 }],
       hint: 'Each stroke can use up two odd corners.', solution: ['4 odd corners ÷ 2 = <b>2 strokes</b>.'] },
   ],
-  adult: '<b>KSSR link:</b> Enrichment (KBAT): not a KSSR topic; it uses only addition and odd and even numbers (Year 4). These ideas are from graph theory, now used to plan routes for Pos Malaysia workers, rubbish trucks and road sweepers.<br><b>Where the idea comes from:</b> in 1736 Leonhard Euler solved the "Seven Bridges of Königsberg" puzzle using odd and even corners. The route problem is often called the "Chinese postman problem", after the mathematician Kwan Mei-Ko, who studied it in 1960.<br><b>Common mistakes:</b> counting corners where 3 lines meet as even; repeating a long street when a shorter way joins the odd corners.<br><b>Tip:</b> trace shapes with a finger and see where you get stuck.',
+  adult: '<b>MoEYS link:</b> Enrichment: not in the MoEYS Grades 1–6 curriculum; it uses only addition and odd and even numbers (Grade 2). These ideas are from graph theory, now used to plan routes for postal workers, rubbish trucks and road sweepers.<br><b>Where the idea comes from:</b> in 1736 Leonhard Euler solved the "Seven Bridges of Königsberg" puzzle using odd and even corners. The route problem is often called the "Chinese postman problem", after the mathematician Kwan Mei-Ko, who studied it in 1960.<br><b>Common mistakes:</b> counting corners where 3 lines meet as even; repeating a long street when a shorter way joins the odd corners.<br><b>Tip:</b> trace shapes with a finger and see where you get stuck.',
 };
 
 export default { p3t23: t23, p3L4: L4 };

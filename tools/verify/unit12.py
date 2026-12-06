@@ -99,12 +99,12 @@ scores = {sum(t) for t in product([1, 2, 3], repeat=3)}
 assert scores == set(range(3, 10))
 computed['t26/e'] = [len(scores), min_fullest(30, len(scores))]
 
-# f: smallest number of $2 notes in 12 ang baos so that EVERY packing has an ang bao with >= $10 (5 notes)
-assert 10 // 2 == 5
+# f: smallest number of 2,000-riel notes in 12 red envelopes so that EVERY packing has an envelope with >= 10,000 riel (5 notes)
+assert 10000 // 2000 == 5
 f = next(n for n in range(1, 500) if not can_fill(n, 12, 4))
 # cross-check with a smaller full enumeration of the same idea: 3 ang baos, 5 notes needed -> 13
 assert next(n for n in range(1, 40) if all(max(x) >= 5 for x in distributions(n, 3))) == 13 == 3 * 4 + 1
-computed['t26/f'] = [5, f, f * 2]
+computed['t26/f'] = [10000 // 2000, f, f * 2000]   # answer in riel: 49 notes x 2,000 = 98,000
 
 # g: 8 orange, 6 lemon, 5 strawberry
 g_bag = {'O': 8, 'L': 6, 'S': 5}

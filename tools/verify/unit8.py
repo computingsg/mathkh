@@ -95,7 +95,7 @@ def squares(x0, y0, x1, y1):
     return {(i, j) for i in range(min(x0, x1), max(x0, x1)) for j in range(min(y0, y1), max(y0, y1))}
 def perimeter(P):
     return sum(abs(P[k][0] - P[(k + 1) % len(P)][0]) + abs(P[k][1] - P[(k + 1) % len(P)][1]) for k in range(len(P)))
-addr = lambda f, u, b="C": f"{b}-{f:02d}-{u:02d}"   # Malaysian block-floor-unit
+addr = lambda f, u, b="C": f"{b}-{f:02d}-{u:02d}"   # block-floor-unit flat number
 
 # explore: B-05-12 and B-12-05 are different flats on the drawn block (floors 2..12, units 5..12)
 blk = {(f, u) for f in range(2, 13) for u in range(5, 13)}
@@ -110,9 +110,9 @@ B305 = {(f, u) for f in range(2, 9) for u in range(14, 19)}
 f, u = 4, 16; assert (f, u) in B305 and (f + 1, u) in B305
 check('S3', 'a', options['S3']['a'].index(addr(f + 1, u)), f'-> {addr(f + 1, u)}')
 assert len(set(options['S3']['a'])) == 4
-ZOO = {(2, 5): 'Orangutans', (3, 6): 'Tigers', (6, 3): 'Elephants', (5, 1): 'Giraffes', (1, 2): 'Kiosk'}
+ZOO = {(2, 5): 'Gibbons', (3, 6): 'Tigers', (6, 3): 'Elephants', (5, 1): 'Sun bears', (1, 2): 'Kiosk'}
 check('S3', 'b', options['S3']['b'].index(ZOO[(6, 3)]))
-check('S3', 'c', list(next(k for k, v in ZOO.items() if v == 'Giraffes')))
+check('S3', 'c', list(next(k for k, v in ZOO.items() if v == 'Sun bears')))
 SEN = {'Main Gate': (1, 1), 'Bird Park': (1, 6), 'Deer Park': (4, 4), 'Butterfly Park': (6, 6), 'Orchid Garden': (5, 1), 'Hibiscus Garden': (8, 2)}
 pos = SEN['Main Gate']
 for step in [(1, 0)] * 3 + [(0, 1)] * 3: pos = (pos[0] + step[0], pos[1] + step[1])

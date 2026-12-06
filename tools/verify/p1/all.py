@@ -36,7 +36,7 @@ chk('t03 e,f', [[n for n in range(1, 1000) if words(n) == w][0] for w in ['four 
 chk('t03 g', [i for i, n in enumerate([105, 300, 250, 119]) if ' and ' not in words(n)], [1])
 chk('t03 h', [n for n in range(1, 1000) if words(n) == 'five hundred and five'], [505])
 # ---- Unit 2
-chk('t04 explore', sorted({'Wei Ming': 8, 'Aisyah': 10, 'Arjun': 7}.items(), key=lambda kv: -kv[1])[0][0], 'Aisyah')
+chk('t04 explore', sorted({'Dara': 8, 'Safiyah': 10, 'Kan': 7}.items(), key=lambda kv: -kv[1])[0][0], 'Safiyah')
 chk('t04 a', ['red', 'blue', 'green'][[6, 9, 4].index(min(6, 9, 4))], 'green'); chk('t04 b', 9 - 6, 3)
 def order(pairs, people):  # pairs (bigger, smaller): return the full order if it is forced
     outs = [p for p in permutations(people) if all(p.index(a) < p.index(b) for a, b in pairs)]
@@ -52,19 +52,19 @@ chk('t05 d', [m * 3 for m in range(1, 10) if 2 * m == 4][0], 6)
 chk('t05 e', {o[-1] for o in order([('R', 'B'), ('G', 'R')], ['R', 'B', 'G'])}, {'B'})
 chk('t05 f', 2 * 3, 6); chk('t05 g', [p for p in range(1, 20) if p + 2 == 6], [4])
 chk('t05 h', ap['durian'] + ap['pine'], 9); chk('t05 i plate = cup + spoon > cup', True, True)
-chk('t06 explore', (min({'Arjun': 10, 'Wei Ming': 12}, key={'Arjun': 10, 'Wei Ming': 12}.get), max({'Chloe': 3, 'Aisyah': 4}, key={'Chloe': 3, 'Aisyah': 4}.get)), ('Arjun', 'Aisyah'))
-chk('t06 a,b,c', ['Chloe' if 4 < 6 else 'Aisyah', 'tortoise' if 6 > 2 else 'snail', 30 - 27], ['Chloe', 'tortoise', 3])
-t = {'Arjun': 11, 'Chloe': 9, 'Wei Ming': 12, 'Aisyah': 10}
-chk('t06 d', sorted(t, key=t.get)[1], 'Aisyah'); chk('t06 e', 3 * 4, 12); chk('t06 f', 'bus' if 10 < 40 else 'walk', 'bus')
-chk('t06 g', ('Chloe' if 4 / 2 < 9 / 3 else 'Arjun'), 'Chloe'); chk('t06 h', (20 // 2, 20 // 10 + 9), (10, 11))
+chk('t06 explore', (min({'Kan': 10, 'Dara': 12}, key={'Kan': 10, 'Dara': 12}.get), max({'Sophea': 3, 'Safiyah': 4}, key={'Sophea': 3, 'Safiyah': 4}.get)), ('Kan', 'Safiyah'))
+chk('t06 a,b,c', ['Sophea' if 4 < 6 else 'Safiyah', 'tortoise' if 6 > 2 else 'snail', 30 - 27], ['Sophea', 'tortoise', 3])
+t = {'Kan': 11, 'Sophea': 9, 'Dara': 12, 'Safiyah': 10}
+chk('t06 d', sorted(t, key=t.get)[1], 'Safiyah'); chk('t06 e', 3 * 4, 12); chk('t06 f', 'bus' if 10 < 40 else 'walk', 'bus')
+chk('t06 g', ('Sophea' if 4 / 2 < 9 / 3 else 'Kan'), 'Sophea'); chk('t06 h', (20 // 2, 20 // 10 + 9), (10, 11))
 chk('S1 explore', 15 * 10, 150); chk('S1 a,c,d,e', [6 * 10, 8 * 10, 7 * 5, 9 * 10 + 4], [60, 80, 35, 94])
 chk('S1 g,h', [40 * 10, (21 - 15) * 10], [400, 60])
 # time-line puzzles: brute force the shortest schedule with simple rules
 chk('S2 explore', (1 + 8 + 2 + 1 + 1, 1 + max(8, 2 + 1) + 1), (13, 10))
 chk('S2 b', 2 + 1 + 3, 6); chk('S2 c', max(9, 2 + 3), 9); chk('S2 d', 1 + max(4, 1 + 1) + 1, 6)
 chk('S2 e', 3 * ((4 + 1) // 2), 6); chk('S2 f', max(5, 5) + 4, 9); chk('S2 h', 1 + max(10, 8) + 3, 14)
-# 3 pratas, pan of 2, 2 sides each of 1 minute: search minute-by-minute
-def prata(n, cap):
+# 3 pancakes, pan of 2, 2 sides each of 1 minute: search minute-by-minute
+def pancake(n, cap):
     from functools import lru_cache
     @lru_cache(None)
     def go(state):
@@ -78,7 +78,7 @@ def prata(n, cap):
                 best = min(best, 1 + go(tuple(st)))
         return best
     return go(tuple([0] * n))
-chk('S2 g', prata(3, 2), 3)
+chk('S2 g', pancake(3, 2), 3)
 # ---- Unit 3
 ops = {'+': lambda a, b: a + b, '-': lambda a, b: a - b}
 def signs(nums, target):
@@ -115,10 +115,11 @@ def fewest(amount, denoms=(1, 2, 5)):
         for d in denoms:
             if d <= a: best[a] = min(best[a], best[a - d] + 1)
     return best[amount]
-chk('L1 explore', (fewest(3), max(fewest(a) for a in range(1, 11))), (2, 3))
-chk('L1 a', 5 + 2 + 1, 8); chk('L1 b', fewest(7), 2); chk('L1 c', 5 - 4, 1); chk('L1 d', fewest(9), 3)
-chk('L1 e', len([(a, b) for a in range(6) for b in range(3) if a + 2 * b == 5]), 3); chk('L1 f', 2 * 5 + 3 * 2, 16)
-chk('L1 g', len({sum(s) for k in range(1, 4) for s in combinations([1, 2, 5], k)}), 7); chk('L1 h', fewest(18), 5)
+R = (100, 200, 500)  # riel notes (Cambodian edition: amounts x100)
+chk('L1 explore', (fewest(300, R), max(fewest(a, R) for a in range(100, 1001, 100))), (2, 3))
+chk('L1 a', 500 + 200 + 100, 800); chk('L1 b', fewest(700, R), 2); chk('L1 c', 500 - 400, 100); chk('L1 d', fewest(900, R), 3)
+chk('L1 e', len([(a, b) for a in range(6) for b in range(3) if 100 * a + 200 * b == 500]), 3); chk('L1 f', 2 * 500 + 3 * 200, 1600)
+chk('L1 g', len({sum(s) for k in range(1, 4) for s in combinations(R, k)}), 7); chk('L1 h', fewest(1800, R), 5)
 # ---- Unit 5
 cube = dict(faces=6, edges=12, corners=8)
 chk('t11 b,c,d,h', [cube['faces'], cube['corners'], cube['edges'], cube['faces'], cube['edges'], cube['corners']], [6, 8, 12, 6, 12, 8])

@@ -1,0 +1,13 @@
+# Grade 6 Unit 3 (Seeing Shapes): MoEYS alignment
+
+| topic id | English title | MoEYS grade and strand (or "Enrichment") | fit | note |
+|---|---|---|---|---|
+| p6t07 | Clever Circle Perimeters I | Grade 5 Geometry (circle parts: centre, radius, diameter, circumference); Grade 6 Geometry (angle sum of a triangle 180°) | Enrichment | Grade 5 only names the circumference. Working it out with π (3.14 or 22/7) and finding the perimeter of semicircles, quarter circles and composite shapes is lower secondary in Cambodia. |
+| p6t08 | Clever Circle Perimeters II | Grade 5 Geometry (circles); Grade 3/6 perimeter | Enrichment | Circumference with π is beyond primary. Rope-round-a-bundle and rolling-path problems need the "turns add up to 360°" idea, which is not in the Grades 1-6 curriculum. |
+| p6t09 | Clever Circle Areas I | Grade 6 Measurement (perimeter and area of straight-sided shapes) | Enrichment | The area of a circle (π × r × r) is listed as not in Grades 1-6. Composite area with squares and rectangles is Grade 6. |
+| p6t10 | Clever Circle Areas II | Grade 5 Number (ratio notation); Grade 6 Measurement (area) | Enrichment | Circle and sector area are beyond primary. Area scaling (square the ratio of radii) builds on Grade 5 ratio but goes past it. |
+| p6t11 | Surface Area of Cylinders and Cones | Grade 6 Geometry (models and nets of prisms, cones, pyramids, cylinders) | Partly | Recognising the nets is Grade 6 (question c). Calculating the surface area of cylinders and cones is beyond primary (lower secondary). |
+| p6t12 | Volume of Cylinders and Cones | Grade 6 Measurement (volume with unit cubes, 1 l = 1,000 cm³) | Enrichment | The volume of cylinders and cones is listed as not in Grades 1-6. Litre and cm³/m³ conversions are Grade 6; questions d and h (one third of 240 ml; ratio 1 : 4) only need Grade 5-6 skills once the rule is given. |
+| p6L1 | Sprinklers on the Rooftop Farm | Grade 6 Measurement (area); Grade 5 Number (fractions in simplest form); Grade 4-5 multiplication | Enrichment | Applies circle and quarter-circle area (beyond primary). Questions c (simplest-form fraction 43/200) and h (litres per week, whole-number multiplication) are core Grade 5-6 skills. Question g (hose round a building) is a classic enrichment problem. |
+
+**Overall:** this unit is almost entirely beyond the MoEYS Grades 1-6 curriculum. The curriculum names the parts of a circle in Grade 5 and covers nets of cylinders and cones in Grade 6. It does not compute circumference, circle area or the surface area and volume of cylinders and cones; Cambodia teaches those in lower secondary (Grades 7-9). Use it as enrichment for strong Grade 6 pupils.

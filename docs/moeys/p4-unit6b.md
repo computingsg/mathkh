@@ -1,0 +1,7 @@
+# Grade 4 · Unit 6 (Part B): Draw a Model — MoEYS alignment
+
+| topic id | English title | MoEYS grade and strand (or "Enrichment") | fit: Core / Partly / Enrichment / Beyond primary | note |
+|---|---|---|---|---|
+| t18 | Matching Quantities | Grade 4 Number (whole numbers, one-place decimals, money) and Measurement (kg, g); Grade 5 decimals to 2 places and money | Partly | Questions 1 to 4 (one extra item matches the extra money) fit Grade 4 problem solving. Prices are in dollars and cents (two decimal places), which MoEYS teaches in Grade 5; Grade 4 only has one-place decimals. Questions 5 to 8 (multiplying a whole purchase, adding three purchases, the sticker swap) are simultaneous equations in disguise: Enrichment. |
+| t19 | Number Patterns with a Common Difference | Grades 1 to 6 Patterns and Algebra (number patterns); Grade 4 Number | Partly | Spotting the common difference and the next terms is Core. The n-th term rule, counting terms and the paired-sum (Gauss) formula are not in the Grades 1 to 6 curriculum: Enrichment. Question 3 uses riel (38,000 riel), inside the Grade 4 range of numbers to 100,000. |
+| S2 | Counting the Independence Day Contingent | Grade 3 and Grade 4 Number (division with remainder, multiples); common multiples are Grade 6 | Enrichment | Question 1 (one remainder) is Core Grade 4. Combining two or three remainder clues (Chinese Remainder Theorem style) is not in the Grades 1 to 6 curriculum; it only needs division with remainder and lists of multiples, but common multiples are formally taught in Grade 6. |

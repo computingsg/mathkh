@@ -121,7 +121,7 @@ chk('t16 e', sorted({t for s in R for c in R for t in R if 2 * s + 2 * c == 38 a
 chk('t16 f', [(s, h) for s in R for h in R if s + h == 11 and s - h == 3], [(7, 4)])
 chk('t16 g', [s for s in R for c in R if 2 * s + 2 * c == 38 and s + 4 * c == 58], [6])
 chk('t16 h', [(t, c, h) for t in R for c in R for h in range(1, 40) if 3 * t == 18 and t * c == 30 and c == h], [(6, 5, 5)])
-chk('t16 i', 3 * (6 * 3 // 2), 27)
+chk('t16 i', 3 * (6 * 3000 // 2), 27000)
 # ---- L3, L4
 chk('L3', [23 * 7, 20 * 7, 18 * 7, 26 * 7, 175 // 7, (24 - 17) * 7, (40 + 10) // 2, (42 + 10) // 2 * 7, 540 // 9, 133 - 12 * 7],
     [161, 140, 126, 182, 25, 49, 25, 182, 60, 49])
@@ -155,9 +155,9 @@ chk('t21', [find(lambda c: 3 * c == 15)[0], 4 * find(lambda r: 5 * r == 20)[0], 
     [5, 16, 5, 20, 24, 40, 4, 18, 13])
 chk('t22 explore', [(w, 4 * w) for w in find(lambda w: 4 * w - w == 9)], [(3, 12)])
 chk('t22', [find(lambda p: 2 * p - p == 3)[0], find(lambda a: 4 * a - a == 15)[0], 5 * find(lambda b: 5 * b - b == 8)[0], 4 * find(lambda b: 3 * b - b == 16)[0],
-            4 * find(lambda c: 4 * c - c == 24)[0], 4 * find(lambda p: 3 * p - p == 4)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
+            4 * find(lambda c: 4 * c - c == 24)[0], 4 * find(lambda p: 3 * p - p == 400, 2000)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
             3 * find(lambda b: 3 * b - (b + 6) == 10)[0]],
-    [3, 5, 10, 32, 32, 8, 40, 3, 24])
+    [3, 5, 10, 32, 32, 800, 40, 3, 24])
 # ---- S3: degrees
 def degs(edges):
     d = {}
@@ -184,7 +184,7 @@ def fwd(n, steps):
     return n
 chk('t23 explore', find(lambda n: fwd(n, ['half', 'half']) == 4), [16])
 chk('t23 a,b,c', [find(lambda n: fwd(n, ['half']) == 9), find(lambda n: fwd(n, ['half', 'half']) == 5), find(lambda n: fwd(n, ['half', 'half']) == 3)], [[18], [20], [12]])
-chk('t23 d', find(lambda n: fwd(n, ['half', -2]) == 5), [14]); chk('t23 e', find(lambda n: n % 2 == 0 and n - (n // 2 + 1) == 6), [14])
+chk('t23 d', find(lambda n: fwd(n, ['half', -200]) == 500, 2000), [1400]); chk('t23 e', find(lambda n: n % 2 == 0 and n - (n // 2 + 1) == 6), [14])
 chk('t23 f', find(lambda n: fwd(n, ['half'] * 3) == 4), [32]); chk('t23 g', find(lambda n: fwd(n, ['half', 'half', 3]) == 10), [28])
 def grandpa(n, k):
     for _ in range(k):

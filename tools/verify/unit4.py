@@ -94,8 +94,8 @@ print('explore t09 sink totals: longest first', queue_total([5,3,1]), 'shortest 
 
 check('t09', 'a', [one_worker({'load':5, 'sweep':10, 'mop':15, 'hang':10}, {'wash': (40, 'load')}, {'hang': ['wash'], 'mop': ['sweep']})])
 check('t09', 'b', [pan_min(4, 2, 2)])
-names = {'Mrs Pillai':6, 'Mr Rahman':2, 'Ms Goh':4}
-opts = ['Mrs Pillai, Ms Goh, Mr Rahman', 'Mr Rahman, Ms Goh, Mrs Pillai', 'Ms Goh, Mr Rahman, Mrs Pillai', 'Mrs Pillai, Mr Rahman, Ms Goh']
+names = {'Mrs Channy':6, 'Mr Sok':2, 'Mrs Lim':4}
+opts = ['Mrs Channy, Mrs Lim, Mr Sok', 'Mr Sok, Mrs Lim, Mrs Channy', 'Mrs Lim, Mr Sok, Mrs Channy', 'Mrs Channy, Mr Sok, Mrs Lim']
 tots = [queue_total([names[x] for x in o.split(', ')]) for o in opts]
 best = min(queue_total(p) for p in permutations(names.values()))
 check('t09', 'c', [i for i, t in enumerate(tots) if t == best][0], f'option totals {tots}, best over all orders {best}')
@@ -150,37 +150,37 @@ def uniq(sols, label):
     return sols[0]
 
 # explore: exactly one liar
-SUS = ['Hafiz', 'Mei Ling', 'Ravi', 'Siti']
+SUS = ['Musa', 'Chenda', 'Rithy', 'Sreymom']
 def stmts(c):
-    h = c == 'Siti'
-    return [h, c != 'Mei Ling', h, c != 'Siti']
-uniq([c for c in SUS if stmts(c).count(False) == 1], 'explore kueh lapis')
+    h = c == 'Sreymom'
+    return [h, c != 'Chenda', h, c != 'Sreymom']
+uniq([c for c in SUS if stmts(c).count(False) == 1], 'explore layer cake')
 
 # a
-P3 = ['Ahmad', 'Xin Yi', 'Priya']; F3 = ['chicken rice', 'laksa', 'satay']
-s = uniq([d for d in (dict(zip(P3, p)) for p in permutations(F3)) if d['Ahmad'] != 'satay' and d['Priya'] == 'laksa'], 't11/a')
-check('t11', 'a', ['Chicken rice', 'Laksa', 'Satay'].index(s['Xin Yi'].capitalize()))
+P3 = ['Ahmad', 'Ly', 'Leakhena']; F3 = ['fried rice', 'kuy teav', 'skewers']
+s = uniq([d for d in (dict(zip(P3, p)) for p in permutations(F3)) if d['Ahmad'] != 'skewers' and d['Leakhena'] == 'kuy teav'], 't11/a')
+check('t11', 'a', ['Fried rice', 'Kuy teav', 'Skewers'].index(s['Ly'].capitalize()))
 # b: exactly one truth
 def bsay(c):
-    k = c == 'Nurul'
-    return [k, not k, c != 'Daniel']
-s = uniq([c for c in ['Kumar', 'Nurul', 'Daniel'] if bsay(c).count(True) == 1], 't11/b')
-check('t11', 'b', ['Kumar', 'Nurul', 'Daniel'].index(s))
+    k = c == 'Mariam'
+    return [k, not k, c != 'Visal']
+s = uniq([c for c in ['Kosal', 'Mariam', 'Visal'] if bsay(c).count(True) == 1], 't11/b')
+check('t11', 'b', ['Kosal', 'Mariam', 'Visal'].index(s))
 # c
-Q = ['Siti', 'Jun Jie', 'Daniel', 'Ravi', 'Nurul']
+Q = ['Sreymom', 'Meng', 'Visal', 'Rithy', 'Mariam']
 sols = []
 for p in permutations(Q):
     pos = {n: i for i, n in enumerate(p)}
-    if pos['Siti'] == 0 and pos['Daniel'] == pos['Jun Jie'] + 1 and pos['Nurul'] == pos['Ravi'] + 1 and pos['Ravi'] != 1: sols.append(p)
+    if pos['Sreymom'] == 0 and pos['Visal'] == pos['Meng'] + 1 and pos['Mariam'] == pos['Rithy'] + 1 and pos['Rithy'] != 1: sols.append(p)
 s = uniq(sols, 't11/c')
-check('t11', 'c', ['Jun Jie', 'Daniel', 'Ravi', 'Nurul'].index(s[2]))
+check('t11', 'c', ['Meng', 'Visal', 'Rithy', 'Mariam'].index(s[2]))
 # d
-P4 = ['Farah', 'Jun Jie', 'Kumar', 'Daniel']; F4 = ['kueh lapis', 'pineapple tarts', 'curry puffs', 'murukku']
-sweet = {'kueh lapis', 'pineapple tarts'}
+P4 = ['Theary', 'Meng', 'Kosal', 'Visal']; F4 = ['layer cake', 'num akor', 'spring rolls', 'chive cakes']
+sweet = {'layer cake', 'num akor'}
 sols = [d for d in (dict(zip(P4, p)) for p in permutations(F4))
-        if d['Farah'] in sweet and d['Daniel'] not in sweet and d['Daniel'] != 'curry puffs' and d['Jun Jie'] not in ('pineapple tarts', 'curry puffs')]
+        if d['Theary'] in sweet and d['Visal'] not in sweet and d['Visal'] != 'spring rolls' and d['Meng'] not in ('num akor', 'spring rolls')]
 s = uniq(sols, 't11/d')
-check('t11', 'd', P4.index([k for k, v in s.items() if v == 'curry puffs'][0]))
+check('t11', 'd', P4.index([k for k, v in s.items() if v == 'spring rolls'][0]))
 # e: code with distinct digits
 def fb(g, c):
     r = sum(a == b for a, b in zip(g, c)); return (r, len(set(g) & set(c)) - r)

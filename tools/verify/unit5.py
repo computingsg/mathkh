@@ -51,16 +51,16 @@ def meets_at_3h(vb):
     tm = run_until([lambda t: 60 - (12 - 3) * t, lambda t: (vb + 3) * t], lambda a, b: b >= a, tmax=20)
     return tm == 3
 res['t14/h'] = [unique([vb for vb in range(4, 40) if meets_at_3h(vb)], 't14h')]
-# i: metres and minutes; current +x. Bottle and Nurul start at 0.
+# i: metres and minutes; current +x. Bottle and Chenda start at 0.
 pad, cur = 6000 // 60, 3000 // 60          # m per minute
-nurul_at_10 = -(pad - cur) * 10; bottle_at_10 = cur * 10
-tt = run_until([lambda t: nurul_at_10 + (pad + cur) * t, lambda t: bottle_at_10 + cur * t], lambda n, b: n >= b, dt=Fr(1, 10))
+chenda_at_10 = -(pad - cur) * 10; bottle_at_10 = cur * 10
+tt = run_until([lambda t: chenda_at_10 + (pad + cur) * t, lambda t: bottle_at_10 + cur * t], lambda n, b: n >= b, dt=Fr(1, 10))
 res['t14/i'] = [tt]
 
 # ---------------- t15: trains; front position f, tail = f - length ----------------
 # a: lamp post at 0; front starts at 0
 res['t15/a'] = [run_until([lambda t: 15 * t], lambda f: f - 135 >= 0)]
-# b: Causeway from 0 to 1040; tail must reach 1040
+# b: long bridge from 0 to 1040; tail must reach 1040
 res['t15/b'] = [run_until([lambda t: 15 * t], lambda f: f - 160 >= 1040)]
 # c: front distance from front-on to tail-off
 c_dist = run_until([lambda t: t], lambda f: f - 25 >= 95, dt=Fr(1))
@@ -81,7 +81,7 @@ res['t15/f'] = list(unique(sol, 't15f'))
 res['t15/g'] = [run_until([lambda t: 16 * t - 140, lambda t: 160 - 14 * t], lambda at, bt: at >= bt)]
 # h: cyclist at 6t, train front at 21t; end when tail passes cyclist
 res['t15/h'] = [run_until([lambda t: 21 * t - 180, lambda t: 6 * t], lambda tail, c: tail >= c)]
-# i: search speed of B. Siti at 14t; B front at 0 moving -vb; tail at 150 - vb t; passes when tail <= Siti
+# i: search speed of B. Sreymom at 14t; B front at 0 moving -vb; tail at 150 - vb t; passes when tail <= Sreymom
 def passes_in_6(vb):
     return run_until([lambda t: 14 * t, lambda t: 150 - vb * t], lambda s, tail: tail <= s, dt=Fr(1, 10), tmax=100) == 6
 res['t15/i'] = [unique([vb for vb in range(1, 60) if passes_in_6(vb)], 't15i')]

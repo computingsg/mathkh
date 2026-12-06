@@ -19,19 +19,19 @@ def adjacent(row, a, b):              # a and b side by side in a straight row
     return abs(row.index(a) - row.index(b)) == 1
 
 # ---------- explore ----------
-sets = list(product(['Chicken rice', 'Nasi lemak', 'Mee goreng'], ['Teh', 'Bandung']))
+sets = list(product(['Chicken rice', 'Fried rice', 'Kuy teav'], ['Iced tea', 'Sugarcane']))
 assert len(sets) == 6
-kids = ['Wei Ming', 'Aisyah', 'Arjun', 'Chloe']
+kids = ['Dara', 'Safiyah', 'Kan', 'Sophea']
 rows = list(permutations(kids))
 assert len(rows) == 24
-assert sum(adjacent(r, 'Aisyah', 'Arjun') for r in rows) == 12
-assert sum(not adjacent(r, 'Wei Ming', 'Chloe') for r in rows) == 12
+assert sum(adjacent(r, 'Safiyah', 'Kan') for r in rows) == 12
+assert sum(not adjacent(r, 'Dara', 'Sophea') for r in rows) == 12
 assert len(list(product(range(3), range(2)))) == 6        # key card: 3 T-shirts x 2 shorts
 
 # ---------- practice ----------
 # a: 5 mains x 3 drinks
-mains = ['Chicken rice', 'Nasi lemak', 'Mee soto', 'Fishball noodles', 'Roti prata']
-drinks = ['Milo', 'Lime juice', 'Soya bean milk']
+mains = ['Chicken rice', 'Fried rice', 'Kuy teav', 'Nom banh chok', 'Num pang']
+drinks = ['Iced coffee', 'Lime juice', 'Soya milk']
 computed['t24/a'] = [len(set(product(mains, drinks)))]
 # b: routes A/B/C then 1/2; options are the strings '5 ways', '6 ways', ...
 trips = list(product('ABC', '12'))

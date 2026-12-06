@@ -1,23 +1,23 @@
-// P3 Unit 12 · Challenge Zone — original content, Malaysian context. Mixed review of the whole P3 (Year 3) course.
+// P3 Unit 12 · Challenge Zone — original content, Cambodian context. Mixed review of the whole P3 (Grade 3) course.
 import * as A from '../../art.js';
 
-// banner (SVG): Rimau and friends under a big clock, shown since the AI banner had the old lion mascot
+// banner (SVG): Kiri and friends under a big clock, shown since the AI banner had the old lion mascot
 const czBanner = () => {
   let clock = `<circle cx="180" cy="62" r="46" fill="#fff" stroke="${A.ink}" stroke-width="4"/><circle cx="180" cy="62" r="3.5" fill="${A.ink}"/>`;
   for (let h = 1; h <= 12; h++) { const a = h * Math.PI / 6; clock += `<text x="${(180 + 35 * Math.sin(a)).toFixed(1)}" y="${(67 - 35 * Math.cos(a)).toFixed(1)}" font-size="12" font-weight="800" text-anchor="middle" font-family="Nunito, sans-serif" fill="${A.ink}">${h}</text>`; }
   clock += `<path d="M180 62 V34 M180 62 L198 70" stroke="${A.ink}" stroke-width="4" stroke-linecap="round"/>`;
-  return A.svg('0 0 360 220', `<rect width="360" height="220" rx="16" fill="#eaf6ff"/><rect y="168" width="360" height="52" fill="#cdeccf"/>${clock}${A.leo({ x: 60, y: 126, s: 0.62, pose: 'point' })}${A.kid('aisyah', { x: 150, y: 140, s: 0.5, mood: 'think' })}${A.kid('weiming', { x: 225, y: 140, s: 0.5 })}${A.kid('chloe', { x: 300, y: 138, s: 0.52, pose: 'cheer' })}`, 'Rimau the tiger cub, Aisyah, Wei Ming and Dayang under a big clock');
+  return A.svg('0 0 360 220', `<rect width="360" height="220" rx="16" fill="#eaf6ff"/><rect y="168" width="360" height="52" fill="#cdeccf"/>${clock}${A.leo({ x: 60, y: 126, s: 0.62, pose: 'point' })}${A.kid('aisyah', { x: 150, y: 140, s: 0.5, mood: 'think' })}${A.kid('weiming', { x: 225, y: 140, s: 0.5 })}${A.kid('chloe', { x: 300, y: 138, s: 0.52, pose: 'cheer' })}`, 'Kiri the elephant calf, Safiyah, Dara and Sophea under a big clock');
 };
 const CZ = {
   id: 'p3CZ',
   title: 'Mixed Challenge Problems',
-  intro: 'You have a full Year 3 toolbox now: decimals and fractions, clever calculation, perimeters and areas, logic tables, meeting and catching up, bar models, working backwards, counting cases and overlapping groups. These problems don\'t tell you which tool to use. Read carefully, choose a strategy, and check your answer.',
+  intro: 'You have a full Grade 3 toolbox now: decimals and fractions, clever calculation, perimeters and areas, logic tables, meeting and catching up, bar models, working backwards, counting cases and overlapping groups. These problems don\'t tell you which tool to use. Read carefully, choose a strategy, and check your answer.',
   skills: ['Choosing a strategy', 'Pairing numbers', 'Checking'],
   art: czBanner,
   explore: {
     title: 'Pair Them Up',
-    setup: 'The old clock at the dewan orang ramai (community hall) in our taman strikes <b>once</b> at 1 o\'clock, <b>twice</b> at 2 o\'clock, and so on, up to <b>12</b> times at 12 o\'clock. How many times does it strike from 1 o\'clock to 12 o\'clock?',
-    img: { src: 'img/p3/cz-explore.webp', alt: 'Aisyah, Wei Ming and Dayang look up at a big round clock on the wall of a community hall; Dayang points at it' },
+    setup: 'The old clock at the community hall in our borey strikes <b>once</b> at 1 o\'clock, <b>twice</b> at 2 o\'clock, and so on, up to <b>12</b> times at 12 o\'clock. How many times does it strike from 1 o\'clock to 12 o\'clock?',
+    img: { src: 'img/p3/cz-explore.webp', alt: 'Safiyah, Dara and Sophea look up at a big round clock on the wall of a community hall; Sophea points at it' },
     steps: [
       { who: 'leo', text: '<b>1. Understand.</b> We need 1 + 2 + 3 + … + 12.' },
       { who: 'aisyah', mood: 'think', text: '<b>2. Plan.</b> Adding one by one is slow. Can we pair numbers up?' },
@@ -36,7 +36,7 @@ const CZ = {
     { id: 'a', level: 1, type: 'blanks', prompt: 'Find □.<br>□ ÷ 2 + □ ÷ 4 = 18',
       template: '□ = {0}', blanks: [{ answer: 24 }],
       hint: 'Cut □ into 4 parts.', solution: ['□ = 4 parts: 2 parts + 1 part = 3 parts = 18.', 'One part = 6, so □ = <b>24</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Arjun and Dayang have <b>54</b> marbles altogether. Arjun has <b>twice</b> as many as Dayang. How many does Dayang have?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Kan and Sophea have <b>54</b> marbles altogether. Kan has <b>twice</b> as many as Sophea. How many does Sophea have?',
       template: '{0}', blanks: [{ answer: 18 }],
       hint: '3 units = 54.', solution: ['1 unit = 54 ÷ 3 = <b>18</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Find the next number: 1, 3, 6, 10, 15, ?',
@@ -61,7 +61,7 @@ const CZ = {
       template: '{0}', blanks: [{ answer: 210 }],
       hint: '1 + 20, 2 + 19, … How many pairs?', solution: ['Each pair makes 21, and there are 10 pairs.', '10 × 21 = <b>210</b>'] },
   ],
-  adult: '<b>KSSR link:</b> a mixed review of this Year 3 course. Each question uses a strategy from an earlier unit; KSSR Year 3 content (four operations, patterns, time; perimeter is Year 4) mixed with Enrichment (KBAT) strategies.<br><b>Where the idea comes from:</b> the pairing trick for 1 + 2 + … + n is often told in a story about the young Carl Friedrich Gauss, who is said to have added 1 to 100 this way in school.<br><b>Tip:</b> before your child starts, ask "which unit does this remind you of?"',
+  adult: '<b>MoEYS link:</b> a mixed review of this Grade 3 course. Each question uses a strategy from an earlier unit; MoEYS Grade 3 content (four operations, patterns, time, perimeter of rectangles) mixed with Enrichment strategies.<br><b>Where the idea comes from:</b> the pairing trick for 1 + 2 + … + n is often told in a story about the young Carl Friedrich Gauss, who is said to have added 1 to 100 this way in school.<br><b>Tip:</b> before your child starts, ask "which unit does this remind you of?"',
 };
 
 export default { p3CZ: CZ };

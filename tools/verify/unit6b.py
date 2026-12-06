@@ -38,7 +38,7 @@ def const_diff(s):
     v = [int(x) for x in s.split(', ')]; return len({b - a for a, b in zip(v, v[1:])}) == 1
 res['t19/a'] = {'mcq': [i for i, o in enumerate(opts) if const_diff(o)]}
 b = seq(7, 4, 20); res['t19/b'] = [b[1] - b[0], b[19]]
-res['t19/c'] = [seq(5, 3, 12)[-1]]
+res['t19/c'] = [seq(5000, 3000, 12)[-1]]   # riel
 wp = [18 + 12 * i for i in range(9)]           # tenths of a km
 res['t19/d'] = [wp[8] / 10]
 lots = list(range(4, 155, 6)); assert lots[-1] == 154

@@ -1,4 +1,4 @@
-// P1 Unit 6 · Logical Thinking — original content, Malaysian context.
+// P1 Unit 6 · Logical Thinking — original content, Cambodian context.
 // Topics: number patterns; shape patterns (repeating and growing); missing digits in + and −.
 import { svg, T, INK } from './draw.js';
 import { column } from '../p2/unit6.js';
@@ -49,10 +49,10 @@ const t16 = {
   title: 'Number Patterns',
   intro: 'In a number pattern, look at how each number <b>changes</b> to the next one. Does it go up by the same amount each time? Down? Does the jump get bigger? Write the jumps between the numbers, and the rule will pop out.',
   skills: ['Find the jump', 'Jumps that grow', 'Two patterns mixed together'],
-  img: { src: 'img/p1/t16-banner.webp', alt: 'A row of colourful shophouses with shuttered windows, like those in George Town or Ipoh. People walk past along the five-foot way.' },
+  img: { src: 'img/p1/t16-banner.webp', alt: 'A row of colourful old shophouses with shuttered windows, like those in Battambang. People walk past along the covered walkway.' },
   explore: {
-    setup: 'Arjun walks along a row of old shophouses in Ipoh. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
-    img: { src: 'img/p1/t16-explore.webp', alt: 'Arjun walks along the patterned tiles in front of a row of shophouses with carved doors.' },
+    setup: 'Kan visits Battambang and walks along a row of old shophouses. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
+    img: { src: 'img/p1/t16-explore.webp', alt: 'Kan walks along the patterned tiles in front of a row of shophouses with carved doors.' },
     art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#ff6b5b' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
     steps: [
       { who: 'arjun', mood: 'think', text: '1, 4, 7, 10… they skip some numbers.' },
@@ -88,7 +88,7 @@ const t16 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'What are the next two numbers? <b>2, 5, 3, 6, 4, 7, ?, ?</b>', template: '{0}, {1}', blanks: [{ answer: 5 }, { answer: 8 }],
       hint: 'Jumps: +3, −2, +3, −2 …', solution: ['The jumps take turns: +3, −2, +3, −2, +3.', '7 − 2 = <b>5</b>, then 5 + 3 = <b>8</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within KSSR Mathematics Year 1 (Whole Numbers up to 100: number patterns, counting on and back in 1s, 2s, 5s and 10s). Growing jumps and mixed patterns are enrichment (KBAT).<br><b>Common mistakes:</b> looking only at the last two numbers; missing that two patterns take turns.<br><b>Tip:</b> always write the jumps under the numbers; spot patterns on house numbers in your taman, lift buttons and bus stops.',
+  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Number: whole numbers to 100; Patterns: counting on and back). Skip counting in 2s, 3s, 5s and 10s is Grade 2 in Cambodia. Growing jumps, doubling and mixed patterns are enrichment.<br><b>Common mistakes:</b> looking only at the last two numbers; missing that two patterns take turns.<br><b>Tip:</b> always write the jumps under the numbers; spot patterns on house numbers along your street, on calendars and on bus stops.',
 };
 
 // ---------- t17 · Shape patterns ----------
@@ -97,10 +97,9 @@ const t17 = {
   title: 'Shape Patterns',
   intro: 'A <b>repeating</b> pattern has a part that repeats again and again, like ○ △ ○ △. Find the part that repeats, and you can say what comes at <b>any</b> place. A <b>growing</b> pattern gets bigger each step; count how much is added each time.',
   skills: ['Find the repeating part', 'What is in the 10th place?', 'Growing patterns'],
-  img: { src: 'img/p1/t17-banner.webp', alt: 'On Malaysia Day, children in traditional clothes make bead bracelets around a low table.' },
   explore: {
-    setup: 'Dayang makes a bead bracelet for Malaysia Day, like the Iban beadwork her grandmother makes: red, blue, blue, red, blue, blue, … What colour is the <b>10th</b> bead?',
-    img: { src: 'img/p1/t17-explore.webp', alt: 'Dayang threads red and blue beads onto a string at a table, with bowls of beads beside her.' },
+    setup: 'Sophea makes a bead bracelet for Khmer New Year, to give to her grandmother: red, blue, blue, red, blue, blue, … What colour is the <b>10th</b> bead?',
+    img: { src: 'img/p1/t17-explore.webp', alt: 'Sophea threads red and blue beads onto a string at a table, with bowls of beads beside her.' },
     art: () => tokens('ccccccccc?', { colors: ['#ff6b5b', '#4aa8ff', '#4aa8ff', '#ff6b5b', '#4aa8ff', '#4aa8ff', '#ff6b5b', '#4aa8ff', '#4aa8ff'], label: 'Beads: red, blue, blue, red, blue, blue, red, blue, blue, then a missing 10th bead' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I could keep drawing beads until I get to 10…' },
@@ -123,20 +122,20 @@ const t17 = {
       hint: 'The repeating part is circle, circle, square.', solution: ['Circle, circle, square repeats. After one circle comes another circle.', 'Next is a <b>circle</b>.'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'What comes next?', art: tokens('shtshts?'), options: ['square', 'heart', 'triangle'], answer: 1,
       hint: 'Square, heart, triangle, then again.', solution: ['The unit is square, heart, triangle.', 'After the square comes the <b>heart</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Wei Ming makes squares from matchsticks in a row. 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for <b>4</b> squares?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Dara makes squares from matchsticks in a row. 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for <b>4</b> squares?',
       art: matchSquares([1, 2, 3], { label: 'Matchstick squares in a row: 1 square, 2 squares, 3 squares' }),
       template: '{0} sticks', blanks: [{ answer: 13 }], hint: 'Each new square adds 3 sticks.', solution: ['4, 7, 10 … each step adds 3.', '10 + 3 = <b>13</b> sticks.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Dots make triangles: 1, 3, 6, … How many dots in the <b>next</b> triangle?',
       art: dotTriangles([1, 2, 3], { label: 'Triangles of dots: 1 dot, 3 dots, 6 dots' }),
       template: '{0} dots', blanks: [{ answer: 10 }], hint: 'Each new triangle adds a longer row.', solution: ['1, 1 + 2 = 3, 3 + 3 = 6. Next we add a row of 4.', '6 + 4 = <b>10</b> dots.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'In Kota Kinabalu, Aloysius hangs Christmas lights in his window for the whole taman to enjoy. They go green, green, red, green, green, red, … How many <b>red</b> lights are there in the first <b>12</b> lights?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'In Siem Reap, Rithy hangs coloured lights on his family\'s shophouse for the Water Festival. They go green, green, red, green, green, red, … How many <b>red</b> lights are there in the first <b>12</b> lights?',
       template: '{0} red lights', blanks: [{ answer: 4 }], hint: 'Each group of 3 has 1 red light.', solution: ['12 lights make 4 groups of 3.', 'Each group has 1 red light: <b>4</b> red lights.'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'The letters go A, B, C, A, B, C, … What is the <b>20th</b> letter?', options: ['A', 'B', 'C'], answer: 1,
       hint: 'Groups of 3: the 18th letter ends the 6th group.', solution: ['3, 6, 9, 12, 15, 18 are all C.', 'The 19th is A and the 20th is <b>B</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Aisyah builds a staircase pattern: step 1 uses 1 block, step 2 uses 3 blocks, step 3 uses 6 blocks, step 4 uses 10 blocks. How many blocks for <b>step 5</b>?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Safiyah builds a staircase pattern: step 1 uses 1 block, step 2 uses 3 blocks, step 3 uses 6 blocks, step 4 uses 10 blocks. How many blocks for <b>step 5</b>?',
       template: '{0} blocks', blanks: [{ answer: 15 }], hint: 'The jumps are +2, +3, +4, …', solution: ['1, 3, 6, 10: the jumps are +2, +3, +4. Next jump: +5.', '10 + 5 = <b>15</b> blocks.'] },
   ],
-  adult: '<b>Syllabus link:</b> Links to KSSR Mathematics Year 1 (Space: 2D and 3D shapes, and number patterns). Completing patterns by shape, size and colour fits Year 1; finding the n-th term and growing patterns are enrichment (KBAT).<br><b>Common mistakes:</b> choosing a repeating unit that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> thread beads (like Sarawak beadwork) or line up Lego in a pattern and ask "what will the 15th one be?" before checking.',
+  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Patterns: repeating patterns; Geometry: 2D shapes). Completing patterns by shape, size and colour fits Grade 1; finding the n-th term and growing patterns are enrichment.<br><b>Common mistakes:</b> choosing a repeating unit that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> thread beads or line up bottle tops in a pattern and ask "what will the 15th one be?" before checking.',
 };
 
 // ---------- t18 · Missing digits in + and − ----------
@@ -147,15 +146,15 @@ const t18 = {
   skills: ['Ones column first', 'Carry and borrow', 'Check the whole sum'],
   img: { src: 'img/p1/t18-banner.webp', alt: 'Two children do their homework at a kitchen table set with sandwiches and cups of tea.' },
   explore: {
-    setup: 'Dayang spilled kaya on her homework. She wipes it up and does not give up. Two digits are hidden: <b>3A + B4 = 59</b>. What are A and B?',
-    img: { src: 'img/p1/t18-explore.webp', alt: 'Dayang holds her face in dismay: a blob of green kaya has landed on her open homework book.' },
+    setup: 'Sophea spilled green pandan jam on her homework. She wipes it up and does not give up. Two digits are hidden: <b>3A + B4 = 59</b>. What are A and B?',
+    img: { src: 'img/p1/t18-explore.webp', alt: 'Sophea holds her face in dismay: a blob of green pandan jam has landed on her open homework book.' },
     art: () => column(['3A', 'B4', '59'], '+', { label: 'Column addition: 3 A plus B 4 equals 59' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Two hidden digits! Where do I start?' },
       { who: 'leo', mood: 'teach', text: 'Start with the <b>ones</b> column: A + 4 = 9. So A = <b>5</b>.' },
       { who: 'arjun', text: 'No carrying, because 9 is less than 10. Tens column: 3 + B = 5, so B = <b>2</b>.' },
       { who: 'leo', mood: 'teach', text: 'Check the whole sum: 35 + 24 = 59 ✓.' },
-      { who: 'chloe', mood: 'happy', text: 'Ones first, then tens, then check. Kaya can\'t stop me!' },
+      { who: 'chloe', mood: 'happy', text: 'Ones first, then tens, then check. Pandan jam can\'t stop me!' },
     ],
   },
   keys: [
@@ -182,7 +181,7 @@ const t18 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Find A: <b>A5 + 5A = 99</b>.', art: column(['A5', '5A', '99'], '+', { label: 'A 5 plus 5 A equals 99' }),
       template: 'A = {0}', blanks: [{ answer: 4 }], hint: 'Ones: 5 + A = 9.', solution: ['Ones: 5 + A = 9, so A = 4. Tens: 4 + 5 = 9 ✓.', 'A = <b>4</b>: 45 + 54 = 99.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within KSSR Mathematics Year 1 (Addition and Subtraction within 100, with regrouping). Missing-digit puzzles are enrichment (KBAT) that deepen place value.<br><b>Common mistakes:</b> starting at the tens column; forgetting the carried or borrowed ten.<br><b>Tip:</b> after solving, cover a different digit and ask your child to make a new puzzle for you.',
+  adult: '<b>Syllabus link:</b> Beyond the MoEYS Grade 1 content: Grade 1 adds within 20; 2-digit column addition and subtraction with carrying is Grade 2 in Cambodia. Missing-digit puzzles are enrichment that deepen place value.<br><b>Common mistakes:</b> starting at the tens column; forgetting the carried or borrowed ten.<br><b>Tip:</b> after solving, cover a different digit and ask your child to make a new puzzle for you.',
 };
 
 export default { p1t16: t16, p1t17: t17, p1t18: t18 };

@@ -1,4 +1,4 @@
-// Unit 4 · Logical Thinking (part 1: t09–t11) — original content, Malaysian context.
+// Unit 4 · Logical Thinking (part 1: t09–t11) — original content, Cambodian context.
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
@@ -64,7 +64,7 @@ function pan(x, y, s = 1, n = 2) {
     ${spots.slice(0, n).map(([dx, dy]) => pr(dx, dy)).join('')}</g>`;
 }
 function bridgeArt() {
-  const ppl = [['Ravi', 1, '#4aa8ff'], ['Mei Ling', 2, '#ff6b5b'], ['Uncle Kumar', 6, '#3dbb6b'], ['Grandma', 8, '#7b61ff']];
+  const ppl = [['Rithy', 1, '#4aa8ff'], ['Chenda', 2, '#ff6b5b'], ['Uncle Kosal', 6, '#3dbb6b'], ['Grandma', 8, '#7b61ff']];
   return svg('0 0 460 170', `<rect width="460" height="170" rx="16" fill="#1f2a48"/>
     <circle cx="420" cy="30" r="16" fill="#fff3b0"/><circle cx="413" cy="25" r="16" fill="#1f2a48"/>
     <path d="M196 122 q80 -10 150 0 v48 h-150z" fill="#2f6fb3"/><path d="M0 110 h204 v60 h-204z M338 110 h122 v60 h-122z" fill="#2f7a4a"/>
@@ -142,7 +142,7 @@ function speech(x, y, w, text, c = '#fff', fs = 14) {
 const says = rows => tbl(null, rows.map(([w, t]) => [w, `<span style="display:block;text-align:left">"${t}"</span>`]));
 // Logic grid as an HTML table; marks: {'row|col': '✓' or '✗'}
 function lgrid(rows, cols, marks = {}) {
-  const soft = { 'pineapple tarts': 'pine&shy;apple<br>tarts', murukku: 'muru&shy;kku', 'chicken rice': 'chicken<br>rice' };
+  const soft = { 'spring rolls': 'spring<br>rolls', 'chive cakes': 'chive<br>cakes' };
   return fit(tbl(['', ...cols.map(c => soft[c] || c.replace(' ', '<br>'))], rows.map(r => [r.replace(' ', '&nbsp;'), ...cols.map(c => { const m = marks[r + '|' + c]; return m === '✓' ? YES : m === '✗' ? NO : '&nbsp;'; })]), '', true));
 }
 
@@ -152,7 +152,7 @@ const t09 = {
   title: 'Planning Time Wisely',
   intro: 'Why stand around waiting? Smart planners do jobs at the same time, keep the pan full and let the quickest person go first. Let\'s save some minutes!',
   skills: ['Timelines', 'Overlapping jobs', 'Best order'],
-  img: { src: 'img/p4/t09-banner.webp', alt: 'A kitchen in a flat in the morning with a kettle, a toaster, kaya and mugs of Milo' },
+  img: { src: 'img/p4/t09-banner.webp', alt: 'A kitchen in a flat in the morning with a kettle, a toaster, a jar of jam and mugs of Milo' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
     <rect x="0" y="0" width="360" height="60" rx="20" fill="#ffe1b0"/>
     ${clock(44, 32, 22, 20)}
@@ -160,11 +160,11 @@ const t09 = {
     ${stove(22, 132, 186)}${pan(104, 112, .72, 2)}
     ${kettle(238, 70, .86)}
     <rect x="222" y="137" width="120" height="14" rx="6" fill="#c98b55" ${S}/>
-    <text x="115" y="212" text-anchor="middle" ${NF} font-size="15" fill="${INK}">2 roti canai at a time</text>
-    <text x="282" y="176" text-anchor="middle" ${NF} font-size="15" fill="${INK}">boils by itself</text>`, 'A frying pan with two roti canai on a stove, a boiling kettle and a clock'),
+    <text x="115" y="212" text-anchor="middle" ${NF} font-size="15" fill="${INK}">2 chive cakes at a time</text>
+    <text x="282" y="176" text-anchor="middle" ${NF} font-size="15" fill="${INK}">boils by itself</text>`, 'A frying pan with two chive cakes on a stove, a boiling kettle and a clock'),
   explore: {
-    setup: 'It is Saturday morning. Dayang wants to make Milo and kaya toast for her family <b>as quickly as possible</b>. She has 6 jobs to do.',
-    img: { src: 'img/p4/t09-explore.webp', alt: 'Dayang making Milo and kaya toast in her family kitchen in the morning' },
+    setup: 'It is Saturday morning. Sophea wants to make Milo and bread with condensed milk for her family <b>as quickly as possible</b>. She has 6 jobs to do.',
+    img: { src: 'img/p4/t09-explore.webp', alt: 'Sophea making Milo and toast with condensed milk in her family kitchen in the morning' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eaf6ff"/>
       <rect x="0" y="0" width="340" height="150" rx="20" fill="#dff0ff"/>
       <rect x="226" y="24" width="90" height="70" rx="8" fill="#fff" ${S}/><path d="M271 24 v70 M226 59 h90" stroke="${INK}" stroke-width="3"/>
@@ -174,64 +174,64 @@ const t09 = {
       ${kettle(130, 137, .75)}
       ${A.cup(214, 156, 0, { w: 28, h: 40 })}${A.cup(246, 156, 0, { w: 28, h: 40 })}
       ${A.kayaToast(282, 186, .5)}
-      <text x="228" y="258" text-anchor="middle" ${HF} font-size="22" fill="#0f7a73">6 jobs</text>`, 'Dayang in the kitchen with a kettle, cups and kaya toast'),
+      <text x="228" y="258" text-anchor="middle" ${HF} font-size="22" fill="#0f7a73">6 jobs</text>`, 'Sophea in the kitchen with a kettle, cups and bread'),
     steps: [
       { who: 'chloe', text: 'Here are my jobs. If I do them one at a time, it takes 1 + 8 + 2 + 1 + 3 + 1 = <b>16 minutes</b>. My family is hungry!',
         art: () => tbl(['Job', 'Time'], [
           ['Fill the kettle, switch it on', '1&nbsp;min'], ['Water boils <span class="hl">(the kettle does it by itself)</span>', '8&nbsp;min'],
-          ['Wash the cups', '2&nbsp;min'], ['Spoon Milo into the cups', '1&nbsp;min'], ['Spread kaya on the toast', '3&nbsp;min'],
+          ['Wash the cups', '2&nbsp;min'], ['Spoon Milo into the cups', '1&nbsp;min'], ['Spread condensed milk on the bread', '3&nbsp;min'],
           ['Pour hot water and stir (needs boiled water)', '1&nbsp;min']]) },
-      { who: 'leo', mood: 'think', text: 'Look closely. While the kettle is boiling, Dayang\'s hands are <b>free</b>! Ask two questions: Which jobs need <b>me</b>? Which jobs happen <b>by themselves</b>?' },
-      { who: 'weiming', text: 'So Dayang fills the kettle first. While it boils, she washes the cups, spoons the Milo and spreads the kaya: 2 + 1 + 3 = 6 minutes of work. That fits inside the 8 minutes of boiling!',
+      { who: 'leo', mood: 'think', text: 'Look closely. While the kettle is boiling, Sophea\'s hands are <b>free</b>! Ask two questions: Which jobs need <b>me</b>? Which jobs happen <b>by themselves</b>?' },
+      { who: 'weiming', text: 'So Sophea fills the kettle first. While it boils, she washes the cups, spoons the Milo and spreads the condensed milk on the bread: 2 + 1 + 3 = 6 minutes of work. That fits inside the 8 minutes of boiling!',
         art: () => gantt([
-          { label: 'Dayang', bars: [{ s: 0, e: 1, t: 'Fill', c: C.hand }, { s: 1, e: 3, t: 'Cups', c: C.hand }, { s: 3, e: 4, t: 'Milo', c: C.hand, fs: 12 }, { s: 4, e: 7, t: 'Kaya', c: C.hand }, { s: 9, e: 10, t: 'Pour', c: C.hand, fs: 12 }] },
-          { label: 'Kettle', bars: [{ s: 1, e: 9, t: 'Boiling…', c: C.mach }] }], 10, { label: 'Timeline: Dayang and the kettle work at the same time' }) },
+          { label: 'Sophea', bars: [{ s: 0, e: 1, t: 'Fill', c: C.hand }, { s: 1, e: 3, t: 'Cups', c: C.hand }, { s: 3, e: 4, t: 'Milo', c: C.hand, fs: 12 }, { s: 4, e: 7, t: 'Bread', c: C.hand }, { s: 9, e: 10, t: 'Pour', c: C.hand, fs: 12 }] },
+          { label: 'Kettle', bars: [{ s: 1, e: 9, t: 'Boiling…', c: C.mach }] }], 10, { label: 'Timeline: Sophea and the kettle work at the same time' }) },
       { who: 'arjun', text: 'The water is ready at the 9-minute mark. Pouring and stirring takes 1 more minute. Total: 1 + 8 + 1 = <b>10 minutes</b>. Can it be even shorter?' },
-      { who: 'leo', text: 'No! The kettle can only start after it is filled, and the pouring must wait for the boiled water. That <b>chain</b> takes 1 + 8 + 1 = 10 minutes, so 10 minutes is the <b>least</b> possible time. Dayang saved 6 minutes!' },
-      { who: 'aisyah', mood: 'think', text: 'After breakfast, three of us share <b>one</b> sink to wash up. Arjun needs 1 min, I need 3 min and Wei Ming needs 5 min. Each person\'s time = waiting + washing. Who should go first?',
+      { who: 'leo', text: 'No! The kettle can only start after it is filled, and the pouring must wait for the boiled water. That <b>chain</b> takes 1 + 8 + 1 = 10 minutes, so 10 minutes is the <b>least</b> possible time. Sophea saved 6 minutes!' },
+      { who: 'aisyah', mood: 'think', text: 'After breakfast, three of us share <b>one</b> sink to wash up. Kan needs 1 min, I need 3 min and Dara needs 5 min. Each person\'s time = waiting + washing. Who should go first?',
         art: () => tbl(['Order', 'Each one finishes at', 'Total'], [
           ['Longest first:<br>5, 3, 1', '5, 8, 9', '22&nbsp;min'],
-          [{ v: 'Shortest first:<br>1, 3, 5', cls: 'hl' }, { v: '1, 4, 9', cls: 'hl' }, { v: '<b>14&nbsp;min</b>', cls: 'hl' }]], 'Longest first: Wei Ming, Aisyah, Arjun. Shortest first: Arjun, Aisyah, Wei Ming.') },
+          [{ v: 'Shortest first:<br>1, 3, 5', cls: 'hl' }, { v: '1, 4, 9', cls: 'hl' }, { v: '<b>14&nbsp;min</b>', cls: 'hl' }]], 'Longest first: Dara, Safiyah, Kan. Shortest first: Kan, Safiyah, Dara.') },
       { who: 'chloe', text: '<b>Shortest job first!</b> The first person makes everyone else wait, so let the quickest one go first. The total time is the least.' },
     ],
   },
   keys: [
     { title: 'Use the waiting time', text: 'Spot the jobs that run by themselves (a kettle, a rice cooker, a washing machine). Do other jobs while you wait.' },
     { title: 'Find the chain', text: 'Some jobs must happen in a fixed order. That chain of jobs tells you the least possible total time.' },
-    { title: 'Keep the pan full', text: 'If a pan holds 2 roti canai, never leave a space empty. Count the <b>sides</b> to fry, then divide by the spaces in the pan.' },
+    { title: 'Keep the pan full', text: 'If a pan holds 2 chive cakes, never leave a space empty. Count the <b>sides</b> to fry, then divide by the spaces in the pan.' },
     { title: 'Shortest job first', text: 'When people share one tap, one barber or one machine, let the quickest go first. Everyone\'s total time is then the least.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Hafiz helps out in his family\'s flat in Shah Alam on Saturday morning. Loading the washing machine takes him <b>5 min</b>, and then the machine washes the clothes <b>by itself</b> for <b>40 min</b>. He also has to sweep the floor (<b>10 min</b>), mop the floor (<b>15 min</b>) and hang up the washed clothes (<b>10 min</b>). What is the <b>shortest</b> time Hafiz needs to finish all the jobs?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Musa helps out in his family\'s flat in Phnom Penh on Saturday morning. Loading the washing machine takes him <b>5 min</b>, and then the machine washes the clothes <b>by itself</b> for <b>40 min</b>. He also has to sweep the floor (<b>10 min</b>), mop the floor (<b>15 min</b>) and hang up the washed clothes (<b>10 min</b>). What is the <b>shortest</b> time Musa needs to finish all the jobs?',
       template: '{0} minutes', blanks: [{ answer: 55 }],
-      hint: 'Which job happens by itself? What can Hafiz do while he waits? Which job has to wait for the machine?',
-      solution: ['Load the machine first: 0 to 5 min.', 'While the machine washes (5 to 45 min), Hafiz sweeps and mops: 10 + 15 = 25 min. This fits inside the 40 min.', 'Hanging up the clothes must wait until the wash ends: 45 to 55 min.',
-        gantt([{ label: 'Hafiz', bars: [{ s: 0, e: 5, t: 'Load', c: C.hand }, { s: 5, e: 15, t: 'Sweep', c: C.hand }, { s: 15, e: 30, t: 'Mop', c: C.hand }, { s: 45, e: 55, t: 'Hang', c: C.hand }] }, { label: 'Machine', bars: [{ s: 5, e: 45, t: 'Washing by itself', c: C.mach }] }], 55, { unit: 8, tick: 5, label: 'Timeline for Hafiz' }),
+      hint: 'Which job happens by itself? What can Musa do while he waits? Which job has to wait for the machine?',
+      solution: ['Load the machine first: 0 to 5 min.', 'While the machine washes (5 to 45 min), Musa sweeps and mops: 10 + 15 = 25 min. This fits inside the 40 min.', 'Hanging up the clothes must wait until the wash ends: 45 to 55 min.',
+        gantt([{ label: 'Musa', bars: [{ s: 0, e: 5, t: 'Load', c: C.hand }, { s: 5, e: 15, t: 'Sweep', c: C.hand }, { s: 15, e: 30, t: 'Mop', c: C.hand }, { s: 45, e: 55, t: 'Hang', c: C.hand }] }, { label: 'Machine', bars: [{ s: 5, e: 45, t: 'Washing by itself', c: C.mach }] }], 55, { unit: 8, tick: 5, label: 'Timeline for Musa' }),
         'Shortest time = 5 + 40 + 10 = <b>55 minutes</b>. (One job at a time would take 80 minutes.)'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'At the mamak stall, Uncle Raju\'s pan holds <b>2 roti canai</b> at a time. Each side of a roti canai needs <b>2 min</b> to fry, and both sides must be fried. What is the shortest time needed to fry <b>4 roti canai</b>?',
-      art: panArt(2, 'A pan holding two roti canai'),
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At the night market, Uncle Ratha\'s pan holds <b>2 chive cakes (num kachay)</b> at a time. Each side of a chive cake needs <b>2 min</b> to fry, and both sides must be fried. What is the shortest time needed to fry <b>4 chive cakes</b>?',
+      art: panArt(2, 'A pan holding two chive cakes'),
       template: '{0} minutes', blanks: [{ answer: 8 }],
-      hint: 'Fry 2 roti canai on one side, then flip them over. How many rounds of 2 minutes do you need for 4 roti canai?',
-      solution: ['4 roti canai × 2 sides = 8 sides to fry.', 'The pan fries 2 sides at a time, so we need 8 ÷ 2 = 4 rounds.', '4 rounds × 2 min = <b>8 minutes</b>.'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: 'Three teachers reach the staff-room photocopier at the same time. Mrs Pillai needs <b>6 min</b>, Mr Rahman needs <b>2 min</b> and Ms Goh needs <b>4 min</b>. Each teacher\'s time = waiting time + copying time. Which order makes the <b>total</b> time of all three teachers the least?',
-      options: ['Mrs Pillai, Ms Goh, Mr Rahman', 'Mr Rahman, Ms Goh, Mrs Pillai', 'Ms Goh, Mr Rahman, Mrs Pillai', 'Mrs Pillai, Mr Rahman, Ms Goh'], answer: 1,
+      hint: 'Fry 2 chive cakes on one side, then flip them over. How many rounds of 2 minutes do you need for 4 chive cakes?',
+      solution: ['4 chive cakes × 2 sides = 8 sides to fry.', 'The pan fries 2 sides at a time, so we need 8 ÷ 2 = 4 rounds.', '4 rounds × 2 min = <b>8 minutes</b>.'] },
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Three teachers reach the staff-room photocopier at the same time. Mrs Channy needs <b>6 min</b>, Mr Sok needs <b>2 min</b> and Mrs Lim needs <b>4 min</b>. Each teacher\'s time = waiting time + copying time. Which order makes the <b>total</b> time of all three teachers the least?',
+      options: ['Mrs Channy, Mrs Lim, Mr Sok', 'Mr Sok, Mrs Lim, Mrs Channy', 'Mrs Lim, Mr Sok, Mrs Channy', 'Mrs Channy, Mr Sok, Mrs Lim'], answer: 1,
       hint: 'Whoever goes first makes <b>everyone else</b> wait. Who should that be?',
-      solution: ['Shortest job first: Mr Rahman (2 min), Ms Goh (4 min), Mrs Pillai (6 min).', 'They finish at 2 min, 2 + 4 = 6 min and 6 + 6 = 12 min. Total = 2 + 6 + 12 = 20 min.', 'Longest job first gives 6 + 10 + 12 = 28 min, which is more.', 'The answer is <b>Mr Rahman, Ms Goh, Mrs Pillai</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Four customers walk into Uncle Tan\'s barber shop at the same time. Uncle Tan is the only barber. Their haircuts take <b>15 min</b>, <b>10 min</b>, <b>20 min</b> and <b>5 min</b>. Each customer\'s time in the shop = waiting time + haircut time. What is the <b>least</b> possible total time that the four customers spend in the shop altogether?',
+      solution: ['Shortest job first: Mr Sok (2 min), Mrs Lim (4 min), Mrs Channy (6 min).', 'They finish at 2 min, 2 + 4 = 6 min and 6 + 6 = 12 min. Total = 2 + 6 + 12 = 20 min.', 'Longest job first gives 6 + 10 + 12 = 28 min, which is more.', 'The answer is <b>Mr Sok, Mrs Lim, Mrs Channy</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Four customers walk into Uncle Heng\'s barber shop at the same time. Uncle Heng is the only barber. Their haircuts take <b>15 min</b>, <b>10 min</b>, <b>20 min</b> and <b>5 min</b>. Each customer\'s time in the shop = waiting time + haircut time. What is the <b>least</b> possible total time that the four customers spend in the shop altogether?',
       template: '{0} minutes', blanks: [{ answer: 100 }],
       hint: 'Shortest haircut first. Then write down the time when each customer is finished, and add them up.',
       solution: ['Best order: 5, 10, 15, 20 min.', 'Finishing times: 5 min, 5 + 10 = 15 min, 15 + 15 = 30 min, 30 + 20 = 50 min.', 'Total = 5 + 15 + 30 + 50 = <b>100 minutes</b>.', 'Another way to see it: everyone waits for the 1st haircut, so it counts 4 times. 5 × 4 + 10 × 3 + 15 × 2 + 20 × 1 = 100.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Uncle Raju\'s pan holds <b>2 roti canai</b> at a time, and each side needs <b>2 min</b>. Aisyah says, "<b>3 roti canai</b> will take 8 minutes, because we need two batches." Can it be done faster? What is the <b>shortest</b> time to fry 3 roti canai?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Uncle Ratha\'s pan holds <b>2 chive cakes</b> at a time, and each side needs <b>2 min</b>. Safiyah says, "<b>3 chive cakes</b> will take 8 minutes, because we need two batches." Can it be done faster? What is the <b>shortest</b> time to fry 3 chive cakes?',
       template: '{0} minutes', blanks: [{ answer: 6 }],
-      hint: 'Count the sides: 3 roti canai have 6 sides. Can you keep the pan full every round? You may take a roti canai out and put it back later.',
-      solution: ['Call the roti canai A, B and C. They have 3 × 2 = 6 sides to fry.',
-        tbl(['Time', 'In the pan'], [['0–2&nbsp;min', 'A1, B1'], ['2–4&nbsp;min', 'A2, C1'], ['4–6&nbsp;min', 'B2, C2']], 'A1 means side 1 of roti canai A. In the 2nd round, B waits on a plate.', true),
-        'The pan is full in every round, so 6 sides ÷ 2 = 3 rounds.', '3 rounds × 2 min = <b>6 minutes</b>. Aisyah\'s plan leaves the pan half-empty in the second batch.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: `Siti is making nasi lemak for breakfast. These are her jobs:${tbl(['Job', 'Time'], [['Wash the rice', '3&nbsp;min'], ['Cook the rice in the rice cooker (it cooks by itself)', '25&nbsp;min'], ['Make the sambal', '8&nbsp;min'], ['Fry the ikan bilis', '6&nbsp;min'], ['Fry the eggs', '3&nbsp;min'], ['Slice the cucumber', '2&nbsp;min'], ['Put everything onto the plates', '2&nbsp;min']])}The rice must be washed before it is cooked. Everything must be ready before it goes onto the plates. What is the <b>shortest</b> time Siti needs?`,
+      hint: 'Count the sides: 3 chive cakes have 6 sides. Can you keep the pan full every round? You may take a chive cake out and put it back later.',
+      solution: ['Call the chive cakes A, B and C. They have 3 × 2 = 6 sides to fry.',
+        tbl(['Time', 'In the pan'], [['0–2&nbsp;min', 'A1, B1'], ['2–4&nbsp;min', 'A2, C1'], ['4–6&nbsp;min', 'B2, C2']], 'A1 means side 1 of chive cake A. In the 2nd round, B waits on a plate.', true),
+        'The pan is full in every round, so 6 sides ÷ 2 = 3 rounds.', '3 rounds × 2 min = <b>6 minutes</b>. Safiyah\'s plan leaves the pan half-empty in the second batch.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: `Sreymom is making rice with grilled chicken (bai sach moan) for breakfast. These are her jobs:${tbl(['Job', 'Time'], [['Wash the rice', '3&nbsp;min'], ['Cook the rice in the rice cooker (it cooks by itself)', '25&nbsp;min'], ['Make the dipping sauce', '8&nbsp;min'], ['Grill the chicken', '6&nbsp;min'], ['Fry the eggs', '3&nbsp;min'], ['Slice the cucumber', '2&nbsp;min'], ['Put everything onto the plates', '2&nbsp;min']])}The rice must be washed before it is cooked. Everything must be ready before it goes onto the plates. What is the <b>shortest</b> time Sreymom needs?`,
       template: '{0} minutes', blanks: [{ answer: 30 }],
-      hint: 'Start the rice cooker as early as you can. Add up the jobs Siti can do while the rice is cooking.',
-      solution: ['Wash the rice first (0 to 3 min), then switch on the rice cooker (3 to 28 min).', 'While the rice cooks, Siti makes the sambal, fries the ikan bilis and eggs, and slices the cucumber: 8 + 6 + 3 + 2 = 19 min. That fits inside the 25 min.',
-        gantt([{ label: 'Siti', bars: [{ s: 0, e: 3, t: 'Wash', c: C.hand, fs: 11 }, { s: 3, e: 11, t: 'Sambal', c: C.hand }, { s: 11, e: 17, t: 'Ikan bilis', c: C.hand, fs: 12 }, { s: 17, e: 20, t: 'Eggs', c: C.hand }, { s: 20, e: 22, t: 'Cuc.', c: C.hand, fs: 11 }, { s: 28, e: 30, t: 'Plate', c: C.hand, fs: 11 }] }, { label: 'Cooker', bars: [{ s: 3, e: 28, t: 'Cooking by itself', c: C.mach }] }], 30, { unit: 16, tick: 5, label: 'Timeline for Siti' }),
+      hint: 'Start the rice cooker as early as you can. Add up the jobs Sreymom can do while the rice is cooking.',
+      solution: ['Wash the rice first (0 to 3 min), then switch on the rice cooker (3 to 28 min).', 'While the rice cooks, Sreymom makes the dipping sauce, grills the chicken, fries the eggs and slices the cucumber: 8 + 6 + 3 + 2 = 19 min. That fits inside the 25 min.',
+        gantt([{ label: 'Sreymom', bars: [{ s: 0, e: 3, t: 'Wash', c: C.hand, fs: 11 }, { s: 3, e: 11, t: 'Sauce', c: C.hand }, { s: 11, e: 17, t: 'Chicken', c: C.hand, fs: 12 }, { s: 17, e: 20, t: 'Eggs', c: C.hand }, { s: 20, e: 22, t: 'Cuc.', c: C.hand, fs: 11 }, { s: 28, e: 30, t: 'Plate', c: C.hand, fs: 11 }] }, { label: 'Cooker', bars: [{ s: 3, e: 28, t: 'Cooking by itself', c: C.mach }] }], 30, { unit: 16, tick: 5, label: 'Timeline for Sreymom' }),
         'At 28 min the rice is ready. Plating takes 28 to 30 min.', 'Shortest time = 3 + 25 + 2 = <b>30 minutes</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'After a race on Sports Day, <b>5</b> pupils fill their bottles at <b>2</b> water coolers. Filling the bottles takes <b>1, 2, 3, 4</b> and <b>5 min</b>. Each pupil\'s time = waiting time + filling time. What is the <b>least</b> possible total time of all 5 pupils?',
       template: '{0} minutes', blanks: [{ answer: 22 }],
@@ -239,21 +239,21 @@ const t09 = {
       solution: ['Put the pupils in order: 1, 2, 3, 4, 5 min. Take turns using the two coolers.',
         gantt([{ label: 'Cooler A', bars: [{ s: 0, e: 1, t: '1', c: C.ok }, { s: 1, e: 4, t: '3', c: C.ok }, { s: 4, e: 9, t: '5', c: C.ok }] }, { label: 'Cooler B', bars: [{ s: 0, e: 2, t: '2', c: C.grape }, { s: 2, e: 6, t: '4', c: C.grape }] }], 9, { unit: 34, label: 'Two water coolers', end: false }),
         'Cooler A: pupils finish at 1, 4 and 9 min. Cooler B: pupils finish at 2 and 6 min.', 'Total = 1 + 4 + 9 + 2 + 6 = <b>22 minutes</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A bigger pan holds <b>3 roti canai</b> at a time. Each side still needs <b>2 min</b>, and a roti canai cannot have both sides fried at the same time. What is the shortest time to fry <b>4 roti canai</b>?',
-      art: panArt(3, 'A bigger pan holding three roti canai'),
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A bigger pan holds <b>3 chive cakes</b> at a time. Each side still needs <b>2 min</b>, and a chive cake cannot have both sides fried at the same time. What is the shortest time to fry <b>4 chive cakes</b>?',
+      art: panArt(3, 'A bigger pan holding three chive cakes'),
       template: '{0} minutes', blanks: [{ answer: 6 }],
-      hint: '4 roti canai have 8 sides. The pan fries 3 sides per round. How many rounds do you need at least? Can you really do it in that many?',
-      solution: ['4 roti canai × 2 sides = 8 sides. 8 ÷ 3 = 2 remainder 2, so we need at least <b>3</b> rounds.', 'Call the roti canai A, B, C and D.',
-        tbl(['Time', 'In the pan'], [['0–2&nbsp;min', 'A1, B1, C1'], ['2–4&nbsp;min', 'A2, B2, D1'], ['4–6&nbsp;min', 'C2, D2']], 'A1 means side 1 of roti canai A.', true),
+      hint: '4 chive cakes have 8 sides. The pan fries 3 sides per round. How many rounds do you need at least? Can you really do it in that many?',
+      solution: ['4 chive cakes × 2 sides = 8 sides. 8 ÷ 3 = 2 remainder 2, so we need at least <b>3</b> rounds.', 'Call the chive cakes A, B, C and D.',
+        tbl(['Time', 'In the pan'], [['0–2&nbsp;min', 'A1, B1, C1'], ['2–4&nbsp;min', 'A2, B2, D1'], ['4–6&nbsp;min', 'C2, D2']], 'A1 means side 1 of chive cake A.', true),
         'So 3 rounds × 2 min = <b>6 minutes</b>. (Frying 3 first and then 1 more would take 8 min.)'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'On a night walk in Taman Negara, four people reach a narrow wooden bridge. At most <b>2</b> people can be on the bridge at a time, and they have only <b>1 torch</b>. Anyone on the bridge must have the torch, so someone has to bring it back each time. Crossing takes Ravi <b>1 min</b>, Mei Ling <b>2 min</b>, Uncle Kumar <b>6 min</b> and Grandma <b>8 min</b>. Two people crossing together walk at the speed of the slower one. What is the <b>shortest</b> time for all four to cross?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'On a night walk in the forest near Sen Monorom, four people reach a narrow wooden bridge. At most <b>2</b> people can be on the bridge at a time, and they have only <b>1 torch</b>. Anyone on the bridge must have the torch, so someone has to bring it back each time. Crossing takes Rithy <b>1 min</b>, Chenda <b>2 min</b>, Uncle Kosal <b>6 min</b> and Grandma <b>8 min</b>. Two people crossing together walk at the speed of the slower one. What is the <b>shortest</b> time for all four to cross?',
       art: bridgeArt(),
       template: '{0} minutes', blanks: [{ answer: 15 }],
       hint: 'The two slowest walkers should cross <b>together</b>, so their slow times overlap. Make sure a fast walker is waiting on the far side to bring the torch back.',
-      solution: ['Ravi and Mei Ling cross: 2 min.', 'Ravi brings the torch back: 1 min.', 'Uncle Kumar and Grandma cross together: 8 min.', 'Mei Ling brings the torch back: 2 min.', 'Ravi and Mei Ling cross again: 2 min.',
-        'Total = 2 + 1 + 8 + 2 + 2 = <b>15 minutes</b>. (If Ravi walks with each person and brings the torch back each time, it takes 2 + 1 + 6 + 1 + 8 = 18 min.)'] },
+      solution: ['Rithy and Chenda cross: 2 min.', 'Rithy brings the torch back: 1 min.', 'Uncle Kosal and Grandma cross together: 8 min.', 'Chenda brings the torch back: 2 min.', 'Rithy and Chenda cross again: 2 min.',
+        'Total = 2 + 1 + 8 + 2 + 2 = <b>15 minutes</b>. (If Rithy walks with each person and brings the torch back each time, it takes 2 + 1 + 6 + 1 + 8 = 18 min.)'] },
   ],
-  adult: 'Links to KSSR Mathematics Year 4 (Time: the 12-hour and 24-hour systems and finding durations) and adding whole numbers. Planning the order of jobs is not in KSSR, so this topic is <b>Enrichment (KBAT)</b>. The ideas come from real-life planning: the "chain" is what planners call the critical path, and "shortest job first" is used to plan queues. Common mistakes: adding up all the times without noticing that some jobs can overlap; in pan problems, insisting that each batch finishes both sides before the next roti canai goes in. Tip: draw a timeline with one row for each person or machine, so overlaps are easy to see.',
+  adult: 'Links to the MoEYS Grade 4 curriculum (Measurement: time in hours, minutes and seconds, and finding durations) and adding whole numbers. Planning the order of jobs is not in the MoEYS Grades 1–6 curriculum, so this topic is <b>Enrichment</b>. The ideas come from real-life planning: the "chain" is what planners call the critical path, and "shortest job first" is used to plan queues. Common mistakes: adding up all the times without noticing that some jobs can overlap; in pan problems, insisting that each batch finishes both sides before the next chive cake goes in. Tip: draw a timeline with one row for each person or machine, so overlaps are easy to see.',
 };
 
 /* ===================== Topic 10 ===================== */
@@ -273,28 +273,28 @@ const t10 = {
     <text x="236" y="98" ${HF} font-size="30" fill="#ff6b5b">?</text>
     <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three blocks of flats along a road and a bus stop with a question mark'),
   explore: {
-    setup: 'Arjun, Dayang and Wei Ming live along the same straight road, Jalan Bunga. They want to meet at one spot and then walk to the community library together. Where should they meet so that their <b>total</b> walking distance is the least?',
-    img: { src: 'img/p4/t10-explore.webp', alt: 'Arjun, Dayang and Wei Ming walking along a straight road towards the library' },
+    setup: 'Kan, Sophea and Dara live along the same straight road, Street 63. They want to meet at one spot and then walk to the community library together. Where should they meet so that their <b>total</b> walking distance is the least?',
+    img: { src: 'img/p4/t10-explore.webp', alt: 'Kan, Sophea and Dara walking along a straight road towards the library' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 214 q170 -24 340 0 v66 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#9edcaa"/>
       <rect x="10" y="226" width="320" height="24" rx="12" fill="#e9d8b8" ${S}/>
       ${kid('arjun', { x: 46, y: 104, s: .72, pose: 'wave' })}${kid('chloe', { x: 126, y: 104, s: .72, pose: 'think', mood: 'think' })}${kid('weiming', { x: 292, y: 104, s: .72, pose: 'wave', flip: true })}
       <rect x="150" y="36" width="128" height="40" rx="10" fill="#fff" ${S}/><text x="214" y="62" text-anchor="middle" ${HF} font-size="18" fill="#d6453a">Meet here?</text>
       <line x1="214" y1="76" x2="214" y2="226" stroke="${INK}" stroke-width="3" stroke-dasharray="6 6"/>
-      <g ${NF} font-size="13" fill="${INK}" text-anchor="middle"><text x="46" y="270">0 m</text><text x="126" y="270">200 m</text><text x="292" y="270">700 m</text><text x="214" y="270">?</text></g>`, 'Arjun, Dayang and Wei Ming standing along a road wondering where to meet'),
+      <g ${NF} font-size="13" fill="${INK}" text-anchor="middle"><text x="46" y="270">0 m</text><text x="126" y="270">200 m</text><text x="292" y="270">700 m</text><text x="214" y="270">?</text></g>`, 'Kan, Sophea and Dara standing along a road wondering where to meet'),
     steps: [
-      { who: 'weiming', text: 'Let\'s draw a number line. Arjun is at the 0 m mark, Dayang is at 200 m and I am at 700 m.',
-        art: () => road([{ p: 0, name: 'Arjun' }, { p: 200, name: 'Dayang' }, { p: 700, name: 'Wei Ming' }], 800, { W: 430, label: 'Arjun at 0 m, Dayang at 200 m, Wei Ming at 700 m' }) },
-      { who: 'chloe', mood: 'think', text: 'How about halfway between the two ends, at the 350 m mark? Arjun walks 350 m, I walk 150 m and Wei Ming walks 350 m. Total: <b>850 m</b>.' },
-      { who: 'arjun', text: 'Let\'s try other spots and compare. Meeting at Dayang\'s home is the best so far!',
-        art: () => tbl(['Meet at', 'Arjun + Dayang + Wei Ming', 'Total'], [
+      { who: 'weiming', text: 'Let\'s draw a number line. Kan is at the 0 m mark, Sophea is at 200 m and I am at 700 m.',
+        art: () => road([{ p: 0, name: 'Kan' }, { p: 200, name: 'Sophea' }, { p: 700, name: 'Dara' }], 800, { W: 430, label: 'Kan at 0 m, Sophea at 200 m, Dara at 700 m' }) },
+      { who: 'chloe', mood: 'think', text: 'How about halfway between the two ends, at the 350 m mark? Kan walks 350 m, I walk 150 m and Dara walks 350 m. Total: <b>850 m</b>.' },
+      { who: 'arjun', text: 'Let\'s try other spots and compare. Meeting at Sophea\'s home is the best so far!',
+        art: () => tbl(['Meet at', 'Kan + Sophea + Dara', 'Total'], [
           ['0&nbsp;m', '0 + 200 + 700', '900&nbsp;m'], ['100&nbsp;m', '100 + 100 + 600', '800&nbsp;m'],
           [{ v: '200&nbsp;m', cls: 'hl' }, { v: '200 + 0 + 500', cls: 'hl' }, { v: '<b>700&nbsp;m</b>', cls: 'hl' }],
           ['350&nbsp;m', '350 + 150 + 350', '850&nbsp;m'], ['700&nbsp;m', '700 + 500 + 0', '1200&nbsp;m']]) },
-      { who: 'leo', text: 'Here\'s why. Arjun and Wei Ming are 700 m apart. Anywhere <b>between</b> them, those two walk 700 m altogether. The only walk we can change is Dayang\'s, and it is 0 when we meet <b>at the middle person</b>.' },
-      { who: 'aisyah', text: 'Now I join them! I live at the 900 m mark. With 4 people there are <b>two</b> middle people: Dayang and Wei Ming.',
-        art: () => road([{ p: 0, name: 'Arjun' }, { p: 200, name: 'Dayang' }, { p: 700, name: 'Wei Ming' }, { p: 900, name: 'Aisyah' }], 900, { W: 430, range: [200, 700], label: 'Four friends; the best meeting spots are between Dayang and Wei Ming' }) },
-      { who: 'leo', text: 'Pair up from the outside. Arjun and Aisyah always walk 900 m together; Dayang and Wei Ming always walk 500 m together. So <b>any</b> spot in the green part gives the least total: 900 + 500 = <b>1400 m</b>.' },
+      { who: 'leo', text: 'Here\'s why. Kan and Dara are 700 m apart. Anywhere <b>between</b> them, those two walk 700 m altogether. The only walk we can change is Sophea\'s, and it is 0 when we meet <b>at the middle person</b>.' },
+      { who: 'aisyah', text: 'Now I join them! I live at the 900 m mark. With 4 people there are <b>two</b> middle people: Sophea and Dara.',
+        art: () => road([{ p: 0, name: 'Kan' }, { p: 200, name: 'Sophea' }, { p: 700, name: 'Dara' }, { p: 900, name: 'Safiyah' }], 900, { W: 430, range: [200, 700], label: 'Four friends; the best meeting spots are between Sophea and Dara' }) },
+      { who: 'leo', text: 'Pair up from the outside. Kan and Safiyah always walk 900 m together; Sophea and Dara always walk 500 m together. So <b>any</b> spot in the green part gives the least total: 900 + 500 = <b>1400 m</b>.' },
       { who: 'arjun', mood: 'think', text: 'And if 3 people live in the same block, I count it as 3 points. Find the <b>middle person</b>, not the middle of the road!' },
     ],
   },
@@ -306,55 +306,55 @@ const t10 = {
   ],
   practice: [
     { id: 'a', level: 1, type: 'mcq', prompt: 'Three blocks of flats stand along a straight road. The numbers show how far each block is from the start of the road. Where should a new bus stop go so that the <b>total</b> distance from the three blocks to the bus stop is the least?',
-      art: road([{ p: 0, name: 'Blk 12' }, { p: 300, name: 'Blk 15' }, { p: 800, name: 'Blk 20' }], 800, { label: 'Blk 12 at 0 m, Blk 15 at 300 m, Blk 20 at 800 m', maxw: 520 }),
-      options: ['At Blk 12', 'At Blk 15', 'At the 400 m mark (halfway between Blk 12 and Blk 20)', 'At Blk 20'], answer: 1,
+      art: road([{ p: 0, name: 'Block 12' }, { p: 300, name: 'Block 15' }, { p: 800, name: 'Block 20' }], 800, { label: 'Block 12 at 0 m, Block 15 at 300 m, Block 20 at 800 m', maxw: 520 }),
+      options: ['At Block 12', 'At Block 15', 'At the 400 m mark (halfway between Block 12 and Block 20)', 'At Block 20'], answer: 1,
       hint: 'There are 3 blocks. Which one is in the middle?',
-      solution: ['With 3 points, the best place is the middle point.', 'Check: at Blk 15 the total is 300 + 0 + 500 = 800 m. At the 400 m mark it is 400 + 100 + 400 = 900 m.', 'The bus stop should be at <b>Blk 15</b>.'] },
+      solution: ['With 3 points, the best place is the middle point.', 'Check: at Block 15 the total is 300 + 0 + 500 = 800 m. At the 400 m mark it is 400 + 100 + 400 = 900 m.', 'The bus stop should be at <b>Block 15</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Using the same three blocks (0 m, 300 m and 800 m), the bus stop is built at the best place. What is the least total distance from the three blocks to the bus stop?',
       template: '{0} m', blanks: [{ answer: 800 }],
-      hint: 'Put the bus stop at Blk 15 and add the three distances.',
-      solution: ['Blk 12 to Blk 15: 300 m.', 'Blk 15 to the bus stop: 0 m.', 'Blk 20 to Blk 15: 800 − 300 = 500 m.', 'Total = 300 + 0 + 500 = <b>800 m</b>. It is the same as the distance between the two end blocks!'] },
+      hint: 'Put the bus stop at Block 15 and add the three distances.',
+      solution: ['Block 12 to Block 15: 300 m.', 'Block 15 to the bus stop: 0 m.', 'Block 20 to Block 15: 800 − 300 = 500 m.', 'Total = 300 + 0 + 500 = <b>800 m</b>. It is the same as the distance between the two end blocks!'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'Five friends live along a straight jogging path in the park. They want to meet at one place so that their <b>total</b> walking distance is the least. Where should they meet?',
-      art: road([{ p: 0, name: 'Hafiz' }, { p: 100, name: 'Priya' }, { p: 250, name: 'Kumar' }, { p: 600, name: 'Mei Ling' }, { p: 900, name: 'Jalong' }], 900, { icon: 'dot', label: 'Hafiz 0 m, Priya 100 m, Kumar 250 m, Mei Ling 600 m, Jalong 900 m', maxw: 560 }),
-      options: ['At Priya\'s home', 'At Kumar\'s home', 'At the 370 m mark (the average of their positions)', 'At the 450 m mark (halfway between Hafiz and Jalong)'], answer: 1,
+      art: road([{ p: 0, name: 'Musa' }, { p: 100, name: 'Leakhena' }, { p: 250, name: 'Kosal' }, { p: 600, name: 'Chenda' }, { p: 900, name: 'Prou' }], 900, { icon: 'dot', label: 'Musa 0 m, Leakhena 100 m, Kosal 250 m, Chenda 600 m, Prou 900 m', maxw: 560 }),
+      options: ['At Leakhena\'s home', 'At Kosal\'s home', 'At the 370 m mark (the average of their positions)', 'At the 450 m mark (halfway between Musa and Prou)'], answer: 1,
       hint: '5 is an odd number. Line the friends up in order. Who is in the middle?',
-      solution: ['In order: Hafiz, Priya, <b>Kumar</b>, Mei Ling, Jalong. Kumar is 3rd of 5, the middle person.', 'If they meet anywhere else, say a little to the right of Kumar, then 3 friends (Hafiz, Priya, Kumar) walk more and only 2 friends walk less. The total goes up.', 'The best place is <b>Kumar\'s home</b>. (Neither the average nor the halfway point is best!)'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'The five friends from the last question (at 0 m, 100 m, 250 m, 600 m and 900 m) meet at Kumar\'s home. What is their total walking distance?',
+      solution: ['In order: Musa, Leakhena, <b>Kosal</b>, Chenda, Prou. Kosal is 3rd of 5, the middle person.', 'If they meet anywhere else, say a little to the right of Kosal, then 3 friends (Musa, Leakhena, Kosal) walk more and only 2 friends walk less. The total goes up.', 'The best place is <b>Kosal\'s home</b>. (Neither the average nor the halfway point is best!)'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'The five friends from the last question (at 0 m, 100 m, 250 m, 600 m and 900 m) meet at Kosal\'s home. What is their total walking distance?',
       template: '{0} m', blanks: [{ answer: 1400 }],
-      hint: 'Pair up from the outside: Hafiz with Jalong, Priya with Mei Ling.',
-      solution: ['Hafiz and Jalong walk 900 − 0 = 900 m altogether.', 'Priya and Mei Ling walk 600 − 100 = 500 m altogether.', 'Kumar walks 0 m.', 'Total = 900 + 500 + 0 = <b>1400 m</b>.'] },
+      hint: 'Pair up from the outside: Musa with Prou, Leakhena with Chenda.',
+      solution: ['Musa and Prou walk 900 − 0 = 900 m altogether.', 'Leakhena and Chenda walk 600 − 100 = 500 m altogether.', 'Kosal walks 0 m.', 'Total = 900 + 500 + 0 = <b>1400 m</b>.'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'Four blocks are along a straight road. A new playground will be built on the road so that the total distance from the four blocks is the least. Which of these places are <b>best</b>?',
-      art: road([{ p: 0, name: 'Blk 401' }, { p: 200, name: 'Blk 405' }, { p: 500, name: 'Blk 409' }, { p: 1000, name: 'Blk 413' }], 1000, { label: 'Blk 401 at 0 m, Blk 405 at 200 m, Blk 409 at 500 m, Blk 413 at 1000 m', maxw: 560 }),
-      options: ['At Blk 405 (200 m)', 'At the 350 m mark', 'At Blk 409 (500 m)', 'At the 100 m mark', 'At the 750 m mark'], answer: [0, 1, 2],
+      art: road([{ p: 0, name: 'Block 401' }, { p: 200, name: 'Block 405' }, { p: 500, name: 'Block 409' }, { p: 1000, name: 'Block 413' }], 1000, { label: 'Block 401 at 0 m, Block 405 at 200 m, Block 409 at 500 m, Block 413 at 1000 m', maxw: 560 }),
+      options: ['At Block 405 (200 m)', 'At the 350 m mark', 'At Block 409 (500 m)', 'At the 100 m mark', 'At the 750 m mark'], answer: [0, 1, 2],
       hint: 'With 4 blocks there are two middle blocks. What happens to the total anywhere between them?',
-      solution: ['The two middle blocks are Blk 405 (200 m) and Blk 409 (500 m).', 'Anywhere from 200 m to 500 m: the end blocks walk 1000 m together and the middle blocks walk 300 m together. Total = 1300 m.', 'At the 100 m mark: 100 + 100 + 400 + 900 = 1500 m. At the 750 m mark: 750 + 550 + 250 + 250 = 1800 m. Both are more.', 'Best: <b>Blk 405, the 350 m mark and Blk 409</b>.'] },
+      solution: ['The two middle blocks are Block 405 (200 m) and Block 409 (500 m).', 'Anywhere from 200 m to 500 m: the end blocks walk 1000 m together and the middle blocks walk 300 m together. Total = 1300 m.', 'At the 100 m mark: 100 + 100 + 400 + 900 = 1500 m. At the 750 m mark: 750 + 550 + 250 + 250 = 1800 m. Both are more.', 'Best: <b>Block 405, the 350 m mark and Block 409</b>.'] },
     { id: 'f', level: 2, type: 'mcq', prompt: 'Pupils from four blocks along a straight road take the same school bus. The purple labels show how many pupils live in each block. Where should the bus pick them up so that the total walking distance of <b>all the pupils</b> is the least?',
-      art: road([{ p: 0, name: 'Blk A', n: '15' }, { p: 300, name: 'Blk B', n: '10' }, { p: 600, name: 'Blk C', n: '12' }, { p: 1000, name: 'Blk D', n: '20' }], 1000, { label: 'Blk A 15 pupils at 0 m, Blk B 10 at 300 m, Blk C 12 at 600 m, Blk D 20 at 1000 m', maxw: 560 }),
-      options: ['Blk A', 'Blk B', 'Blk C', 'Blk D'], answer: 2,
+      art: road([{ p: 0, name: 'Block A', n: '15' }, { p: 300, name: 'Block B', n: '10' }, { p: 600, name: 'Block C', n: '12' }, { p: 1000, name: 'Block D', n: '20' }], 1000, { label: 'Block A 15 pupils at 0 m, Block B 10 at 300 m, Block C 12 at 600 m, Block D 20 at 1000 m', maxw: 560 }),
+      options: ['Block A', 'Block B', 'Block C', 'Block D'], answer: 2,
       hint: 'There are 57 pupils. Line them all up along the road. Where does the middle pupil (the 29th) live?',
-      solution: ['Total pupils = 15 + 10 + 12 + 20 = 57. The middle pupil is the 29th (28 on each side).', 'Counting from the left: Blk A has pupils 1–15, Blk B has 16–25, Blk C has 26–37, Blk D has 38–57.', 'The 29th pupil lives in Blk C, so the bus should stop at <b>Blk C</b>.', 'Blk D has the most pupils, but it is not the best choice. Count people, not blocks!'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'In the last question, the bus stops at Blk C. Every pupil walks along the road to the bus. What is the total walking distance of all 57 pupils? Give your answer in <b>kilometres</b>.',
-      art: road([{ p: 0, name: 'Blk A', n: '15' }, { p: 300, name: 'Blk B', n: '10' }, { p: 600, name: 'Blk C', n: '12' }, { p: 1000, name: 'Blk D', n: '20' }], 1000, { stop: 600, label: 'The bus stops at Blk C', maxw: 560 }),
+      solution: ['Total pupils = 15 + 10 + 12 + 20 = 57. The middle pupil is the 29th (28 on each side).', 'Counting from the left: Block A has pupils 1–15, Block B has 16–25, Block C has 26–37, Block D has 38–57.', 'The 29th pupil lives in Block C, so the bus should stop at <b>Block C</b>.', 'Block D has the most pupils, but it is not the best choice. Count people, not blocks!'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'In the last question, the bus stops at Block C. Every pupil walks along the road to the bus. What is the total walking distance of all 57 pupils? Give your answer in <b>kilometres</b>.',
+      art: road([{ p: 0, name: 'Block A', n: '15' }, { p: 300, name: 'Block B', n: '10' }, { p: 600, name: 'Block C', n: '12' }, { p: 1000, name: 'Block D', n: '20' }], 1000, { stop: 600, label: 'The bus stops at Block C', maxw: 560 }),
       template: '{0} km', blanks: [{ answer: 20 }],
-      hint: 'Each pupil in Blk A walks 600 m. Multiply by the number of pupils in each block, add, then change metres to kilometres.',
-      solution: ['Blk A: 15 pupils × 600 m = 9000 m', 'Blk B: 10 pupils × 300 m = 3000 m', 'Blk C: 12 pupils × 0 m = 0 m', 'Blk D: 20 pupils × 400 m = 8000 m', 'Total = 9000 + 3000 + 8000 = 20 000 m = <b>20 km</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'For a beach clean-up day at Port Dickson, 12 volunteers stand at Posts 1 to 12 along a straight path. Neighbouring posts are <b>100 m</b> apart. Afterwards, they all walk along the path to one meeting point. What is the <b>least</b> total distance they walk altogether?',
+      hint: 'Each pupil in Block A walks 600 m. Multiply by the number of pupils in each block, add, then change metres to kilometres.',
+      solution: ['Block A: 15 pupils × 600 m = 9000 m', 'Block B: 10 pupils × 300 m = 3000 m', 'Block C: 12 pupils × 0 m = 0 m', 'Block D: 20 pupils × 400 m = 8000 m', 'Total = 9000 + 3000 + 8000 = 20 000 m = <b>20 km</b>.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'For a beach clean-up day at Kep, 12 volunteers stand at Posts 1 to 12 along a straight path. Neighbouring posts are <b>100 m</b> apart. Afterwards, they all walk along the path to one meeting point. What is the <b>least</b> total distance they walk altogether?',
       art: road(Array.from({ length: 12 }, (_, i) => ({ p: i * 100, name: String(i + 1), sub: '' })), 1100, { icon: 'dot', showM: false, gapLabel: [0, 100, '100 m'], label: 'Posts 1 to 12, each 100 m apart', maxw: 600 }),
       template: '{0} m', blanks: [{ answer: 3600 }],
       hint: '12 is even, so meet between the two middle posts. Pair up Post 1 with Post 12, Post 2 with Post 11, and so on.',
       solution: ['The two middle posts are Post 6 and Post 7. Meet anywhere from Post 6 to Post 7.', 'Pairs: Posts 1 and 12 are 1100 m apart; 2 and 11: 900 m; 3 and 10: 700 m; 4 and 9: 500 m; 5 and 8: 300 m; 6 and 7: 100 m.', 'Total = 1100 + 900 + 700 + 500 + 300 + 100 = <b>3600 m</b>.'] },
   ],
-  adult: 'Links to KSSR Mathematics Year 4 (Whole Numbers and Operations; Measurement: adding, subtracting and converting lengths in m and km). The best meeting point on a line is the <b>median</b>, which pupils meet in KSSR Year 5 data handling (mode, median, mean and range). Using it to minimise total distance is <b>Enrichment (KBAT)</b>. Common mistakes: choosing the halfway point between the two ends or the average position; in "weighted" problems, choosing the block with the most people instead of the middle person. Tip: list everyone in order along the road and count in to the middle from both ends.',
+  adult: 'Links to the MoEYS Grade 4 curriculum (Number: adding and multiplying whole numbers; Measurement: km, m and converting lengths). The best meeting point on a line is the <b>median</b>, which is not named in the MoEYS Grades 1–6 curriculum (Grade 5 teaches the mean). Using it to minimise total distance is <b>Enrichment</b>. Common mistakes: choosing the halfway point between the two ends or the average position; in "weighted" problems, choosing the block with the most people instead of the middle person. Tip: list everyone in order along the road and count in to the middle from both ends.',
 };
 
 /* ===================== Topic 11 ===================== */
-// Explore puzzle: exactly one person lies. Statements are functions of who ate the kuih.
-const SUS = ['Hafiz', 'Mei Ling', 'Ravi', 'Siti'];
+// Explore puzzle: exactly one person lies. Statements are functions of who ate the cake.
+const SUS = ['Musa', 'Chenda', 'Rithy', 'Sreymom'];
 const SAY = [
-  ['Hafiz', '"Siti ate it."', c => c === 'Siti'],
-  ['Mei Ling', '"I didn\'t eat it."', c => c !== 'Mei Ling'],
-  ['Ravi', '"Hafiz is telling the truth."', c => c === 'Siti'],   // true exactly when Hafiz\'s sentence is true
-  ['Siti', '"I didn\'t eat it."', c => c !== 'Siti'],
+  ['Musa', '"Sreymom ate it."', c => c === 'Sreymom'],
+  ['Chenda', '"I didn\'t eat it."', c => c !== 'Chenda'],
+  ['Rithy', '"Musa is telling the truth."', c => c === 'Sreymom'],   // true exactly when Musa\'s sentence is true
+  ['Sreymom', '"I didn\'t eat it."', c => c !== 'Sreymom'],
 ];
 function suppose() {
   const rows = SUS.map(c => {
@@ -368,14 +368,14 @@ function suppose() {
 const queueArt = () => svg('0 0 470 120', `<rect x="6" y="14" width="86" height="96" rx="10" fill="#ffe1b0" ${S}/><rect x="6" y="14" width="86" height="26" rx="10" fill="#ff6b5b" ${S}/>
   <text x="49" y="33" text-anchor="middle" ${HF} font-size="14" fill="#fff">DRINKS</text>${A.cup(30, 56, .7, { w: 20, h: 28, color: '#ffc94a' })}${A.cup(56, 56, .7, { w: 20, h: 28, color: '#ff8fb1' })}
   ${['1st', '2nd', '3rd', '4th', '5th'].map((t, i) => `<rect x="${108 + i * 72}" y="44" width="62" height="50" rx="10" fill="${i === 2 ? '#fff3b0' : '#fff'}" ${S} ${i === 2 ? '' : 'stroke-dasharray="7 6"'}/><text x="${139 + i * 72}" y="112" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${t}</text><text x="${139 + i * 72}" y="76" text-anchor="middle" ${HF} font-size="22" fill="#7b61ff">?</text>`).join('')}`, 'A queue of five places at the drinks stall', 'style="max-width:480px"');
-const g11a = ['Ahmad', 'Xin Yi', 'Priya'], f11a = ['chicken rice', 'laksa', 'satay'];
-const g11d = ['Farah', 'Jun Jie', 'Kumar', 'Daniel'], f11d = ['kuih lapis', 'pineapple tarts', 'curry puffs', 'murukku'];
+const g11a = ['Ahmad', 'Ly', 'Leakhena'], f11a = ['fried rice', 'kuy teav', 'skewers'];
+const g11d = ['Theary', 'Meng', 'Kosal', 'Visal'], f11d = ['layer cake', 'num akor', 'spring rolls', 'chive cakes'];
 const answerTbl = sol => tbl(null, Object.entries(sol).map(([k, v]) => [k, v]), '', true);
 
 const t11 = {
   id: 't11',
   title: 'Detective Logic Games',
-  intro: 'Someone ate the last kuih, and somebody is not telling the truth! Put on your detective hat and use clues, tables and clever "suppose" thinking to crack each case.',
+  intro: 'Someone ate the last piece of cake, and somebody is not telling the truth! Put on your detective hat and use clues, tables and clever "suppose" thinking to crack each case.',
   skills: ['Logic', 'Truth and lies', 'Logic grids'],
   img: { src: 'img/p4/t11-banner.webp', alt: 'Two children in detective hats searching a classroom with magnifying glasses' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#f1edff"/>
@@ -391,8 +391,8 @@ const t11 = {
     ${detHat(70, 200, .9)}
     <text x="250" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Who did it?</text>`, 'A magnifying glass and a logic grid with ticks and crosses'),
   explore: {
-    setup: 'After the class party, the last piece of kuih lapis has disappeared! One of four classmates ate it. Each of them says one sentence. Cikgu Rahman knows that <b>exactly one</b> of the four is lying. Cikgu Rahman hopes the one who ate it will simply own up. Meanwhile, Dayang and Arjun put on their detective hats.',
-    img: { src: 'img/p4/t11-explore.webp', alt: 'Dayang and Arjun in detective hats inspecting an empty plate of crumbs after the class party' },
+    setup: 'After the class party, the last piece of layer cake (num chak chan) has disappeared! One of four classmates ate it. Each of them says one sentence. Teacher Sokha knows that <b>exactly one</b> of the four is lying. Teacher Sokha hopes the one who ate it will simply own up. Meanwhile, Sophea and Kan put on their detective hats.',
+    img: { src: 'img/p4/t11-explore.webp', alt: 'Sophea and Kan in detective hats inspecting an empty plate of crumbs after the class party' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <rect x="0" y="0" width="340" height="70" rx="20" fill="#ffd8e6"/>
       ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${20 + i * 54} 30 l12 18 l12 -18" fill="none" stroke="${['#ff6b5b', '#ffc94a', '#3dbb6b', '#4aa8ff', '#7b61ff', '#0f9d94'][i]}" stroke-width="5" stroke-linecap="round"/>`).join('')}
@@ -402,13 +402,13 @@ const t11 = {
       ${A.kuehBox(128, 172, {}, { w: 92, h: 42 })}
       <g fill="#ff8fb1"><circle cx="146" cy="207" r="2.5"/><circle cx="172" cy="210" r="2"/><circle cx="196" cy="206" r="2.5"/><circle cx="160" cy="200" r="2"/></g>
       ${magnifier(110, 150, .5, -20)}
-      <text x="175" y="160" text-anchor="middle" ${HF} font-size="30" fill="#7b61ff">?</text>`, 'Dayang in a detective hat and Arjun looking at an empty kuih box'),
+      <text x="175" y="160" text-anchor="middle" ${HF} font-size="30" fill="#7b61ff">?</text>`, 'Sophea in a detective hat and Kan looking at an empty cake box'),
     steps: [
       { who: 'chloe', text: 'Here is what the four classmates said:',
         art: () => says(SAY.map(([w, s]) => [w, s.slice(1, -1)])) },
-      { who: 'arjun', mood: 'think', text: 'Look at Hafiz and Siti. Hafiz says Siti ate it; Siti says she didn\'t. They say <b>opposite</b> things, so exactly one of them is true and the other is a lie!' },
-      { who: 'chloe', text: 'There is only <b>one</b> liar, and it must be Hafiz or Siti. So Mei Ling and Ravi are both telling the truth.' },
-      { who: 'weiming', text: 'Ravi tells the truth, and he says Hafiz is telling the truth. So Hafiz is honest… which means <b>Siti</b> ate the kuih lapis, and Siti is the liar!' },
+      { who: 'arjun', mood: 'think', text: 'Look at Musa and Sreymom. Musa says Sreymom ate it; Sreymom says she didn\'t. They say <b>opposite</b> things, so exactly one of them is true and the other is a lie!' },
+      { who: 'chloe', text: 'There is only <b>one</b> liar, and it must be Musa or Sreymom. So Chenda and Rithy are both telling the truth.' },
+      { who: 'weiming', text: 'Rithy tells the truth, and he says Musa is telling the truth. So Musa is honest… which means <b>Sreymom</b> ate the layer cake, and Sreymom is the liar!' },
       { who: 'leo', text: 'Good detectives always <b>check</b>. Suppose each person ate it in turn, and count the liars. Only one case gives exactly one liar:', art: suppose },
       { who: 'aisyah', text: 'For "who is who" puzzles, I use a <b>logic grid</b>. I put ✗ for "no" and ✓ for "yes". Each row and each column ends up with exactly one ✓.' },
     ],
@@ -420,48 +420,48 @@ const t11 = {
     { title: 'Check every clue', text: 'When you think you have cracked the case, test your answer against <b>all</b> the clues.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: `Ahmad, Xin Yi and Priya each have a different favourite hawker food: chicken rice, laksa or satay.<br><b>Clue 1:</b> Ahmad\'s favourite is not satay.<br><b>Clue 2:</b> Priya\'s favourite is laksa.<br>What is Xin Yi\'s favourite food?${lgrid(g11a, f11a)}`,
-      options: ['Chicken rice', 'Laksa', 'Satay'], answer: 2,
-      hint: 'Put a ✓ for Priya and laksa first, and ✗ for everything else in that row and column. Then use Clue 1.',
-      solution: ['Clue 2: Priya likes laksa, so nobody else likes laksa, and Priya does not like the others.', 'Ahmad does not like laksa (Priya does) or satay (Clue 1), so Ahmad likes chicken rice.', answerTbl({ Ahmad: 'chicken rice', 'Xin Yi': 'satay', Priya: 'laksa' }), 'The only food left for Xin Yi is <b>satay</b>.'] },
-    { id: 'b', level: 1, type: 'mcq', prompt: `A ball knocked over Auntie Ong\'s flower pot in the lobby of their apartment block. One of Kumar, Nurul and Daniel kicked it.${says([['Kumar', 'Nurul kicked it.'], ['Nurul', 'Kumar is lying.'], ['Daniel', 'I didn\'t kick it.']])}Only <b>one</b> of them is telling the truth. Who kicked the ball?`,
-      options: ['Kumar', 'Nurul', 'Daniel'], answer: 2,
-      hint: 'Kumar and Nurul say opposite things, so exactly one of them tells the truth. What does that tell you about Daniel?',
-      solution: ['Kumar and Nurul clash, so one of them tells the truth and the other lies.', 'Only one person tells the truth, so Daniel must be lying.', 'Daniel\'s "I didn\'t kick it" is false, so <b>Daniel</b> kicked the ball.', 'Check: Kumar\'s sentence is false, Nurul\'s is true, Daniel\'s is false. Exactly one is true ✓'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: 'Five pupils queue at the canteen drinks stall: Siti, Jun Jie, Daniel, Ravi and Nurul.<br>• Nobody is in front of Siti.<br>• Daniel is right behind Jun Jie.<br>• Nurul is right behind Ravi.<br>• Ravi is not 2nd in the queue.<br>Who is <b>3rd</b> in the queue?',
+    { id: 'a', level: 1, type: 'mcq', prompt: `Ahmad, Ly and Leakhena each have a different favourite stall food: fried rice, kuy teav (noodle soup) or grilled skewers.<br><b>Clue 1:</b> Ahmad\'s favourite is not skewers.<br><b>Clue 2:</b> Leakhena\'s favourite is kuy teav.<br>What is Ly\'s favourite food?${lgrid(g11a, f11a)}`,
+      options: ['Fried rice', 'Kuy teav', 'Skewers'], answer: 2,
+      hint: 'Put a ✓ for Leakhena and kuy teav first, and ✗ for everything else in that row and column. Then use Clue 1.',
+      solution: ['Clue 2: Leakhena likes kuy teav, so nobody else likes kuy teav, and Leakhena does not like the others.', 'Ahmad does not like kuy teav (Leakhena does) or skewers (Clue 1), so Ahmad likes fried rice.', answerTbl({ Ahmad: 'fried rice', Ly: 'skewers', Leakhena: 'kuy teav' }), 'The only food left for Ly is <b>skewers</b>.'] },
+    { id: 'b', level: 1, type: 'mcq', prompt: `A ball knocked over Grandma Kim\'s flower pot in the lobby of their block of flats. One of Kosal, Mariam and Visal kicked it.${says([['Kosal', 'Mariam kicked it.'], ['Mariam', 'Kosal is lying.'], ['Visal', 'I didn\'t kick it.']])}Only <b>one</b> of them is telling the truth. Who kicked the ball?`,
+      options: ['Kosal', 'Mariam', 'Visal'], answer: 2,
+      hint: 'Kosal and Mariam say opposite things, so exactly one of them tells the truth. What does that tell you about Visal?',
+      solution: ['Kosal and Mariam clash, so one of them tells the truth and the other lies.', 'Only one person tells the truth, so Visal must be lying.', 'Visal\'s "I didn\'t kick it" is false, so <b>Visal</b> kicked the ball.', 'Check: Kosal\'s sentence is false, Mariam\'s is true, Visal\'s is false. Exactly one is true ✓'] },
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Five pupils queue at the drinks stall by the school gate: Sreymom, Meng, Visal, Rithy and Mariam.<br>• Nobody is in front of Sreymom.<br>• Visal is right behind Meng.<br>• Mariam is right behind Rithy.<br>• Rithy is not 2nd in the queue.<br>Who is <b>3rd</b> in the queue?',
       art: queueArt(),
-      options: ['Jun Jie', 'Daniel', 'Ravi', 'Nurul'], answer: 1,
-      hint: 'Siti is 1st. The other four make two pairs that stand together. Which pair can start at 2nd place?',
-      solution: ['Siti is 1st, so places 2 to 5 are for the pairs "Jun Jie, Daniel" and "Ravi, Nurul".', 'Ravi is not 2nd, so the Ravi–Nurul pair must be 4th and 5th.', 'Then Jun Jie is 2nd and Daniel is 3rd.', 'The queue is Siti, Jun Jie, <b>Daniel</b>, Ravi, Nurul.'] },
-    { id: 'd', level: 2, type: 'mcq', prompt: `For Malaysia Day, Farah, Jun Jie, Kumar and Daniel each brought a different snack. Kuih lapis and pineapple tarts are <b>sweet</b>; curry puffs and murukku are <b>savoury</b>.<br><b>Clue 1:</b> Farah brought something sweet.<br><b>Clue 2:</b> Daniel brought something savoury, but not curry puffs.<br><b>Clue 3:</b> Jun Jie did not bring pineapple tarts or curry puffs.<br>Who brought the <b>curry puffs</b>?${lgrid(g11d, f11d)}`,
-      options: ['Farah', 'Jun Jie', 'Kumar', 'Daniel'], answer: 2,
-      hint: 'Start with Daniel: which savoury snack is left for him? Then look at Jun Jie.',
-      solution: ['Clue 2: Daniel\'s snack is savoury but not curry puffs, so Daniel brought <b>murukku</b>.', 'Clue 3: Jun Jie did not bring pineapple tarts or curry puffs, and murukku is taken, so Jun Jie brought <b>kuih lapis</b>.', 'Clue 1: Farah brought something sweet. Kuih lapis is taken, so Farah brought <b>pineapple tarts</b>.',
-        answerTbl({ Farah: 'pineapple tarts', 'Jun Jie': 'kuih lapis', Kumar: 'curry puffs', Daniel: 'murukku' }), '<b>Kumar</b> brought the curry puffs.'] },
+      options: ['Meng', 'Visal', 'Rithy', 'Mariam'], answer: 1,
+      hint: 'Sreymom is 1st. The other four make two pairs that stand together. Which pair can start at 2nd place?',
+      solution: ['Sreymom is 1st, so places 2 to 5 are for the pairs "Meng, Visal" and "Rithy, Mariam".', 'Rithy is not 2nd, so the Rithy–Mariam pair must be 4th and 5th.', 'Then Meng is 2nd and Visal is 3rd.', 'The queue is Sreymom, Meng, <b>Visal</b>, Rithy, Mariam.'] },
+    { id: 'd', level: 2, type: 'mcq', prompt: `For the class Water Festival party, Theary, Meng, Kosal and Visal each brought a different snack. Layer cake and num akor (little coconut rice cakes) are <b>sweet</b>; spring rolls and chive cakes are <b>savoury</b>.<br><b>Clue 1:</b> Theary brought something sweet.<br><b>Clue 2:</b> Visal brought something savoury, but not spring rolls.<br><b>Clue 3:</b> Meng did not bring num akor or spring rolls.<br>Who brought the <b>spring rolls</b>?${lgrid(g11d, f11d)}`,
+      options: ['Theary', 'Meng', 'Kosal', 'Visal'], answer: 2,
+      hint: 'Start with Visal: which savoury snack is left for him? Then look at Meng.',
+      solution: ['Clue 2: Visal\'s snack is savoury but not spring rolls, so Visal brought <b>chive cakes</b>.', 'Clue 3: Meng did not bring num akor or spring rolls, and chive cakes are taken, so Meng brought <b>layer cake</b>.', 'Clue 1: Theary brought something sweet. Layer cake is taken, so Theary brought <b>num akor</b>.',
+        answerTbl({ Theary: 'num akor', Meng: 'layer cake', Kosal: 'spring rolls', Visal: 'chive cakes' }), '<b>Kosal</b> brought the spring rolls.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: `The robotics club cupboard has a padlock with a 3-digit code. The three digits are all <b>different</b>. Here are some guesses and what they tell you:${tbl(['Guess', 'What we know'], [['9 5 6', 'One digit is correct and in the right place.'], ['6 8 7', 'One digit is correct but in the wrong place.'], ['7 4 3', 'Two digits are correct, but both are in the wrong place.'], ['3 2 8', 'Nothing is correct.']])}What is the code?`,
       template: 'The code is {0}', blanks: [{ answer: '974', kind: 'text' }],
       hint: 'Start with the guess where <b>nothing</b> is correct. Cross those digits out of the other guesses.',
       solution: ['3 2 8: nothing is correct, so 3, 2 and 8 are not in the code.', '7 4 3: two digits are correct. 3 is out, so <b>7 and 4</b> are in the code. Both are in the wrong place: 7 is not 1st and 4 is not 2nd.',
         '6 8 7: 8 is out and 7 is in, so 7 is the one correct digit and 6 is not in the code. 7 is in the wrong place, so 7 is not 3rd. So <b>7 is 2nd</b>.',
         '9 5 6: one digit is correct and in the right place. 6 is out, and 5 would have to be 2nd, but 7 is 2nd. So <b>9 is 1st</b> (and 5 is not in the code).', '4 is not 2nd, so 4 is 3rd. The code is <b>974</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: `At a Maths Club session in the school library, five friends play a truth game. Each one says one sentence.${says([['Ali', 'Exactly 1 of us is lying.'], ['Bee Lian', 'Exactly 2 of us are lying.'], ['Charmaine', 'Exactly 3 of us are lying.'], ['Dinesh', 'Exactly 4 of us are lying.'], ['Elena', 'All 5 of us are lying.']])}How many of them are lying?`,
+    { id: 'f', level: 2, type: 'blanks', prompt: `At a Maths Club session in the school library, five friends play a truth game. Each one says one sentence.${says([['Ali', 'Exactly 1 of us is lying.'], ['Bopha', 'Exactly 2 of us are lying.'], ['Chanthou', 'Exactly 3 of us are lying.'], ['Dalin', 'Exactly 4 of us are lying.'], ['Rachana', 'All 5 of us are lying.']])}How many of them are lying?`,
       template: '{0} of them are lying.', blanks: [{ answer: 4, size: 'sm' }],
       hint: 'Can two of these sentences be true at the same time? Could all five sentences be false?',
-      solution: ['The sentences give different numbers, so <b>at most one</b> of them can be true.', 'Could all five be false? Then all 5 are lying, which makes Elena\'s sentence true. That is a clash, so no.', 'So exactly one sentence is true and the other four are lies: 4 people are lying.', 'That is what Dinesh said, so Dinesh is the one telling the truth. <b>4</b> of them are lying.'] },
-    { id: 'g', level: 3, type: 'mcq', prompt: `At Sports Day, the four houses (Red, Blue, Green and Yellow) ran a relay and came 1st, 2nd, 3rd and 4th, with no ties. Before the results, three pupils made guesses. Each pupil got <b>exactly one half</b> of their guess right.${says([['Jun Jie', 'Yellow came 3rd, and Red came 2nd.'], ['Farah', 'Yellow came 2nd, and Green came 3rd.'], ['Kumar', 'Yellow came 4th, and Green came 1st.']])}Which house came <b>1st</b>?`,
+      solution: ['The sentences give different numbers, so <b>at most one</b> of them can be true.', 'Could all five be false? Then all 5 are lying, which makes Rachana\'s sentence true. That is a clash, so no.', 'So exactly one sentence is true and the other four are lies: 4 people are lying.', 'That is what Dalin said, so Dalin is the one telling the truth. <b>4</b> of them are lying.'] },
+    { id: 'g', level: 3, type: 'mcq', prompt: `At Sports Day, the four houses (Red, Blue, Green and Yellow) ran a relay and came 1st, 2nd, 3rd and 4th, with no ties. Before the results, three pupils made guesses. Each pupil got <b>exactly one half</b> of their guess right.${says([['Meng', 'Yellow came 3rd, and Red came 2nd.'], ['Theary', 'Yellow came 2nd, and Green came 3rd.'], ['Kosal', 'Yellow came 4th, and Green came 1st.']])}Which house came <b>1st</b>?`,
       options: ['Red', 'Blue', 'Green', 'Yellow'], answer: 1,
-      hint: 'Suppose the first half of Jun Jie\'s guess ("Yellow came 3rd") is true. What must then be true for Farah? Is there a clash?',
-      solution: ['Suppose "Yellow came 3rd" is true. Then Farah\'s "Yellow came 2nd" is false, so her other half "Green came 3rd" must be true. But Yellow is 3rd. Clash! ✗',
-        'So "Yellow came 3rd" is false, and Jun Jie\'s other half is true: <b>Red came 2nd</b>.', 'Farah: "Yellow came 2nd" is false (Red is 2nd), so <b>Green came 3rd</b>.', 'Kumar: "Green came 1st" is false, so <b>Yellow came 4th</b>.',
+      hint: 'Suppose the first half of Meng\'s guess ("Yellow came 3rd") is true. What must then be true for Theary? Is there a clash?',
+      solution: ['Suppose "Yellow came 3rd" is true. Then Theary\'s "Yellow came 2nd" is false, so her other half "Green came 3rd" must be true. But Yellow is 3rd. Clash! ✗',
+        'So "Yellow came 3rd" is false, and Meng\'s other half is true: <b>Red came 2nd</b>.', 'Theary: "Yellow came 2nd" is false (Red is 2nd), so <b>Green came 3rd</b>.', 'Kosal: "Green came 1st" is false, so <b>Yellow came 4th</b>.',
         'The only place left is 1st, for <b>Blue</b>. Order: Blue, Red, Green, Yellow.'] },
-    { id: 'h', level: 3, type: 'mcq', prompt: `During a muhibbah games corner on Malaysia Day, Xin Yi, Ahmad and Ravi each secretly get a card. A <b>Truth</b> card means you must always tell the truth. A <b>Fib</b> card means you must always lie.${says([['Xin Yi', 'Ahmad has a Fib card.'], ['Ahmad', 'Ravi has a Fib card.'], ['Ravi', 'Xin Yi and Ahmad both have Fib cards.']])}Who has a <b>Truth</b> card?`,
-      options: ['Only Xin Yi', 'Only Ahmad', 'Only Ravi', 'Xin Yi and Ravi', 'All three'], answer: 1,
-      hint: 'Suppose Xin Yi has a Truth card. Follow what happens to Ahmad, then Ravi. Do you reach a clash?',
-      solution: ['Suppose Xin Yi has a Truth card. Then Ahmad has Fib, so his sentence is false and Ravi has Truth. But Ravi says Xin Yi has a Fib card, which would be false. Clash! ✗',
-        'So Xin Yi has a Fib card. Her sentence is false, so Ahmad has a <b>Truth</b> card.', 'Ahmad tells the truth, so Ravi has a Fib card.', 'Check Ravi: "Xin Yi and Ahmad both have Fib cards" is false (Ahmad has Truth). That suits a Fib card ✓',
+    { id: 'h', level: 3, type: 'mcq', prompt: `During a games corner on the class friendship day, Ly, Ahmad and Rithy each secretly get a card. A <b>Truth</b> card means you must always tell the truth. A <b>Fib</b> card means you must always lie.${says([['Ly', 'Ahmad has a Fib card.'], ['Ahmad', 'Rithy has a Fib card.'], ['Rithy', 'Ly and Ahmad both have Fib cards.']])}Who has a <b>Truth</b> card?`,
+      options: ['Only Ly', 'Only Ahmad', 'Only Rithy', 'Ly and Rithy', 'All three'], answer: 1,
+      hint: 'Suppose Ly has a Truth card. Follow what happens to Ahmad, then Rithy. Do you reach a clash?',
+      solution: ['Suppose Ly has a Truth card. Then Ahmad has Fib, so his sentence is false and Rithy has Truth. But Rithy says Ly has a Fib card, which would be false. Clash! ✗',
+        'So Ly has a Fib card. Her sentence is false, so Ahmad has a <b>Truth</b> card.', 'Ahmad tells the truth, so Rithy has a Fib card.', 'Check Rithy: "Ly and Ahmad both have Fib cards" is false (Ahmad has Truth). That suits a Fib card ✓',
         'Only <b>Ahmad</b> has a Truth card.'] },
   ],
-  adult: 'Links to school work: there is no matching KSSR Year 4 topic, so this is <b>Enrichment (KBAT)</b>. It builds the careful reasoning used everywhere in maths: listing cases, the "suppose" (membuat andaian) idea and checking answers. Common mistakes: stopping as soon as one answer fits some of the clues, without checking all of them; mixing up "the person who is lying" with "the person who did it". Tip: read each clue aloud as an "if… then…" sentence, and record what you know in a table of ✓ and ✗.',
+  adult: 'Links to school work: there is no matching topic in the MoEYS Grade 4 curriculum, so this is <b>Enrichment</b>. It builds the careful reasoning used everywhere in maths: listing cases, the "suppose" idea and checking answers. Common mistakes: stopping as soon as one answer fits some of the clues, without checking all of them; mixing up "the person who is lying" with "the person who did it". Tip: read each clue aloud as an "if… then…" sentence, and record what you know in a table of ✓ and ✗.',
 };
 
 for (const t of [t09, t10, t11]) for (const st of t.explore.steps) if (st.art) { const f = st.art; st.art = () => fit(f()); }

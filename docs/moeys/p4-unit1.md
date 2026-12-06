@@ -1,0 +1,9 @@
+# Grade 4 · Unit 1 (Number Sense) · MoEYS alignment
+
+| topic id | English title | MoEYS grade and strand (or "Enrichment") | fit | note |
+|---|---|---|---|---|
+| t01 | Decimals That Stop and Decimals That Go On | Enrichment (builds on Grade 4 Number: decimals with one place; Grades 5–6: decimals to 2 and 3 places) | Enrichment | Recurring decimals and the dot notation are not in the Grades 1–6 curriculum. Dividing to get 2–3 decimal places (5 ÷ 8 = 0.625) is Grade 5–6 work. Q8–Q9 (sum of digits, 2026th digit) use division with remainder only. |
+| t02 | Comparing Recurring Decimals | Enrichment (builds on Grade 4 Number: ordering decimals with one place by place value) | Enrichment | Comparing by place value is core, but the decimals here have 3–6 places and recurring digits, which are beyond primary. |
+| t03 | Proper Fractions, Improper Fractions and Mixed Numbers | Grade 5 Number (mixed ↔ improper, comparing fractions); Grade 4 Number (equivalent and like fractions) | Partly | Changing between improper fractions and mixed numbers is listed in Grade 5, so this topic runs a little ahead of Grade 4. Q7 compares fractions with unlike denominators (Grade 5–6). Story uses a roti (banana pancake) street stall. |
+| t04 | Using Letters to Stand for Numbers | Grade 4 Patterns and Algebra (missing numbers, 3 + □ = 7); Grade 6 Patterns and Algebra (letters for numbers, substituting, simplifying 4x + 2x) | Enrichment | Letters and substitution are Grade 6; Q9 (two unknowns from sum and difference) is lower secondary in form, though it is solvable with a bar model. Money is in dollars ($4 breakfast set); no stored answer depends on money. |
+| L1 | Maths in Life: Spread the Risk | Grade 4 Number (× and ÷, equal sharing); links to Grade 4 money | Core | Reasoning page; all arithmetic is within Grade 3–4. Food changed to Khmer cakes (num plae ai, layer cake, num akor), fried bananas and sesame balls. |
