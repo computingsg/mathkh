@@ -238,6 +238,7 @@ const t20 = {
   title: 'Repeating Patterns',
   intro: 'In a pattern that <b>repeats</b>, find one <b>group</b> (one full repeat). Then divide by the size of the group: the <b>remainder</b> tells you where you are inside the next group.',
   skills: ['Find one repeat', 'Divide and look at the remainder', 'Remainder 0 means the end of a group'],
+  img: { src: 'img/p3/t20-banner.webp', alt: 'Pupils in a Cambodian classroom thread red, yellow and blue beads into long repeating strings.' },
   art: () => beads(['#032ea1', '#e00025', '#ffffff'], 12, { mark: true, label: 'A string of beads repeating blue, red, white, the colours of the Cambodian flag' }),
   explore: {
     setup: 'For Independence Day, Safiyah strings beads in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What colour is the <b>50th</b> bead?',

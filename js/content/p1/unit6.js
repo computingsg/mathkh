@@ -49,10 +49,10 @@ const t16 = {
   title: 'Number Patterns',
   intro: 'In a number pattern, look at how each number <b>changes</b> to the next one. Does it go up by the same amount each time? Down? Does the jump get bigger? Write the jumps between the numbers, and the rule will pop out.',
   skills: ['Find the jump', 'Jumps that grow', 'Two patterns mixed together'],
-  img: { src: 'img/p1/t16-banner.webp', alt: 'A row of colourful old shophouses with shuttered windows, like those in Battambang. People walk past along the covered walkway.' },
+  img: { src: 'img/p1/t16-banner.webp', alt: 'A sunny street of old colonial-style shophouses with wooden shutters in Battambang, with a tuk-tuk and people walking past.' },
   explore: {
     setup: 'Kan visits Battambang and walks along a row of old shophouses. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
-    img: { src: 'img/p1/t16-explore.webp', alt: 'Kan walks along the patterned tiles in front of a row of shophouses with carved doors.' },
+    img: { src: 'img/p1/t16-explore.webp', alt: 'Kan walks along the shady arcade of a row of old shophouses in Battambang, past tall painted wooden doors.' },
     art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#ff6b5b' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
     steps: [
       { who: 'arjun', mood: 'think', text: '1, 4, 7, 10… they skip some numbers.' },
@@ -97,6 +97,7 @@ const t17 = {
   title: 'Shape Patterns',
   intro: 'A <b>repeating</b> pattern has a part that repeats again and again, like ○ △ ○ △. Find the part that repeats, and you can say what comes at <b>any</b> place. A <b>growing</b> pattern gets bigger each step; count how much is added each time.',
   skills: ['Find the repeating part', 'What is in the 10th place?', 'Growing patterns'],
+  img: { src: 'img/p1/t17-banner.webp', alt: 'Sophea and Dara sit on a mat stringing coloured beads and paper flowers into patterns for Khmer New Year.' },
   explore: {
     setup: 'Sophea makes a bead bracelet for Khmer New Year, to give to her grandmother: red, blue, blue, red, blue, blue, … What colour is the <b>10th</b> bead?',
     img: { src: 'img/p1/t17-explore.webp', alt: 'Sophea threads red and blue beads onto a string at a table, with bowls of beads beside her.' },

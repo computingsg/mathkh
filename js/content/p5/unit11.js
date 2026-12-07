@@ -103,9 +103,10 @@ const l3 = {
   title: 'Maths in Life: How Many Kinds of Train Tickets?',
   intro: 'A train line needs a ticket for every pair of stations. How many kinds is that? And how does the booking system know if a seat is still free? It uses counting and the overlapping idea from the last topic.',
   skills: ['Counting pairs', 'Overlapping trips', 'Real-life systems'],
-  img: { src: 'img/p5/l3-banner.webp', alt: 'A train running along the coast past a town' },
+  img: { src: 'img/p5/l3-banner.webp', alt: 'A small colourful train runs along the coast past a bay with fishing boats and salt fields.' },
   explore: {
     setup: 'The (make-believe) <b>Coastal Scenic Train</b> runs one way from <b>A</b> Harbour to <b>D</b> Forest, stopping at <b>B</b> Bay and <b>C</b> Garden. A ticket shows where you get on and where you get off. How many kinds of ticket are there?',
+    img: { src: 'img/p5/l3-explore.webp', alt: 'A family at a small seaside railway station looks at a route map while a colourful train waits on the coast line.' },
     art: () => line(STNS),
     steps: [
       { who: 'weiming', text: 'From A there are 3 tickets: A→B, A→C, A→D. From B: B→C, B→D. From C: C→D. That is 3 + 2 + 1 = <b>6</b> kinds.' },

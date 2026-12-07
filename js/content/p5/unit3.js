@@ -123,6 +123,7 @@ const t10 = {
   img: { src: 'img/p5/t10-banner.webp', alt: 'The ground floor of a block of flats decorated with strings of colourful triangular bunting' },
   explore: {
     setup: 'For the Water Festival (Bon Om Touk), Leakhena\'s class is making triangular bunting. Every flag must be sewn onto the same string, so every flag\'s base lies along the bottom line, and every tip just touches the same <b>dotted line</b>, which is parallel to it.',
+    img: { src: 'img/p5/t10-explore.webp', alt: 'Leakhena\'s class cuts and sews triangular flags onto a long string of bunting for the Water Festival.' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'Flag A is a fat triangle and flag B leans over a lot. Surely B uses more cloth?', art: () => parallelFlags() },
       { who: 'leo', text: 'Area of a triangle = base × height ÷ 2. A and B have the <b>same base (4 cm)</b>, and since both tips are on the dotted line, which is <b>parallel</b> to the base, they have the <b>same height (3 cm)</b>. So A and B have exactly the same area: 4 × 3 ÷ 2 = 6 cm².' },

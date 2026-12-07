@@ -374,10 +374,10 @@ const L4 = {
   title: 'The Hundred Birds Rhyme',
   intro: 'Long ago in China, a poet was asked to write about a painting called "A Hundred Birds Return to Their Nests". His poem did not seem to say "hundred" at all, but a <b>hundred</b> was hidden inside using <b>times tables</b>! Here is a new rhyme with the same trick.',
   skills: ['Spot the hidden sums', 'Use times tables', 'Add up the parts'],
-  img: { src: 'img/p2/l4-banner.webp', alt: 'A lush bird park with hornbills, macaws, parrots and cockatoos in the trees and three flamingos wading in a pool below a waterfall.' },
+  img: { src: 'img/p2/l4-banner.webp', alt: 'A bird sanctuary with sarus cranes and a pelican in a lotus pond, egrets and storks on the bank and a hornbill in the trees.' },
   explore: {
     setup: 'At a bird park near Phnom Penh, Dara\'s class walks quietly so as not to frighten the birds. Their guide reads out a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," she says. Can you find them?',
-    img: { src: 'img/p2/l4-explore.webp', alt: 'At the bird park a guide points up at macaws, toucans and hummingbirds in the trees as Dara and his classmates look up excitedly from the boardwalk.' },
+    img: { src: 'img/p2/l4-explore.webp', alt: 'At the bird sanctuary a guide points up at birds in the trees as Dara and his classmates look up excitedly from the boardwalk.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'I only see small numbers: 1, 3, 4, 5, 6, 7, 8. How can that be a hundred?' },
       { who: 'leo', mood: 'teach', text: '"One bird, then one more" is <b>1 + 1 = 2</b>. "Three fours" means <b>3 × 4 = 12</b>.' },

@@ -33,6 +33,7 @@ const t04 = {
   img: { src: 'img/p2/t04-banner.webp', alt: 'An auntie in her kitchen uses tongs to pack fried pastries from a big basket into paper boxes.' },
   explore: {
     setup: 'Sophea\'s aunt in Siem Reap packs fried pastries into boxes for a Khmer New Year family visit. There are <b>4</b> boxes and each box holds <b>3</b> pastries. How many pastries are there? Then the <b>12</b> pastries are shared equally by <b>4</b> children. How many does each child get?',
+    img: { src: 'img/p2/t04-explore.webp', alt: 'Sophea\'s aunt packs fried pastries from a basket into gift boxes for a Khmer New Year visit while Sophea and her cousins watch.' },
     art: () => dots(4, 3, { label: '4 rows of 3 dots standing for 4 boxes of 3 pastries' }),
     steps: [
       { who: 'chloe', text: 'I can count them: 3, 6, 9, 12. That\'s 3 + 3 + 3 + 3.' },

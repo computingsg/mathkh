@@ -46,6 +46,7 @@ const t01 = {
   img: { src: 'img/p5/t01-banner.webp', alt: 'Pupils queuing to board yellow school buses for an excursion while a teacher counts them' },
   explore: {
     setup: 'Eid is coming! Safiyah\'s family are Cham, and her grandmother, Grandma Halimah, has made <b>50 num plae ai</b> (sticky-rice balls with palm sugar inside). Each gift box holds exactly <b>6</b>. Safiyah and Dara are packing them.',
+    img: { src: 'img/p5/t01-explore.webp', alt: 'Grandma Halimah brings a tray of sticky-rice balls while Safiyah and Dara pack them into gift boxes for Eid.' },
     art: () => kuehBoxes(8, 2),
     steps: [
       { who: 'aisyah', text: '50 ÷ 6 = 8.333… So how many boxes can we <b>fill completely</b>?' },

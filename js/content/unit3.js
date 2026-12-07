@@ -504,6 +504,7 @@ const L2 = {
   title: 'Beautiful Tessellations',
   intro: 'Look down at the floor of a coffee shop, an apartment lobby or an old shophouse. The tiles fit together perfectly, with no gaps! What is the secret? It\'s all about angles.',
   skills: ['Tiling patterns', 'Angles at a point', 'Real life'],
+  img: { src: 'img/p4/l2-banner.webp', alt: 'An old house in Kampong Cham with a floor of colourful patterned cement tiles and carved wooden doors.' },
   art: L2banner,
   explore: {
     setup: 'Safiyah visits her grandmother\'s old house in Kampong Cham, which has beautiful <b>patterned cement tiles</b>. On the way home, she notices that the ground-floor lobby of her apartment block has <b>hexagon</b> tiles.',

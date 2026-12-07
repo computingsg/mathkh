@@ -154,14 +154,18 @@ export const KM = {
     'ថ្នាក់ទី 5 មកដល់ហើយ! កូនដំរីគិរីត្រឡប់មកវិញជាមួយល្បែងប្រាជ្ញាថ្មីៗអំពីកត្តា ផ្ទៃក្រឡា ការធ្វើដំណើរ ការរាប់ដ៏ឆ្លាតវៃ និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
   'Grade 6 is here! Kiri the elephant calf brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Cambodia.':
     'ថ្នាក់ទី 6 មកដល់ហើយ! កូនដំរីគិរីនាំមកនូវចំនួនក្រោមសូន្យ វិធីកាត់ខ្លីឆ្លាតៗសម្រាប់រង្វង់ ការរៀបលំដាប់ ទ្រនិចនាឡិកា លំហាត់ធ្វើការជាក្រុម និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
-  'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside some buildings':
-    'សិស្សបួននាក់ស្លៀកពាក់ឯកសណ្ឋានសាលា កំពុងលេងលោតប្រឡោះលើក្រឡារូបរាងពណ៌ៗ នៅក្នុងសួនច្បារក្បែរអគារខ្លះៗ',
-  'Dara, Safiyah, Kan and Sophea solving maths puzzles together at a picnic table under a tree':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា កំពុងដោះស្រាយល្បែងប្រាជ្ញាគណិតវិទ្យាជាមួយគ្នា នៅតុមួយក្រោមដើមឈើ',
-  'Four pupils in school uniform solving number puzzles at a round stone table':
-    'សិស្សបួននាក់ស្លៀកពាក់ឯកសណ្ឋានសាលា កំពុងដោះស្រាយល្បែងប្រាជ្ញាលេខ នៅតុថ្មរាងមូលមួយ',
-  'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden':
-    'សិស្សបួននាក់ស្លៀកពាក់ឯកសណ្ឋានសាលា កំពុងដោះស្រាយល្បែងប្រាជ្ញារូបរាង នៅតុរាងមូលក្នុងសួនច្បារលើដំបូលដែលមានពន្លឺថ្ងៃ',
+  'Dara, Safiyah, Kan and Sophea line up pebbles and sticks to compare lengths on the riverside promenade in Phnom Penh':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា តម្រៀបគ្រួស និងឈើដើម្បីប្រៀបធៀបប្រវែង នៅលើផ្លូវដើរលេងមាត់ទន្លេនៅភ្នំពេញ',
+  'Dara, Safiyah, Kan and Sophea weigh and sort fruit at a stall outside the yellow dome of Central Market in Phnom Penh':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា ថ្លឹង និងរៀបចំផ្លែឈើតាមប្រភេទនៅតូបមួយ ខាងក្រៅដំបូលមូលពណ៌លឿងនៃផ្សារធំថ្មីនៅភ្នំពេញ',
+  'Dara, Safiyah, Kan and Sophea draw shapes in their notebooks by a lotus pond, with the towers of Angkor Wat in the distance':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា គូររូបរាងក្នុងសៀវភៅរបស់ពួកគេក្បែរស្រះឈូក ដោយមានកំពូលប្រាសាទអង្គរវត្តនៅឆ្ងាយ',
+  'Dara, Safiyah, Kan and Sophea study a map in a boat gliding through a floating village on the Tonle Sap lake':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា សិក្សាផែនទីនៅក្នុងទូកដែលកំពុងរសាត់កាត់ភូមិបណ្ដែតទឹកលើបឹងទន្លេសាប',
+  'Dara, Safiyah, Kan and Sophea measure round a huge tree trunk on the green hills of Mondulkiri, with a waterfall behind':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា វាស់ជុំវិញគល់ឈើដ៏ធំមួយលើភ្នំបៃតងនៃមណ្ឌលគិរី ដោយមានទឹកធ្លាក់នៅខាងក្រោយ',
+  'Dara, Safiyah, Kan and Sophea draw angles and circles on a picnic mat in the park by the Independence Monument in Phnom Penh':
+    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា គូរមុំ និងរង្វង់នៅលើកន្ទេលក្នុងសួនក្បែរវិមានឯករាជ្យនៅភ្នំពេញ',
   // topic page
   "That page isn't ready yet": 'ទំព័រនោះមិនទាន់រួចរាល់នៅឡើយទេ',
   'Back to all grades': 'ត្រឡប់ទៅគ្រប់ថ្នាក់វិញ',

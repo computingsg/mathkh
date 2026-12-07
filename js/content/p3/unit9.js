@@ -98,6 +98,7 @@ const L4 = {
   title: 'The Postman\'s Route',
   intro: 'A postman must walk along <b>every</b> street at least once and come back to the post office. Can he do it without walking any street twice? Count the streets meeting at each corner. If every corner has an <b>even</b> number, yes! Each <b>odd</b> corner needs to be joined to another odd corner by walking a street again — choose the <b>shortest</b> way.',
   skills: ['Odd and even corners', 'One-stroke drawings', 'Repeat the shortest streets'],
+  img: { src: 'img/p3/l4-banner.webp', alt: 'A postman on a motorbike rides past a small post office along a leafy street of shophouses in Phnom Penh.' },
   art: () => graph(PO, POE, { start: 'P', label: 'A map of five streets around the post office, with the length of each street' }),
   explore: {
     setup: 'Postman Mr Sok starts at the post office. He must walk along all five streets on the map (lengths in hundreds of metres) and return to the post office. What is the shortest total distance?',

@@ -119,6 +119,7 @@ const t02 = {
   title: 'Writing Numbers',
   intro: 'To write a number, start from the <b>biggest</b> place and work right. If a place has <b>nothing</b> in it, write a <b>0</b> there to hold the place. Without the 0, 1 hundred and 5 ones would look like 15 instead of <b>105</b>!',
   skills: ['Write from the biggest place', 'Zero holds a place', 'Numbers from an abacus'],
+  img: { src: 'img/p1/t02-banner.webp', alt: 'Dara watches his mum at the counter of a bright bank in Phnom Penh while a clerk smiles and tuk-tuks wait outside.' },
   explore: {
     setup: 'At the bank in Phnom Penh, Dara\'s mum changes money. She gets <b>1</b> $100 note, <b>no</b> $10 notes and <b>4</b> $1 notes. Dara writes the amount as <b>$14</b>. Is he right?',
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, '?', 4], { label: 'Place-value chart: 1 hundred, a missing tens digit, 4 ones' }),
@@ -167,8 +168,10 @@ const t03 = {
   title: 'Reading Numbers',
   intro: 'We read numbers from the <b>left</b>: hundreds, then tens, then ones. Say "hundred", then "<b>and</b>", then the rest: <b>245</b> is "two hundred and forty-five". A <b>0</b> is not read out: <b>307</b> is "three hundred and seven", and <b>50</b> is just "fifty".',
   skills: ['Read from the left', 'Zeros are silent', 'Number words'],
+  img: { src: 'img/p1/t03-banner.webp', alt: 'Long dragon-prow racing boats full of rowers race on the river at the Water Festival in Phnom Penh while crowds cheer from the riverside.' },
   explore: {
     setup: 'At the Water Festival in Phnom Penh, Safiyah sees a sign: <b>170</b> rowers are racing today. Kan reads it as "one seven zero". Safiyah reads it as "one hundred and seventy". Who is reading it the right way?',
+    img: { src: 'img/p1/t03-explore.webp', alt: 'At the Water Festival, Safiyah points at the racing boats from the riverside railing while Kan thinks hard beside her.' },
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, 7, 0], { label: 'Place-value chart: 1 hundred, 7 tens, 0 ones' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I just say each digit. One, seven, zero.' },

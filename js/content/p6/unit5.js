@@ -143,7 +143,7 @@ const t16 = {
   art: () => workBar(Array.from({ length: 12 }, (_, i) => ({ f: 1 / 12, label: String(i + 1), color: i % 2 ? '#cdeffd' : '#ffd3cc' })), { top: 'whole mural = 1: together, 1/12 of it a day for 12 days', label: 'A bar for the whole mural split into 12 equal parts: working together, the two teams paint 1/12 of it each day' }),
   explore: {
     setup: 'For a community clean-up day, two teams of volunteers paint a big mural on the ground floor of their apartment block. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue paints alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
-    img: { src: 'img/p6/t16-explore.webp', alt: 'Volunteers in blue T-shirts have finished painting the left half of a mural on the ground floor of a block of flats, while volunteers in red T-shirts are still painting the right half.' },
+    img: { src: 'img/p6/t16-explore.webp', alt: 'Volunteers in blue T-shirts have finished the left half of a Mekong river mural with dolphins on the ground floor of an apartment block, while volunteers in red T-shirts are still painting the right half.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know either team\'s speed on its own. Where do we start?' },
       { who: 'leo', mood: 'teach', text: 'Call the whole mural <b>1</b>. Together they do 1/12 of it each day. Now split Red\'s 18 days into 8 + 10, and imagine Blue\'s 8 days and Red\'s first 8 days happened <b>at the same time</b>.',
@@ -276,9 +276,11 @@ const t18 = {
   title: 'Work Problems with Ratios',
   intro: 'Sometimes we know how much faster one worker is than another: a <b>ratio</b> of their rates. Then we can give each worker a number of <b>units of work per day</b>, and count the whole job in units, often without any fractions.',
   skills: ['Rates as units', 'Total units of work', 'Time ratio is the rate ratio turned round'],
+  img: { src: 'img/p6/t18-banner.webp', alt: 'Trays of homemade biscuits and cakes are packed into gift boxes in a Cham family kitchen before Eid.' },
   art: () => workBar([{ f: 2 / 5, label: 'A: 2 units a day', color: '#cdeffd' }, { f: 3 / 5, label: 'B: 3 units a day', color: '#ffd3cc' }], { top: 'together: 5 units a day', label: 'A bar for one day of work: A does 2 units and B does 3 units, 5 units together' }),
   explore: {
     setup: 'Safiyah and her older brother Musa pack boxes of cakes for Hari Raya (Eid) orders from their Cham neighbours in Kampong Cham. Musa packs at a rate of <b>3 boxes</b> for every <b>2</b> that Safiyah packs. Safiyah packs alone for <b>2 hours</b>, then Musa joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Musa take to pack the whole order alone?',
+    img: { src: 'img/p6/t18-explore.webp', alt: 'Safiyah and her older brother Musa pack homemade cakes into gift boxes for Eid orders at their home in Kampong Cham.' },
     art: () => workBar([{ f: 0.5, label: 'packed so far', color: '#d8f5e1' }, { f: 0.5, label: 'still to pack', color: '#fff' }], { top: 'whole order', label: 'A bar for the whole cake order: half is packed and half is still to pack' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },

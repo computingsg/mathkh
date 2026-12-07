@@ -94,6 +94,7 @@ const t19 = {
   title: 'Grass That Keeps Growing',
   intro: 'Goats eat the grass, but the grass keeps growing! A queue shrinks at the ticket gates, but people keep joining. These "growing" problems look impossible until you find the hidden growth.',
   skills: ['Supposition', 'Growth per day', 'Comparing two cases'],
+  img: { src: 'img/p5/t19-banner.webp', alt: 'Goats graze on a wide green field beside a wooden stilt house and sugar palms near Battambang.' },
   explore: {
     img: { src: 'img/p5/t19-explore.webp', alt: 'Goats grazing in a field while a farmer and two children watch from the fence' },
     setup: 'At a goat farm near Battambang, a field of grass grows at a steady rate. <b>10 goats</b> would finish it in <b>20 days</b>. <b>15 goats</b> would finish it in <b>10 days</b>. How long would <b>25 goats</b> take?',

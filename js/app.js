@@ -143,18 +143,20 @@ function renderIndex() {
   main.querySelector('#picker').addEventListener('submit', e => { e.preventDefault(); if (tp.value) location.hash = '#/t/' + tp.value; });
 }
 
-// Level home heroes. img: an AI scene (P1 and P2 scenes showed the old lion mascot, so they use the SVG scene instead).
+// Level home heroes. img: an AI scene of the four pupils in a Cambodian place (Kiri, the SVG mascot, is floated on top).
 const HEROES = {
-  p1: { h: ["Hello, I'm ", 'Kiri!'], p: 'Grade 1 is here! Kiri the elephant calf brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around Cambodia.' },
-  p2: { h: ["Let's think with ", 'Kiri!'], p: 'Grade 2 is here! Kiri the elephant calf brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Cambodia.' },
+  p1: { h: ["Hello, I'm ", 'Kiri!'], p: 'Grade 1 is here! Kiri the elephant calf brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around Cambodia.',
+    img: { src: 'img/p1/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea line up pebbles and sticks to compare lengths on the riverside promenade in Phnom Penh' } },
+  p2: { h: ["Let's think with ", 'Kiri!'], p: 'Grade 2 is here! Kiri the elephant calf brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Cambodia.',
+    img: { src: 'img/p2/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea weigh and sort fruit at a stall outside the yellow dome of Central Market in Phnom Penh' } },
   p3: { h: ['Puzzle time with ', 'Kiri!'], p: 'Grade 3 is here! Kiri the elephant calf brings clever ways to add and multiply, magic number shapes, catch-up races, counting tricks and more, all set around Cambodia.',
-    img: { src: 'img/p3/hero.webp', h: 676, alt: 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside some buildings' } },
+    img: { src: 'img/p3/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea draw shapes in their notebooks by a lotus pond, with the towers of Angkor Wat in the distance' } },
   p4: { h: ['Think like a ', 'maths detective!'], p: 'Join Kiri the elephant calf and friends for Grade 4 puzzles set around Cambodia: the market stall, the tuk-tuk ride, the Water Festival boat races and more.',
-    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea solving maths puzzles together at a picnic table under a tree' } },
+    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea study a map in a boat gliding through a floating village on the Tonle Sap lake' } },
   p5: { h: ['Level up your ', 'maths thinking!'], p: 'Grade 5 is here! Kiri the elephant calf is back with new puzzles about factors, areas, journeys, clever counting and more, all set around Cambodia.',
-    img: { src: 'img/p5/hero.webp', h: 676, alt: 'Four pupils in school uniform solving number puzzles at a round stone table' } },
+    img: { src: 'img/p5/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea measure round a huge tree trunk on the green hills of Mondulkiri, with a waterfall behind' } },
   p6: { h: ['Ready for the ', 'big leagues?'], p: 'Grade 6 is here! Kiri the elephant calf brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Cambodia.',
-    img: { src: 'img/p6/hero.webp', h: 676, alt: 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden' } },
+    img: { src: 'img/p6/hero.webp', h: 675, alt: 'Dara, Safiyah, Kan and Sophea draw angles and circles on a picnic mat in the park by the Independence Monument in Phnom Penh' } },
 };
 function renderHome() {
   const L = current, H = HEROES[L.key];

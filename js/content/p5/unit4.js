@@ -218,6 +218,7 @@ const t14 = {
   img: { src: 'img/p5/t14-banner.webp', alt: 'Pupils building growing patterns of squares with ice-cream sticks' },
   explore: {
     setup: 'For a Khmer New Year family gathering at the community hall, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
+    img: { src: 'img/p5/t14-explore.webp', alt: 'Families sit around a long row of square tables joined together at a Khmer New Year gathering in a community hall.' },
     steps: [
       { who: 'chloe', text: 'Let me draw 1, 2 and 3 tables and count the seats.', art: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">${tables(1)}${tables(2)}${tables(3)}</div>` },
       { who: 'arjun', text: '1 table: 8 seats. 2 tables: 12 seats. 3 tables: 16 seats. Each extra table adds <b>4</b> seats.',

@@ -27,6 +27,7 @@ const t01 = {
   title: 'Numbers Below Zero',
   intro: 'A freezer at −18 °C, a well dug deep below a village in Takeo, a diver below the sea. Some numbers live <b>below zero</b>. Learn where they sit on the number line and how to compare them.',
   skills: ['Negative numbers', 'Number line', 'Opposites and distance'],
+  img: { src: 'img/p6/t01-banner.webp', alt: 'At an early-morning market in Siem Reap, huge blocks of ice give off cold mist while pupils watch fish being packed in ice.' },
   art: () => numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18 °C', color: '#4aa8ff' }, { v: 0, label: '0', color: '#ffc94a', below: true }, { v: 4, label: '4 °C', color: '#3dbb6b' }], label: 'A number line from −20 to 8: −18 °C (the freezer) far to the left of 0, and 4 °C (the chiller) just to the right of 0' }),
   explore: {
     setup: 'Safiyah and Sophea are helping Sophea\'s mum at a minimart in Siem Reap. The chiller for milk and tofu shows <b>4 °C</b>. The ice-cream freezer shows <b>−18 °C</b> (we say "negative eighteen" or "minus eighteen").',

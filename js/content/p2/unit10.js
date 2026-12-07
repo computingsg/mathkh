@@ -14,6 +14,7 @@ const CZ = {
   explore: {
     title: 'Which Tool?',
     setup: 'Along one side of the riverside walk at <b>Sisowath Quay</b> in Phnom Penh, there is a bench at <b>both ends</b> and a bench every <b>6 m</b>. There are <b>8</b> benches. Safiyah walks from the first bench to the last. Then she walks back to the <b>middle</b> of the walk. How far does she walk altogether?',
+    img: { src: 'img/p2/cz-explore.webp', alt: 'Safiyah walks along the riverside promenade at Sisowath Quay past a row of wooden benches under the trees.' },
     art: () => treeRow(8, { ends: 'both', gapText: '6 m', label: '8 benches along a riverside walk with 7 gaps of 6 m' }),
     steps: [
       { who: 'leo', mood: 'teach', text: '1. Understand. We need the length of the walk first, then add the walk back to the middle.' },

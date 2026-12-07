@@ -139,7 +139,7 @@ const t12 = {
   title: 'Multiplication Digit Puzzles',
   intro: 'Some digits in a multiplication have gone missing! Use the <b>last digit</b> and some smart <b>estimating</b> to track them down, like a maths detective.',
   skills: ['Multiplication', 'Last-digit clues', 'Estimation'],
-  img: { src: 'img/p4/t12-banner.webp', alt: 'Dara doing his homework at a coffee shop table beside a cup of coffee' },
+  img: { src: 'img/p4/t12-banner.webp', alt: 'Dara does his homework at an open-fronted coffee shop in Phnom Penh beside a glass of iced coffee.' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
     ${paper(26, 18, 170, 188, -4)}
     ${placed(mulInner({ a: 'a6', b: '7', p: 'b52' }), 52, 30, .95)}
@@ -149,7 +149,7 @@ const t12 = {
     <text x="286" y="30" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">Find the</text><text x="286" y="52" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">missing digits!</text>`, 'A multiplication with missing digits, a magnifying glass and Kiri pointing'),
   explore: {
     setup: 'Dara was doing his homework at the coffee shop when a cup of coffee tipped over! The stall auntie brings a cloth, and Dara thanks her and helps to wipe the table. He decides to rescue his work instead of giving up. Three digits in one multiplication are now hidden under the stain. Each lettered box hides one digit.',
-    img: { src: 'img/p4/t12-explore.webp', alt: 'Dara looking dismayed at spilt coffee on his homework while an auntie brings a cloth' },
+    img: { src: 'img/p4/t12-explore.webp', alt: 'Dara looks dismayed at iced coffee spilt on his homework while the coffee-shop auntie hurries over with a cloth.' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff1dc"/>
       <rect x="0" y="0" width="340" height="56" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#0f9d94" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('weiming', { x: 74, y: 104, s: .86, mood: 'think', pose: 'think' })}
@@ -235,6 +235,7 @@ const t13 = {
   title: 'Division Digit Puzzles',
   intro: 'A long division has lost some of its digits. Every row is a clue: the products, the bring-downs and the remainders. Can you rebuild it?',
   skills: ['Long division', 'Remainders', 'Working backwards'],
+  img: { src: 'img/p4/t13-banner.webp', alt: 'Pupils shelter at a bus stop in a heavy rainy-season downpour as a red city bus pulls up on a Phnom Penh street.' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eaf6ff"/>
     <rect x="18" y="14" width="214" height="194" rx="12" fill="#c98b55" stroke="${A.ink}" stroke-width="3"/>
     <rect x="28" y="24" width="194" height="174" rx="6" fill="#2f6f5e"/>

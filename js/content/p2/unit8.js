@@ -212,7 +212,7 @@ const S3 = {
   title: 'Crossing Every Bridge Once',
   intro: 'About 300 years ago, in the city of Königsberg, people tried to take a walk that crosses each of the city\'s <b>seven bridges</b> exactly <b>once</b>. Nobody could. The mathematician Leonhard Euler showed why: count how many bridges touch each piece of land. If <b>more than two</b> pieces of land have an <b>odd</b> number of bridges, the walk is impossible.',
   skills: ['Count bridges at each place', 'Odd and even', 'Plan a route'],
-  img: { src: 'img/p2/s3-banner.webp', alt: 'An old town by a lake, with two garden islands joined to the shores and to each other by seven stone bridges, and people strolling and boating.' },
+  img: { src: 'img/p2/s3-banner.webp', alt: 'A lake park with two garden islands joined to the shores and to each other by small footbridges, with families strolling and boating.' },
   explore: {
     setup: 'On a family walk at a lake park in Battambang, Kan looks at a map of one part of the park. There are four places, North, South, the Isle and East, joined by <b>7</b> bridges, just like old Königsberg. Can he cross every bridge exactly once?',
     img: { src: 'img/p2/s3-explore.webp', alt: 'On a family walk, Kan points at a park map board showing a lake with bridges, while his father points across the real lake to an island and its wooden bridges.' },

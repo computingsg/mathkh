@@ -179,11 +179,11 @@ const t03 = {
   title: 'Proper Fractions, Improper Fractions and Mixed Numbers',
   intro: 'At the roti stall, every roti pancake is cut into equal pieces. What happens when you eat <i>more</i> than one whole roti? Meet improper fractions and mixed numbers!',
   skills: ['Fractions', 'Mixed numbers', 'Converting'],
-  img: { src: 'img/p4/t03-banner.webp', alt: 'A cook flipping roti pancakes on a hot griddle, with plates of roti and small bowls of sauce' },
+  img: { src: 'img/p4/t03-banner.webp', alt: 'A cook at a night-market cart flips a roti pancake on a hot griddle, with plates of roti and banana beside him.' },
   art: prataArt,
   explore: {
     setup: 'At the roti stall at the night market, Uncle Sovann cuts every roti (a round pancake) into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a roti.',
-    img: { src: 'img/p4/t03-explore.webp', alt: 'Safiyah and Dara at a stall table with roti pancakes cut into quarters' },
+    img: { src: 'img/p4/t03-explore.webp', alt: 'Safiyah and Dara at a night-market table with roti pancakes cut into equal pieces and glasses of sugarcane juice.' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
       <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#ff6b5b" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('aisyah', { x: 85, y: 110, s: .9, pose: 'wave' })}${kid('weiming', { x: 255, y: 110, s: .9, pose: 'cheer' })}

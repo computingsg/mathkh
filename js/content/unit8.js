@@ -407,6 +407,7 @@ const S3 = {
   explore: {
     title: 'The Story: The Wrong Door',
     setup: 'Kan\'s cousin <b>Phan</b> comes from Sen Monorom to stay with Kan\'s family in Phnom Penh and watch the Water Festival boat races. It is her first visit. Kan texts her his address: Block B, flat <b>B-05-12</b>. A few minutes later, she calls him… from <b>Level 12</b>!',
+    img: { src: 'img/p4/s3-explore.webp', alt: 'Kan\'s cousin Phan, holding her phone and a travel bag, looks puzzled at a row of front doors on the corridor of a block of flats in Phnom Penh.' },
     art: corridorScene,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Phan remembered the numbers 5 and 12, but she went to <b>B-12-05</b> and rang a stranger\'s doorbell! The auntie there was very kind and sent her down to Level 5.' },

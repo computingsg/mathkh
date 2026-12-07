@@ -221,7 +221,7 @@ const S1 = {
   title: 'The Magic Square Lantern',
   intro: 'A <b>magic square</b> is a grid of numbers where every <b>row</b>, every <b>column</b> and both <b>diagonals</b> add up to the <b>same total</b>. People have loved them for more than 2000 years. In a 3 × 3 square using 1 to 9, the magic total is <b>15</b> and the middle number is <b>5</b>.',
   skills: ['Find the magic total', 'Fill in missing numbers', 'Check every line'],
-  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street of shophouses hung with lanterns and a big glowing fish lantern; families stroll past a mooncake stall carrying rabbit and dragon lanterns.' },
+  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street of shophouses in Phnom Penh hung with glowing lanterns; families stroll past a mooncake stall carrying lanterns.' },
   explore: {
     setup: 'At the Mid-Autumn (Moon) Festival, Dara\'s neighbour Grandpa Heng hangs a lantern with a number puzzle on it. "Put 1 to 9 in the grid so that every row, column and diagonal adds up to the same number." Some numbers are already there. What are A, B and C?',
     img: { src: 'img/p2/s1-explore.webp', alt: 'On the corridor of a block of flats at night, Grandpa Heng points up at a round paper lantern marked with a 3 by 3 grid of squares, with mooncakes and tea on a small table and a full moon above.' },

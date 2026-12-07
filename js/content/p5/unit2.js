@@ -478,7 +478,7 @@ const t07 = {
   skills: ['Friendly pairs', 'Distributive law', 'Rounding and adjusting'],
   img: { src: 'img/p5/t07-banner.webp', alt: 'A boy racing a calculator in mental sums at a school maths fair while classmates cheer' },
   explore: {
-    img: { src: 'img/p5/t07-explore.webp', alt: 'Two pupils buying chicken rice at a stall in a busy food court' },
+    img: { src: 'img/p5/t07-explore.webp', alt: 'Safiyah and Sophea are handed a plate of chicken rice at a stall in a busy food court.' },
     setup: 'At a food court in Phnom Penh, Mrs Channy buys <b>8</b> packets of chicken rice at <b>$4.25</b> each for her family, and Uncle Meng buys <b>2</b> more at the same price for his. Sophea and Safiyah try to find the total in their heads.',
     steps: [
       { who: 'chloe', mood: 'think', text: '8 × 4.25 = … and then 2 × 4.25 = … and then add them. That\'s a lot of steps!' },
@@ -633,7 +633,7 @@ const S1 = {
   title: 'Maths Story: Climbing the Block Stairs',
   intro: 'Dara climbs the stairs up from the ground floor of his block of flats in Phnom Penh every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
-  img: { src: 'img/p5/s1-banner.webp', alt: 'Pupils and their teacher admiring the spiral pattern of a giant sunflower and pine cones in a glass-house garden' },
+  img: { src: 'img/p5/s1-banner.webp', alt: 'A teacher shows pupils the spiral pattern of seeds in a giant sunflower in the school garden, with a pine cone and a pineapple on the table.' },
   explore: {
     img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an apartment block one or two steps at a time while a friend counts from the landing' },
     setup: 'The lift in Dara\'s block of flats on Street 128 is under repair, so Dara walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Safiyah wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
