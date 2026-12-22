@@ -79,6 +79,7 @@ A plain static site, with no build step (only the Khmer content files are built,
 python3 -m http.server     # then open http://localhost:8000
 node tests.mjs             # checks every answer key against the site's own checker
 node tools/i18n/test.mjs   # Khmer layer: walker copies agree, catalog.json complete, built files have valid keys, every t() string has Khmer
+node tools/i18n/labels.mjs # every English word inside a drawing or table has a Khmer label in js/i18n/labels.js
 for f in tools/verify/*.py tools/verify/p*/*.py; do python3 $f | tail -1; done   # independent recomputation
 ```
 Content lives in `js/content/unitN.js` (Grade 4) and `js/content/p1/` … `js/content/p6/` (the other grades); each folder

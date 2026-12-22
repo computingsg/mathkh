@@ -104,6 +104,8 @@ in use: notes are 100, 200, 500, 1,000, 2,000, 5,000, 10,000, 20,000, 50,000 and
   leaves you unsure. Don't delete images just for a block of flats, a food court or a playground.
 - **SVG text** inside drawings: change only words and symbols that are place-specific (`RM` → `$` or `riel`, "HDB",
   "Merdeka"...). Keep numbers unless you scaled money in that question.
+  The drawing code stays in English. When the site is in Khmer, `js/labels.js` swaps each label for the Khmer in
+  `js/i18n/labels.js`, so a new or changed label needs a line there: `node tools/i18n/labels.mjs` lists what is missing.
 
 ## 3. Translate to Khmer (a JSON file, not the JS)
 After your English edits, for each of your unit files run

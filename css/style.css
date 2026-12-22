@@ -133,7 +133,7 @@ main{max-width:1080px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 60px;outli
 .q-art{margin:10px 0}
 .q-art svg{max-width:100%;height:auto;display:block;margin:0 auto}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--ink);min-height:56px;transition:background .15s,border-color .15s}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--ink);min-height:56px;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
 .opt .mark{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-h);font-size:15px;color:var(--ink-soft);background:#fff}
 .opt.multi .mark{border-radius:8px}
 .opt:hover:not([disabled]){border-color:var(--sky);background:var(--sky-l)}
@@ -219,14 +219,14 @@ main:focus,main:focus-visible{outline:none}
   body{font-size:17px}
   .topbar{padding:8px 10px}.brand-text{font-size:18px}.brand-logo{width:38px;height:38px}
   .topnav a{padding:6px 8px;font-size:13px}
-  .q{padding:14px}.opts{grid-template-columns:1fr 1fr}
+  .q{padding:14px}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .cmp-row{font-size:18px;gap:6px}.cmp-btn{width:40px;height:40px;font-size:20px}
   .blank{width:4.4em}
 }
 @media (max-width:560px){.topnav{flex-wrap:nowrap}.topnav a[href="#/"]{display:none}}
 .ov{text-decoration:overline;text-decoration-thickness:2px}
 @media (max-width:560px){.step{gap:8px}.step .who,.step .who svg{width:36px;height:36px}.step .bubble{padding:10px 12px}.steps{margin-right:-6px}}
-.step .bubble{min-width:0}.step .art-inline{overflow-x:auto}.solution li svg,.solution li table{display:block;margin:6px 0}
+.step .bubble{min-width:0}.step .art-inline,.q-art{overflow-x:auto}.solution li svg,.solution li table{display:block;margin:6px 0}
 .q,.section{scroll-margin-top:84px}
 @media (max-width:560px){.feedback{flex-direction:column;gap:6px}.feedback .fb-ico{width:36px;height:36px}.solution{padding:10px 12px}.solution ol{padding-left:18px}}
 .story>*,.feedback>div,.step>.bubble{min-width:0}.solution,.bubble{overflow-x:auto}

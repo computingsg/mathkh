@@ -129,11 +129,11 @@ function sdBars(down, up) {
   const bw = boatS * k, cw = cur * k;
   const g = tx(84, 40, 'Down', { anchor: 'end', size: 15 }) +
     `<rect x="${x0}" y="20" width="${bw}" height="30" fill="#ffb3ab" ${S} stroke-width="2.4"/><rect x="${x0 + bw}" y="20" width="${cw}" height="30" fill="#9fe3dc" ${S} stroke-width="2.4"/>` +
-    tx(x0 + bw / 2, 40, 'boat', { size: 13 }) + tx(x0 + bw + cw / 2, 14, 'current', { size: 12, fill: '#0f7a73' }) + tx(x0 + bw + cw + 6, 40, `= ${down} km/h`, { anchor: 'start', size: 15 }) +
+    tx(x0 + bw / 2, 40, 'boat', { size: 13 }) + tx(x0 + bw + cw / 2, 14, 'current', { size: 12, fill: '#0f7a73' }) + tx(x0 + bw + cw + 4, 40, `= ${down} km/h`, { anchor: 'start', size: 14 }) +
     tx(84, 84, 'Up', { anchor: 'end', size: 15 }) +
     `<rect x="${x0}" y="64" width="${bw - cw}" height="30" fill="#ffb3ab" ${S} stroke-width="2.4"/><rect x="${x0 + bw - cw}" y="64" width="${cw}" height="30" fill="#fff" stroke="${INK}" stroke-width="2.4" stroke-dasharray="5 4"/>` +
     `<path d="M${x0 + bw - cw + 6} 70 l${cw - 12} 18 M${x0 + bw - 6} 70 l-${cw - 12} 18" stroke="#d6453a" stroke-width="2.4" stroke-linecap="round"/>` +
-    tx(x0 + (bw - cw) / 2, 84, 'boat − current', { size: 13 }) + tx(x0 + bw + 6, 84, `= ${up} km/h`, { anchor: 'start', size: 15 }) +
+    tx(x0 + (bw - cw) / 2, 84, 'boat − current', { size: 13 }) + tx(x0 + bw + 4, 84, `= ${up} km/h`, { anchor: 'start', size: 14 }) +
     bracket(x0 + bw - cw, x0 + bw + cw, 104, '', { color: '#7b61ff' }) + tx(W / 2 + 20, 124, `${down} − ${up} = ${down - up} = 2 lots of current`, { size: 14, fill: '#7b61ff' });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#fffaf0'), `Bar model: downstream ${down} is boat plus current, upstream ${up} is boat minus current`, 'style="max-width:400px"');
 }

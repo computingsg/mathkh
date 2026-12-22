@@ -26,6 +26,7 @@ const LEVELS = {
   p6: { key: 'p6', label: tr('Grade 6'), home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
 };
 await translateCatalogs(Object.values(LEVELS)); // Khmer titles and blurbs, before anything copies them
+if (isKm) (await import('./labels.js')).startLabels(); // Khmer words inside the drawings
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 
