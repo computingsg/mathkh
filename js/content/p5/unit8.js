@@ -34,7 +34,7 @@ const t20 = {
   img: { src: 'img/p5/t20-banner.webp', alt: 'An excursion bus of waving pupils driving along a winding road towards a farm' },
   explore: {
     img: { src: 'img/p5/t20-explore.webp', alt: 'A boy cycling past his grandmother\'s wooden house as she waves from the veranda, then walking his bicycle home' },
-    setup: 'Dara cycles to Yeay (Grandma) Kim\'s flat at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tyre is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Yeay Kim\'s flat?',
+    setup: 'Dara cycles to Yeay (Grandma) Kim\'s house at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tyre is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Yeay Kim\'s house?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know the speeds and the total time, but not the distance or each part\'s time.' },
       { who: 'leo', text: 'Call the distance <b>d km</b>. Time = distance ÷ speed. Going takes <b>d ÷ 12</b> hours and coming back takes <b>d ÷ 4</b> hours.' },
