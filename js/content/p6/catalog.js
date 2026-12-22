@@ -53,6 +53,7 @@ export const UNITS = [
     topics: [
       { id: 'p6t20', n: 20, title: 'Fraction and Percentage Word Problems' },
       { id: 'p6L4', n: 'Life', title: 'Maths in Life: Measuring Volume with Water', feature: true },
+      { id: 'p6L5', n: 'Life', title: 'Maths in Life: Riel, Dollars and Savings', feature: true },
     ] },
   { id: 8, part: 'B', title: 'Think About the Extremes', icon: 'pigeon', color: '#3dbb6b',
     topics: [{ id: 'p6t21', n: 21, title: 'Biggest and Smallest' }] },

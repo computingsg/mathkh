@@ -10,13 +10,13 @@ How the site's topics line up with Cambodia's Ministry of Education, Youth and S
 
 | Grade | Topics | Core | Partly | Enrichment | Beyond primary |
 |---|---|---|---|---|---|
-| Grade 1 | 32 | 6 | 16 | 10 | 0 |
-| Grade 2 | 33 | 4 | 13 | 16 | 0 |
-| Grade 3 | 34 | 4 | 12 | 18 | 0 |
-| Grade 4 | 32 | 1 | 10 | 21 | 0 |
-| Grade 5 | 34 | 0 | 12 | 20 | 2 |
-| Grade 6 | 29 | 0 | 5 | 14 | 10 |
-| **All** | **194** | **15** | **68** | **99** | **12** |
+| Grade 1 | 33 | 7 | 16 | 10 | 0 |
+| Grade 2 | 34 | 4 | 14 | 16 | 0 |
+| Grade 3 | 35 | 4 | 13 | 18 | 0 |
+| Grade 4 | 33 | 1 | 11 | 21 | 0 |
+| Grade 5 | 35 | 0 | 13 | 20 | 2 |
+| Grade 6 | 30 | 0 | 6 | 14 | 10 |
+| **All** | **200** | **16** | **73** | **99** | **12** |
 
 The site is a maths-*thinking* (problem-solving) companion, not a full course: most pages stretch the grade's content rather than teach it from scratch. That is by design, and it matches the curriculum's own aim for Grades 4–6 of applying skills to new problems and explaining the method.
 
@@ -34,16 +34,17 @@ Suggested use: treat Grade 1–3 pages as stretch work for strong pupils in the 
 
 A keyword sweep of all pages, checked against the curriculum list, found these MoEYS items with little or no practice. They are candidates for new pages:
 
-- **Grade 1–2:** reading and writing numbers in **Khmer numerals** (the site shows Western digits; children may type Khmer digits); picture graphs; comparing with non-standard units; hour and half-hour on a clock.
+- **Grade 1–2:** reading and writing numbers in **Khmer numerals** (the ១២៣ button shows the whole site in Khmer digits, and Grade 4 page L3 teaches how to read them); picture graphs; comparing with non-standard units; hour and half-hour on a clock.
 - **Grade 3:** chance language (likely/unlikely); reading simple timetables; nets of pyramids and cones are only touched in Grade 6 pages.
 - **Grade 4:** measuring angles with a **protractor** (one page); tallies and tables; one-decimal-place addition and ordering as routine skills.
-- **Grade 5:** **line graphs, bar graphs and pie charts** (almost none); **12/24-hour time** (none); **map scales** (none); currency exchange (a few riel/dollar pages); constructing circles and angles with ruler and compasses.
-- **Grade 6:** **simple interest**, writing and checking **receipts and household bills** (a few pages), the **hectare** (none), constructions (bisecting lines, 60° and 90°), choosing scales for graphs.
+- **Grade 5:** **line graphs, bar graphs and pie charts** (one page so far: line graph on p5L4, pie charts on p6L5); **12/24-hour time** (none); **map scales** (none); currency exchange (p6L5 and a few riel/dollar pages); constructing circles and angles with ruler and compasses.
+- **Grade 6:** **simple interest** (p6L5 only), writing and checking **receipts and household bills** (a few pages), the **hectare** (none), constructions (bisecting lines, 60° and 90°), choosing scales for graphs.
 
 Money: the site now uses riel for many small everyday purchases (sometimes scaled ×100 or ×1,000 from the original, with the answers re-verified) and US dollars for bigger prices and anything with cents, as in daily life in Cambodia. A few riel amounts on Grade 1–2 pages go beyond the grade's note range (up to 1,000 riel in Grade 2).
 
 ## Per-unit tables
 
+- **All grades:** [Cambodian "Maths in Life" pages added in December 2026](moeys/life.md)
 - **Grade 1:** [Unit 1](moeys/p1-unit1.md), [Unit 2](moeys/p1-unit2.md), [Unit 3](moeys/p1-unit3.md), [Unit 4](moeys/p1-unit4.md), [Unit 5](moeys/p1-unit5.md), [Unit 6](moeys/p1-unit6.md), [Unit 7](moeys/p1-unit7.md), [Unit 8](moeys/p1-unit8.md), [Unit 9](moeys/p1-unit9.md), [Unit 10](moeys/p1-unit10.md)
 - **Grade 2:** [Unit 1](moeys/p2-unit1.md), [Unit 2](moeys/p2-unit2.md), [Unit 3](moeys/p2-unit3.md), [Unit 4](moeys/p2-unit4.md), [Unit 5](moeys/p2-unit5.md), [Unit 6](moeys/p2-unit6.md), [Unit 7](moeys/p2-unit7.md), [Unit 8](moeys/p2-unit8.md), [Unit 9](moeys/p2-unit9.md), [Unit 10](moeys/p2-unit10.md)
 - **Grade 3:** [Unit 1](moeys/p3-unit1.md), [Unit 2](moeys/p3-unit2.md), [Unit 3](moeys/p3-unit3.md), [Unit 4](moeys/p3-unit4.md), [Unit 5](moeys/p3-unit5.md), [Unit 6](moeys/p3-unit6.md), [Unit 7](moeys/p3-unit7.md), [Unit 8](moeys/p3-unit8.md), [Unit 9](moeys/p3-unit9.md), [Unit 10](moeys/p3-unit10.md), [Unit 11](moeys/p3-unit11.md), [Unit 12](moeys/p3-unit12.md)

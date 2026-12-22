@@ -12,4 +12,5 @@ import unit10 from './unit10.js';
 import unit11 from './unit11.js';
 import unit12 from './unit12.js';
 import unit13 from './unit13.js';
-export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit5, ...unit6, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13 };
+import life from './life.js';
+export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit5, ...unit6, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...life };

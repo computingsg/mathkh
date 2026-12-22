@@ -60,7 +60,7 @@ main{max-width:1080px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 60px;outli
 .part-head .tag{font-family:var(--font-h);font-weight:800;color:#fff;border-radius:14px;padding:4px 14px;font-size:20px}
 .part-head h2{margin:0;font-size:30px}
 .part-head p{margin:0;color:var(--ink-soft)}
-.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px}
 .unit{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--line)}
 .unit-top{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
 .unit-top svg{width:58px;height:58px;flex:none;background:rgba(255,255,255,.22);border-radius:16px;padding:4px}
@@ -386,7 +386,7 @@ html.kh-digits svg text{font-family:'Kantumruy Pro','Noto Sans Khmer','Nunito',s
 }
 @media (max-width:350px){.brand-logo{display:none}.digit-toggle{min-width:30px;padding:5px 4px}}
 @media (max-width:400px){.brand-text{font-size:16px}.brand-logo{width:32px;height:32px}.brand{gap:6px}.topnav a{padding:6px 6px;font-size:12.5px}}
-@media (max-width:350px){.topnav a{padding:6px 4px}}
+@media (max-width:380px){.topnav a{padding:6px 4px}}
 .loading{min-height:200px;display:grid;place-items:center;color:var(--ink-soft);font-weight:800}
 
 /* Khmer: stacked consonants and vowel signs above and below need more room; the Latin display face has no Khmer. */

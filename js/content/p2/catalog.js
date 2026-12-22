@@ -25,6 +25,7 @@ export const UNITS = [
       { id: 'p2t08', n: 8, title: 'How Division Works' },
       { id: 'p2S1', n: 'Story', title: 'Maths Story: The Magic Square Lantern', feature: true },
       { id: 'p2L1', n: 'Life', title: 'Maths in Life: Did Uncle Really Earn $15?', feature: true },
+      { id: 'p2L6', n: 'Life', title: 'Maths in Life: Games at Khmer New Year', feature: true },
     ] },
   { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#f2a516',
     topics: [

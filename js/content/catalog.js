@@ -17,6 +17,7 @@ export const UNITS = [
     topics: [
       { id: 't05', n: 5, title: 'Smart Multiplication with the Distributive Law' },
       { id: 't06', n: 6, title: 'Place Value Puzzles' },
+      { id: 'L3', n: 'Life', title: 'Maths in Life: The Dot That Means Zero', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7b61ff',
     topics: [
