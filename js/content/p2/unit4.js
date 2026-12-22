@@ -224,7 +224,7 @@ const S1 = {
   img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street of shophouses in Phnom Penh hung with glowing lanterns; families stroll past a mooncake stall carrying lanterns.' },
   explore: {
     setup: 'At the Mid-Autumn (Moon) Festival, Dara\'s neighbour Grandpa Heng hangs a lantern with a number puzzle on it. "Put 1 to 9 in the grid so that every row, column and diagonal adds up to the same number." Some numbers are already there. What are A, B and C?',
-    img: { src: 'img/p2/s1-explore.webp', alt: 'On the corridor of a block of flats at night, Grandpa Heng points up at a round paper lantern marked with a 3 by 3 grid of squares, with mooncakes and tea on a small table and a full moon above.' },
+    img: { src: 'img/p2/s1-explore.webp', alt: 'On the balcony of an old Phnom Penh shophouse at night, Grandpa Heng points up at a round paper lantern marked with a grid of squares, with mooncakes and tea on a small table and a full moon above.' },
     art: () => magic([8, 'A', 6, 3, 5, 'B', 4, 'C', 2], { label: 'A 3 by 3 magic square: top row 8, A, 6; middle row 3, 5, B; bottom row 4, C, 2' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'First I need to know the magic total.' },

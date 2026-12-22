@@ -9,6 +9,7 @@ import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
 import { topicScore, resetTopic, resetAll } from './store.js';
 import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
@@ -52,6 +53,19 @@ function shell() {
     if (b && b.getAttribute('aria-pressed') !== 'true') setLang(b.dataset.lang);
   });
   nav.append(box);
+  // Digit switch: the button shows the digits it changes to.
+  const dig = document.createElement('button');
+  dig.type = 'button';
+  dig.className = 'digit-toggle';
+  dig.dataset.keepDigits = '';
+  const label = () => {
+    dig.textContent = khmerDigitsOn() ? '123' : '១២៣';
+    dig.title = khmerDigitsOn() ? tr('Show digits as 1, 2, 3') : tr('Show digits in Khmer');
+    dig.setAttribute('aria-label', dig.title);
+  };
+  label();
+  dig.addEventListener('click', () => { setKhmerDigits(!khmerDigitsOn()); label(); });
+  nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6, built on the MoEYS mathematics curriculum. Questions and stories are set in Cambodia. Scene illustrations are AI-generated; Kiri and all maths diagrams are hand-drawn SVG.')}</p>
   <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
@@ -128,7 +142,7 @@ function renderIndex() {
       </form>
       ${btnAdults()}
     </div>
-    <div class="hero-art">${artLabel(A.heroScene())}</div>
+    <div class="hero-art hero-photo"><img src="img/home.webp" width="1200" height="675" alt="${tr('Safiyah, Dara, Kan and Sophea walk along a path between green rice fields, with stilt houses, sugar palms and the towers of Angkor Wat behind')}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Kiri the elephant calf'))}</div></div>
   </section>
   <div class="level-grid">${ready.map(({ L, topics }) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
@@ -323,7 +337,7 @@ const ABOUT_EN = `
   <h3>Fit with the Cambodian curriculum</h3>
   <p>The topics are built on the <b>Ministry of Education, Youth and Sport (MoEYS) mathematics curriculum</b> for Grades 1 to 6: numbers and operations; fractions, decimals and percentages; money (riel); measurement and time; geometry; statistics; and patterns and algebra. Many pages are <b>enrichment</b>: they use the grade's content in non-routine problems. Some go <b>beyond the primary curriculum</b> on purpose for curious pupils, for example recurring decimals, negative numbers, the volume of cylinders and cones, arrangements, the pigeonhole principle and clock-hand problems. Each topic has a "Notes for parents &amp; teachers" box saying where it fits, common mistakes and a tip. The full topic-by-topic map, with the gaps, is in <a href="${ALIGN_DOC}" rel="noopener">docs/MOEYS-ALIGNMENT.md</a>.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Khmer digits (<code>១២៣</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code>, <code>riel</code>, <code>៛</code> or <code>$</code> are ignored, so answers work the same in English and in Khmer.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Khmer digits (<code>១២៣</code>). The decimal mark can be a point or a comma (<code>0.5</code> or <code>0,5</code>). To see every number on the page in Khmer digits, press <b data-keep-digits>១២៣</b> at the top. Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code>, <code>riel</code>, <code>៛</code> or <code>$</code> are ignored, so answers work the same in English and in Khmer.</p>
   <h3>Credits and licence</h3>
   <p>KH Maths Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition <a href="${MY}" rel="noopener">MY Maths Thinkers</a>. Its Primary 1 to 6 pages were localised for Cambodia and translated into Khmer. Each level's topic sequence follows the contents list of a maths-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Kiri the elephant calf and all maths diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. The Khmer translation was machine-assisted; corrections from Cambodian teachers are very welcome. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -343,7 +357,7 @@ const ABOUT_KM = `
   <h3>ភាពស៊ីគ្នាជាមួយកម្មវិធីសិក្សាកម្ពុជា</h3>
   <p>ប្រធានបទទាំងអស់ផ្អែកលើ<b>កម្មវិធីសិក្សាគណិតវិទ្យារបស់ក្រសួងអប់រំ យុវជន និងកីឡា</b> សម្រាប់ថ្នាក់ទី 1 ដល់ទី 6៖ ចំនួន និងប្រមាណវិធី ប្រភាគ ទសភាគ និងភាគរយ ប្រាក់ (រៀល) រង្វាស់ និងពេលវេលា ធរណីមាត្រ ស្ថិតិ និងលំនាំ និងពិជគណិត។ ទំព័រជាច្រើនជា<b>ការពង្រឹងបន្ថែម</b>៖ ពួកវាប្រើខ្លឹមសាររបស់ថ្នាក់នោះក្នុងបញ្ហាដែលមិនមែនជាលំហាត់ធម្មតា។ ទំព័រខ្លះ<b>លើសពីកម្មវិធីសិក្សាបឋមសិក្សា</b>ដោយចេតនា សម្រាប់សិស្សដែលចង់ដឹងចង់ឃើញ ឧទាហរណ៍ ទសភាគខួប ចំនួនអវិជ្ជមាន មាឌនៃស៊ីឡាំង និងកោណ ការរៀបលំដាប់ គោលការណ៍ទ្រុងព្រាប និងលំហាត់ទ្រនិចនាឡិកា។ ប្រធានបទនីមួយៗមានប្រអប់ "កំណត់សម្គាល់សម្រាប់មាតាបិតា និងគ្រូ" ដែលប្រាប់ថាវាស្ថិតនៅត្រង់ណាក្នុងកម្មវិធីសិក្សា កំហុសដែលកើតមានញឹកញាប់ និងគន្លឹះមួយ។ ផែនទីពេញលេញតាមប្រធានបទនីមួយៗ រួមទាំងចន្លោះខ្វះខាត មាននៅក្នុង <a href="${ALIGN_DOC}" rel="noopener">docs/MOEYS-ALIGNMENT.md</a>។</p>
   <h3>ការវាយបញ្ចូលចម្លើយ</h3>
-  <p>ប្រអប់ចម្លើយទទួលយកចំនួនគត់ ទសភាគ (<code>0.625</code>) ប្រភាគ (<code>7/4</code>) ចំនួនចម្រុះ (<code>1 3/4</code>) និងចំនួនអវិជ្ជមាន (<code>-5</code>) ដែលវាយដោយលេខធម្មតា ឬលេខខ្មែរ (<code>១២៣</code>)។ ប្រភាគត្រូវតែជា<b>ប្រភាគសម្រួលបំផុត</b>៖ ប្រភាគដែលស្មើគ្នា តែមិនទាន់សម្រួល ដូចជា <code>10/24</code> នឹងទទួលបានការរំលឹកថ្នមៗឱ្យ "សម្រួលវា"។ ខ្នាតដូចជា <code>cm</code>, <code>riel</code>, <code>៛</code> ឬ <code>$</code> មិនត្រូវបានគិតទេ ដូច្នេះចម្លើយដំណើរការដូចគ្នាទាំងភាសាអង់គ្លេស និងភាសាខ្មែរ។</p>
+  <p>ប្រអប់ចម្លើយទទួលយកចំនួនគត់ ទសភាគ (<code>0.625</code>) ប្រភាគ (<code>7/4</code>) ចំនួនចម្រុះ (<code>1 3/4</code>) និងចំនួនអវិជ្ជមាន (<code>-5</code>) ដែលវាយដោយលេខធម្មតា ឬលេខខ្មែរ (<code>១២៣</code>)។ សញ្ញាទសភាគអាចជាចំណុច ឬក្បៀស (<code>0.5</code> ឬ <code>0,5</code>)។ ដើម្បីឱ្យលេខទាំងអស់លើទំព័របង្ហាញជាលេខខ្មែរ សូមចុច <b data-keep-digits>១២៣</b> នៅខាងលើ។ ប្រភាគត្រូវតែជា<b>ប្រភាគសម្រួលបំផុត</b>៖ ប្រភាគដែលស្មើគ្នា តែមិនទាន់សម្រួល ដូចជា <code>10/24</code> នឹងទទួលបានការរំលឹកថ្នមៗឱ្យ "សម្រួលវា"។ ខ្នាតដូចជា <code>cm</code>, <code>riel</code>, <code>៛</code> ឬ <code>$</code> មិនត្រូវបានគិតទេ ដូច្នេះចម្លើយដំណើរការដូចគ្នាទាំងភាសាអង់គ្លេស និងភាសាខ្មែរ។</p>
   <h3>ឥណទាន និងអាជ្ញាប័ណ្ណ</h3>
   <p>KH Maths Thinkers ត្រូវបានកែសម្រួលពី <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> របស់ ComputingSG ដែលជាគេហទំព័រសិង្ហបុរីសម្រាប់ថ្នាក់បឋមសិក្សាទី 1 ដល់មធ្យមសិក្សាទី 1 តាមរយៈកំណែម៉ាឡេស៊ីរបស់វា <a href="${MY}" rel="noopener">MY Maths Thinkers</a>។ ទំព័រថ្នាក់បឋមសិក្សាទី 1 ដល់ទី 6 ត្រូវបានកែសម្រួលឱ្យស្របនឹងប្រទេសកម្ពុជា និងបកប្រែជាភាសាខ្មែរ។ លំដាប់ប្រធានបទនៃថ្នាក់នីមួយៗធ្វើតាមបញ្ជីមាតិកានៃសៀវភៅលំហាត់ការគិតបែបគណិតវិទ្យាមួយ ប៉ុន្តែគ្មានអត្ថបទ ឬរូបភាពណាមួយពីសៀវភៅទាំងនោះត្រូវបានចម្លងមកទេ។ <b>រូបភាពទិដ្ឋភាពត្រូវបានបង្កើតដោយ AI</b> ចំណែកកូនដំរីគិរី និងដ្យាក្រាមគណិតវិទ្យាទាំងអស់ត្រូវបានសរសេរកូដដោយដៃជា SVG ហើយដ្យាក្រាមនីមួយៗត្រូវបានគូរឱ្យត្រូវនឹងចំនួនក្នុងសំណួររបស់វា។ ការបកប្រែជាភាសាខ្មែរធ្វើឡើងដោយមានជំនួយពីម៉ាស៊ីន៖ យើងស្វាគមន៍យ៉ាងខ្លាំងចំពោះការកែតម្រូវពីលោកគ្រូ អ្នកគ្រូកម្ពុជា។ ខ្លឹមសារ និងរូបភាពត្រូវបានចែករំលែកក្រោមអាជ្ញាប័ណ្ណ <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a> ហើយកូដស្ថិតក្រោមអាជ្ញាប័ណ្ណ MIT។</p>
   <p class="note">ឃើញកំហុស ឬមានគំនិតថ្មី? សូមប្រាប់យើងតាមរយៈ <a href="${ISSUES}" rel="noopener">ទំព័រគម្រោង GitHub</a>។</p>`;

@@ -93,6 +93,8 @@ export const KM = {
   'Home': 'ទំព័រដើម',
   'My Stars': 'ផ្កាយរបស់ខ្ញុំ',
   'For Adults': 'សម្រាប់មនុស្សធំ',
+  'Show digits in Khmer': 'បង្ហាញលេខខ្មែរ',
+  'Show digits as 1, 2, 3': 'បង្ហាញលេខជា 1, 2, 3',
   'Grade 1 to 6': 'ថ្នាក់ទី 1 ដល់ទី 6',
   'Grade 1': 'ថ្នាក់ទី 1', 'Grade 2': 'ថ្នាក់ទី 2', 'Grade 3': 'ថ្នាក់ទី 3', 'Grade 4': 'ថ្នាក់ទី 4', 'Grade 5': 'ថ្នាក់ទី 5', 'Grade 6': 'ថ្នាក់ទី 6',
   'Free maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6, built on the MoEYS mathematics curriculum. Questions and stories are set in Cambodia. Scene illustrations are AI-generated; Kiri and all maths diagrams are hand-drawn SVG.':
@@ -131,6 +133,8 @@ export const KM = {
   'Check your answers straight away, get hints, and see worked solutions.':
     'ពិនិត្យចម្លើយភ្លាមៗ ទទួលបានតម្រុយ និងមើលដំណោះស្រាយមួយជំហានម្តងៗ។',
   'Kiri the elephant calf': 'កូនដំរីគិរី',
+  'Safiyah, Dara, Kan and Sophea walk along a path between green rice fields, with stilt houses, sugar palms and the towers of Angkor Wat behind':
+    'សាហ្វីយ៉ា ដារ៉ា កាន និងសុភា ដើរតាមភ្លឺស្រែកណ្តាលវាលស្រែបៃតង មានផ្ទះឈើខ្ពស់ ដើមត្នោត និងកំពូលប្រាសាទអង្គរវត្តនៅខាងក្រោយ',
   'Pupils and Kiri the elephant calf in a Cambodian town': 'សិស្សៗ និងកូនដំរីគិរី នៅក្នុងទីក្រុងមួយនៃប្រទេសកម្ពុជា',
   "Hello, I'm ": 'សួស្តី ខ្ញុំឈ្មោះ',
   'Kiri!': 'គិរី!',

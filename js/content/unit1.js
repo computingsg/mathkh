@@ -342,7 +342,7 @@ const L1 = {
   art: L1art,
   explore: {
     setup: 'After a cake-making class at the community hall, Dara, Safiyah and Kan have made <b>12 num plae ai</b> (palm-sugar rice balls), <b>12 pieces of layer cake</b> and <b>12 num akor</b> (small rice cakes). They will share them equally among their <b>3 families</b>. It has just rained (it is the rainy season), and the path home is slippery!',
-    img: { src: 'img/p4/l1-explore.webp', alt: 'Dara, Safiyah and Kan carrying boxes of cakes along a wet path between apartment blocks after rain' },
+    img: { src: 'img/p4/l1-explore.webp', alt: 'Dara, Safiyah and Kan carrying cakes on banana leaves along a wet riverside village lane after rain' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2f3ff"/>
       ${A.cloud(30, 20, .9)}${A.cloud(220, 34, .7)}
       <path d="M0 200 q170 -30 340 0 v100 h-340z" fill="#9edcaa"/><path d="M60 300 q60 -80 140 -100 q60 -10 140 -4 v104z" fill="#e9d8b8"/>

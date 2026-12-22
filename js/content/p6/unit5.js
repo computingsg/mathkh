@@ -142,8 +142,8 @@ const t16 = {
   skills: ['Whole job = 1', 'Rate = 1 ÷ time', 'Turn "one after the other" into "together"'],
   art: () => workBar(Array.from({ length: 12 }, (_, i) => ({ f: 1 / 12, label: String(i + 1), color: i % 2 ? '#cdeffd' : '#ffd3cc' })), { top: 'whole mural = 1: together, 1/12 of it a day for 12 days', label: 'A bar for the whole mural split into 12 equal parts: working together, the two teams paint 1/12 of it each day' }),
   explore: {
-    setup: 'For a community clean-up day, two teams of volunteers paint a big mural on the ground floor of their apartment block. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue paints alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
-    img: { src: 'img/p6/t16-explore.webp', alt: 'Volunteers in blue T-shirts have finished the left half of a Mekong river mural with dolphins on the ground floor of an apartment block, while volunteers in red T-shirts are still painting the right half.' },
+    setup: 'For a community clean-up day, two teams of volunteers paint a big mural on the long outside wall of the village school. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue paints alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
+    img: { src: 'img/p6/t16-explore.webp', alt: 'Volunteers in blue T-shirts have finished the left half of a Mekong river mural with dolphins on the wall of a village school, while volunteers in red T-shirts are still painting the right half.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know either team\'s speed on its own. Where do we start?' },
       { who: 'leo', mood: 'teach', text: 'Call the whole mural <b>1</b>. Together they do 1/12 of it each day. Now split Red\'s 18 days into 8 + 10, and imagine Blue\'s 8 days and Red\'s first 8 days happened <b>at the same time</b>.',
@@ -174,7 +174,7 @@ const t16 = {
       template: '{0} hours', blanks: [{ answer: 6 }],
       hint: 'Together rate minus the older printer\'s rate.',
       solution: ['1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6 per hour', 'Newer printer alone: <b>6 hours</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Team X and Team Y together repaint a block of flats in <b>24 days</b>. Instead, Team X works alone for <b>16 days</b>, then Team Y finishes alone in <b>36 days</b>. How long would Team X take on its own?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Team X and Team Y together repaint a large school in <b>24 days</b>. Instead, Team X works alone for <b>16 days</b>, then Team Y finishes alone in <b>36 days</b>. How long would Team X take on its own?',
       art: workBar([{ f: 0.4, label: 'X 16 days', color: '#cdeffd' }, { f: 0.6, label: 'Y 36 days', color: '#ffd3cc' }]),
       template: '{0} days', blanks: [{ answer: 40 }],
       hint: 'Think of 16 days together, then Y alone for 36 − 16 = 20 days. Find Y\'s rate first.',

@@ -97,7 +97,7 @@ const t21 = {
   title: 'Heads and Legs with Equations',
   intro: 'Chickens and rabbits, cars and motorcycles, right and wrong answers: two kinds of things mixed together. Name one unknown, write the total, and the equation does the rest.',
   skills: ['Supposition', 'One unknown', 'Checking both totals'],
-  img: { src: 'img/p5/t21-banner.webp', alt: 'A carpark beside blocks of flats with cars and a row of motorcycles' },
+  img: { src: 'img/p5/t21-banner.webp', alt: 'A shady parking area beside a market with a few cars and a long row of motorcycles' },
   explore: {
     img: { src: 'img/p5/t21-explore.webp', alt: 'Three pupils leaning on a fence to count the chickens and rabbits in a farm pen' },
     setup: 'At a farm near Sen Monorom in Mondulkiri, a pen holds chickens and rabbits. Safiyah counts <b>20 heads</b>. Kan counts <b>56 legs</b>. How many of each animal are there?',

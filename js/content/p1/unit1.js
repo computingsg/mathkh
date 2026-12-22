@@ -62,8 +62,8 @@ const t01 = {
   skills: ['Tens and ones', 'The same digit, different values', 'Hundreds (a peek ahead)'],
   img: { src: 'img/p1/t01-banner.webp', alt: 'In a Grade 1 classroom, children bundle ice-cream sticks into tens with rubber bands while their teacher smiles.' },
   explore: {
-    setup: 'Sophea\'s block of flats in Siem Reap is Block <b>66</b>. "The two 6s look the same," she says. "Do they mean the same thing?"',
-    img: { src: 'img/p1/t01-explore.webp', alt: 'Sophea, in a yellow dress, points up at her block of flats in Siem Reap. Bicycles and a stone table stand on the ground floor.' },
+    setup: 'Sophea\'s house in Siem Reap is house No. <b>66</b>. "The two 6s look the same," she says. "Do they mean the same thing?"',
+    img: { src: 'img/p1/t01-explore.webp', alt: 'Sophea points up at her family\'s wooden stilt house near Siem Reap. Bicycles and a clay water jar stand below.' },
     art: () => blocks(0, 6, 6, { label: '66 in base-ten blocks: 6 tens rods and 6 ones cubes' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'They are both 6. So they must be the same… right?' },

@@ -119,7 +119,7 @@ const t18 = {
   title: 'Sum, Difference and Times',
   intro: 'When one amount is a number of <b>times</b> another, draw the smaller amount as <b>1 unit</b> and the bigger one as that many units. If you know the <b>total</b>, divide by the number of units altogether. If you know the <b>difference</b>, divide by the difference in units.',
   skills: ['Smaller = 1 unit', 'Total ÷ units altogether', 'Difference ÷ units more'],
-  img: { src: 'img/p3/t18-banner.webp', alt: 'A recycling corner on the ground floor of a block of flats in Phnom Penh: an auntie holds up a hanging scale while children bring bags of cans and bundles of newspapers to the blue recycling bins' },
+  img: { src: 'img/p3/t18-banner.webp', alt: 'A shady lane in Phnom Penh: a recycler holds up a hanging scale beside her handcart while children bring bags of cans and bundles of newspapers' },
   explore: {
     setup: 'Safiyah and Dara collect <b>96</b> cans for recycling altogether. Dara collects <b>3 times</b> as many as Safiyah. How many cans does each of them collect?',
     img: { src: 'img/p3/t18-explore.webp', alt: 'Safiyah holds a small bag of cans and Dara holds a much bigger bag of cans beside a blue recycling bin' },

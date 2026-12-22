@@ -86,10 +86,10 @@ const t03 = {
   title: 'Recurring Decimals to Fractions',
   intro: 'Some decimals never end: 0.272727… goes on forever. Yet every recurring decimal is secretly a fraction. Learn the multiply-and-subtract trick that makes the endless tail vanish.',
   skills: ['Recurring decimals', 'Multiply and subtract', 'Simplest form'],
-  img: { src: 'img/p6/t03-banner.webp', alt: 'Safiyah at a stone table in the open ground-floor lobby of her block of flats, delighted as a never-ending rainbow ribbon streams out of her calculator' },
+  img: { src: 'img/p6/t03-banner.webp', alt: 'Safiyah at a low table under a stilt house, delighted as a never-ending rainbow ribbon streams out of her calculator over the rice fields' },
   explore: {
-    setup: 'Safiyah is doing homework at the study corner in the ground-floor lobby of her block of flats in Phnom Penh. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
-    img: { src: 'img/p6/t03-explore.webp', alt: 'Safiyah and Kan doing homework together at a stone table in a sunny ground-floor lobby, with worksheets and a calculator' },
+    setup: 'Safiyah is doing homework in the shade under her grandmother\'s stilt house in Kampong Cham. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
+    img: { src: 'img/p6/t03-explore.webp', alt: 'Safiyah and Kan doing homework together at a low table under a stilt house, with worksheets and a calculator' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'If someone just showed me 0.272727…, could I find the fraction it came from?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Call the number N. The repeating block "27" has <b>2 digits</b>, so multiply by 100 to shift the decimal point one whole block: N = 0.2727…, and 100 × N = 27.2727…' },
@@ -391,7 +391,7 @@ const S2 = {
   title: 'The Knotted Rope at the Community Garden',
   intro: 'How do you mark a perfect square corner with no set square? Grandpa Sambath\'s community garden needs one, and a simple knotted rope holds the secret of one of the most famous facts in maths.',
   skills: ['Right angles', 'Squares on the sides', 'a² + b² = c²'],
-  img: { src: 'img/p6/s2-banner.webp', alt: 'Residents of all ages tend chilli, vegetables and climbing gourds in raised planter beds at the foot of a block of flats' },
+  img: { src: 'img/p6/s2-banner.webp', alt: 'Villagers of all ages tend chilli, vegetables and climbing gourds in raised garden beds beside a wooden stilt house' },
   explore: {
     setup: 'Grandpa Sambath is building a new rectangular planter bed at the community garden of their borey in Phnom Penh. Its corners must be perfect right angles, but no set square is big enough. Kiri hands Safiyah and Dara a rope with knots tied at <b>12 equal gaps</b>.',
     img: { src: 'img/p6/s2-explore.webp', alt: 'Grandpa Sambath, Safiyah and Dara stretch a knotted rope into a right-angled triangle on the grass beside an unfinished planter frame' },

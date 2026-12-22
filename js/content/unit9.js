@@ -21,11 +21,10 @@ function stickNum(x, y, n, o = {}) {
   return ds.map((d, i) => sticker(x - (ds.length - 1) * w / 2 + i * w, y, d, o)).join('');
 }
 // letterbox with a sticker number
-function letterbox(x, y, n, w = 50, h = 40, hi = false) {
+function plate(x, y, n, w = 50, h = 40, hi = false) {
   const len = String(n).length;
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${hi ? '#fff6d6' : '#dfe6f0'}" ${S} stroke-width="2.5"/>
-    <rect x="${x + 8}" y="${y + h - 12}" width="${w - 16}" height="5" rx="2.5" fill="#5d6b88"/>
-    ${stickNum(x + w / 2, y + 13, n, { s: 13, c: GROUP_C[len - 1] })}`;
+    ${stickNum(x + w / 2, y + h / 2, n, { s: 13, c: GROUP_C[len - 1] })}`;
 }
 // sheet of digit stickers 0–9
 function stickerSheet(x, y, s = 1) {
@@ -109,19 +108,19 @@ const exploreArt = () => {
   let boxes = '';
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
     const n = 97 + r * 4 + c;
-    boxes += letterbox(124 + c * 50, 52 + r * 44, n, 46, 38, n === 99 || n === 100);
+    boxes += plate(124 + c * 50, 52 + r * 44, n, 46, 38, n === 99 || n === 100);
   }
   return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
     <path d="M20 0 h300 q20 0 20 20 v14 h-340 v-14 q0 -20 20 -20z" fill="#cdd6e3"/>
     <rect x="112" y="38" width="216" height="150" rx="8" fill="#9aa8bf" ${S}/>
-    <rect x="150" y="8" width="140" height="24" rx="6" fill="${TEAL}" ${S} stroke-width="2.5"/><text x="220" y="26" text-anchor="middle" ${HEAD} font-size="14" fill="#fff">LETTERBOXES</text>
+    <rect x="150" y="8" width="140" height="24" rx="6" fill="${TEAL}" ${S} stroke-width="2.5"/><text x="220" y="26" text-anchor="middle" ${HEAD} font-size="14" fill="#fff">STALL NUMBERS</text>
     ${boxes}
     <rect x="12" y="34" width="18" height="230" fill="#d9e0ea" ${S} stroke-width="2.5"/>
     <path d="M0 262 h340 v18 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#d6dcc8"/>
     ${kid('arjun', { x: 68, y: 150, s: .8, pose: 'think', mood: 'think' })}
     ${stickerSheet(150, 200, .9)}
     ${kid('aisyah', { x: 282, y: 198, s: .58, pose: 'wave', flip: true })}`,
-  'Kan and Safiyah in the ground-floor lobby of a block of flats in front of a bank of letterboxes numbered 97 to 108, with a sheet of digit stickers');
+  'Kan and Safiyah in a new market, in front of a board of stall number plates from 97 to 108, with a sheet of digit stickers');
 };
 
 const t23 = {
@@ -129,11 +128,11 @@ const t23 = {
   title: 'Page Number Problems',
   intro: 'How many digits does it take to number every page of a book? Instead of counting one by one, split the pages into groups, count each group, and <b>add</b>. That is the <b>addition principle</b>!',
   skills: ['Splitting into cases', 'Place value', 'Working backwards'],
-  img: { src: 'img/p4/t23-banner.webp', alt: 'Rows of letterboxes on the ground floor of a block of flats' },
+  img: { src: 'img/p4/t23-banner.webp', alt: 'A row of stalls with number plates in a new covered market in Battambang' },
   art: t23art,
   explore: {
-    setup: 'At a block of flats in Phnom Penh, the ground-floor lobby has <b>128</b> new letterboxes, numbered 1 to 128. Uncle Ahmad from the Residents\' Association will number them with digit stickers, one sticker for each digit. So letterbox 7 needs 1 sticker, and letterbox 25 needs 2 stickers.',
-    img: { src: 'img/p4/t23-explore.webp', alt: 'Uncle Ahmad sticking labels on the letterboxes while Kan and Safiyah watch' },
+    setup: 'A new market in Battambang has <b>128</b> stalls, numbered 1 to 128. Uncle Ahmad from the market office will number them with digit stickers, one sticker for each digit. So stall 7 needs 1 sticker, and stall 25 needs 2 stickers.',
+    img: { src: 'img/p4/t23-explore.webp', alt: 'Uncle Ahmad fixing a number plate above a market stall while Kan and Safiyah watch' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'How many stickers must Uncle Ahmad buy? Do we have to write 1, 2, 3, … all the way to 128 and count every digit?' },
@@ -149,7 +148,7 @@ const t23 = {
           <tr><td style="padding:5px 8px">tens</td><td style="padding:5px 8px">10–19, 110–119</td><td style="padding:5px 8px">20</td></tr>
           <tr><td style="padding:5px 8px">hundreds</td><td style="padding:5px 8px">100–128</td><td style="padding:5px 8px">29</td></tr>
           <tr><th colspan="2" style="padding:5px 8px">Total</th><td class="hl" style="padding:5px 8px"><b>62</b></td></tr></tbody></table><small>Letterbox 111 appears in all three rows. That is right: it needs three "1" stickers!</small>` },
-      { who: 'arjun', text: 'Now backwards! The block next door used <b>252</b> stickers. Letterboxes 1 to 99 use 9 + 180 = 189 of them. That leaves 252 − 189 = 63 stickers for 3-digit numbers, and 63 ÷ 3 = 21 letterboxes: 100 to 120. So that block has <b>120</b> letterboxes!' },
+      { who: 'arjun', text: 'Now backwards! A market in the next town used <b>252</b> stickers. Stalls 1 to 99 use 9 + 180 = 189 of them. That leaves 252 − 189 = 63 stickers for 3-digit numbers, and 63 ÷ 3 = 21 stalls: 100 to 120. So that market has <b>120</b> stalls!' },
     ],
   },
   keys: [

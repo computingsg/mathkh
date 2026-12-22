@@ -31,8 +31,8 @@ const t18 = {
   skills: ['Fractions of a job', 'Working together', 'Rates per day'],
   img: { src: 'img/p5/t18-banner.webp', alt: 'Pupils filling a garden pond with two hoses of different sizes' },
   explore: {
-    img: { src: 'img/p5/t18-explore.webp', alt: 'Two council workers painting the wall on the ground floor of a block of flats from opposite ends while two children watch' },
-    setup: 'Two painters from the sangkat (local council) are repainting the wall on the ground floor of Safiyah\'s block of flats in Phnom Penh. Mr Sok alone would take <b>6 days</b>. Mrs Lim alone would take <b>3 days</b>. Safiyah and Dara bring them cold sugarcane juice. If they work together, how many days will it take?',
+    img: { src: 'img/p5/t18-explore.webp', alt: 'Two painters painting the long wall of a village school from opposite ends while Safiyah and Dara bring them sugarcane juice' },
+    setup: 'Two painters are repainting the long outside wall of Safiyah\'s school in Kampong Cham. Mr Sok alone would take <b>6 days</b>. Mrs Lim alone would take <b>3 days</b>. Safiyah and Dara bring them cold sugarcane juice. If they work together, how many days will it take?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know how long the wall is. How can we work anything out?' },
       { who: 'leo', text: 'Call the whole wall <b>1</b>. Mr Sok paints ' + frac(1, 6) + ' of the wall each day, and Mrs Lim paints ' + frac(1, 3) + ' of the wall each day.' },

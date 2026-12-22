@@ -144,7 +144,8 @@ main{max-width:1080px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 60px;outli
 .opt.wrong{border-color:var(--coral);background:var(--coral-l)}
 .opt[disabled]{cursor:default}
 .blanks{margin-top:10px;font-size:20px;line-height:2.4}
-.blank{font:inherit;font-weight:800;font-size:20px;width:5.2em;text-align:center;border:2px solid #c9d3e2;border-radius:12px;padding:4px 6px;margin:0 4px;color:var(--ink);background:#fbfdff}
+.blanks .lab{display:inline-block;max-width:100%}
+.blank{font:inherit;font-weight:800;font-size:20px;line-height:1.6;width:5.2em;text-align:center;border:2px solid #c9d3e2;border-radius:12px;padding:4px 6px;margin:0 4px;color:var(--ink);background:#fbfdff}
 .blank.sm{width:2.8em}
 .blank:focus{border-color:var(--grape);outline:none;box-shadow:0 0 0 4px var(--grape-l)}
 .blank.ok{border-color:var(--leaf);background:var(--leaf-l)}
@@ -366,7 +367,12 @@ input.blank.wide{width:12em}
   .crumbs a,.foot a,.tbl td a{padding:12px 2px;margin:0 -2px}
   .topnav a{min-height:40px;display:inline-flex;align-items:center}
 }
-/* Language toggle (EN / BM) in the top bar */
+/* Digit switch (123 / Khmer digits) in the top bar */
+.digit-toggle{border:2px solid var(--teal-l);background:#fff;color:var(--teal-d);font:700 14px/1 'Kantumruy Pro','Noto Sans Khmer',var(--font);padding:7px 10px;border-radius:999px;min-width:44px;min-height:36px}
+.digit-toggle:hover{border-color:var(--teal)}
+/* SVG labels name their own Latin fonts; Khmer digits need a font that has them */
+html.kh-digits svg text{font-family:'Kantumruy Pro','Noto Sans Khmer','Nunito',sans-serif}
+/* Language toggle (EN | Khmer) in the top bar */
 .lang-toggle{display:inline-flex;align-items:center;margin-left:4px;padding:3px;border-radius:999px;background:var(--teal-l)}
 .lang-toggle button{border:0;background:transparent;color:var(--teal-d);font:800 14px/1 var(--font);padding:7px 10px;border-radius:999px;cursor:pointer;min-width:38px}
 .lang-toggle button[aria-pressed="true"]{background:var(--teal);color:#fff;cursor:default}
@@ -376,8 +382,11 @@ input.blank.wide{width:12em}
   .lang-toggle button{padding:6px 7px;font-size:12px;min-width:30px}
   .lang-toggle button[aria-pressed="true"]{display:none} /* small screens: only the switch to the other language */
   .topnav{gap:2px}
+  .digit-toggle{padding:5px 6px;font-size:12px;min-width:34px}
 }
+@media (max-width:350px){.brand-logo{display:none}.digit-toggle{min-width:30px;padding:5px 4px}}
 @media (max-width:400px){.brand-text{font-size:16px}.brand-logo{width:32px;height:32px}.brand{gap:6px}.topnav a{padding:6px 6px;font-size:12.5px}}
+@media (max-width:350px){.topnav a{padding:6px 4px}}
 .loading{min-height:200px;display:grid;place-items:center;color:var(--ink-soft);font-weight:800}
 
 /* Khmer: stacked consonants and vowel signs above and below need more room; the Latin display face has no Khmer. */

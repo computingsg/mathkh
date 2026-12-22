@@ -420,7 +420,7 @@ const S1 = {
   img: { src: 'img/p4/s1-banner.webp', alt: 'Pupils in red and blue house T-shirts running a relay race on Sports Day' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f5ff"/>
     ${A.cloud(150, 50, .7)}${A.cloud(250, 62, .55)}
-    ${A.hdb(14, 58, 60, 70, '#ffe3b3', 5)}${A.hdb(286, 48, 60, 80, '#d9e8ff', 6)}
+    ${A.shophouse(14, 58, 60, 70, '#ffe3b3', 5)}${A.shophouse(286, 48, 60, 80, '#d9e8ff', 6)}
     ${bunting(12)}
     <text x="180" y="70" text-anchor="middle" ${HEAD} font-size="24" fill="${BLU}">SPORTS DAY</text>
     <rect x="0" y="118" width="360" height="102" fill="#8edb9f"/>

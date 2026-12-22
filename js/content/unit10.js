@@ -230,7 +230,7 @@ const t24 = {
       hint: 'Pick a main first. How many drinks can go with <b>each</b> main?',
       solution: ['Step 1: choose a main. There are 5 choices.', 'Step 2: choose a drink. Each main can go with any of the 3 drinks.', 'So there are 5 lots of 3: 5 × 3 = <b>15</b> meal sets.'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Sreymom is going from her flat in Tuol Kork to the riverside park in front of the Royal Palace, stopping at Central Market (Phsar Thmei) on the way. From her home to the market she can travel in <b>3</b> ways (A, B or C). From the market to the park she can travel in <b>2</b> ways (1 or 2). How many different ways can she make the whole trip?',
-      art: svg('0 0 400 170', `${A.hdb(14, 50, 52, 76, '#ffe3b3', 4)}
+      art: svg('0 0 400 170', `${A.shophouse(14, 50, 52, 76, '#ffe3b3', 4)}
         <path d="M68 88 Q119 30 170 88" fill="none" stroke="${CORAL}" stroke-width="5" stroke-linecap="round"/><path d="M68 88 H170" fill="none" stroke="${SUN}" stroke-width="5" stroke-linecap="round"/><path d="M68 88 Q119 146 170 88" fill="none" stroke="${GRAPE}" stroke-width="5" stroke-linecap="round"/>
         ${[['A', 59, CORAL], ['B', 88, SUN], ['C', 117, GRAPE]].map(([t, y, c]) => `<circle cx="119" cy="${y}" r="12" fill="#fff" stroke="${c}" stroke-width="3"/><text x="119" y="${y + 5}" text-anchor="middle" ${BODY} font-size="14" fill="${INK}">${t}</text>`).join('')}
         <rect x="170" y="64" width="62" height="48" rx="10" fill="#f4f6fb" ${S}/><rect x="170" y="64" width="62" height="13" rx="5" fill="#e1484b"/><text x="201" y="102" text-anchor="middle" ${HEAD} font-size="13" fill="${INK}">MARKET</text>

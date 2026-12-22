@@ -19,7 +19,7 @@ export const UNITS = [
       { id: 'p5t06', n: 6, title: 'Divisibility Detective' },
       { id: 'p5t07', n: 7, title: 'Decimal Shortcuts' },
       { id: 'p5t08', n: 8, title: 'Make-Your-Own Operations' },
-      { id: 'p5S1', n: 'Story', title: 'Maths Story: Climbing the Block Stairs', feature: true },
+      { id: 'p5S1', n: 'Story', title: 'Maths Story: Climbing the Stilt House Stairs', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7b61ff',
     topics: [

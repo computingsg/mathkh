@@ -223,7 +223,7 @@ const t25 = {
   art: () => svg('0 0 360 220', panel(360, 220, `
     <rect width="360" height="110" fill="#dff3ff"/>${A.cloud(18, 12, .7)}${A.cloud(250, 20, .55)}
     <circle cx="326" cy="34" r="18" fill="#ffd45c"/>
-    ${A.hdb(96, 34, 54, 78, '#ffe3b3', 5)}${A.hdb(210, 46, 50, 66, '#d7f0e4', 4)}
+    ${A.shophouse(96, 34, 54, 78, '#ffe3b3', 5)}${A.shophouse(210, 46, 50, 66, '#d7f0e4', 4)}
     <rect y="104" width="360" height="116" fill="#9edcaa"/><path d="M0 112 q180 -14 360 0" fill="none" stroke="#86cf94" stroke-width="5"/>
     ${hoop(132, 150, 70, 30, TEAL)}${hoop(228, 150, 70, 30, CORAL)}${hoop(180, 178, 70, 30, GRAPE)}
     ${hoopRing(132, 150, 70, 30, TEAL)}${hoopRing(228, 150, 70, 30, CORAL)}${hoopRing(180, 178, 70, 30, GRAPE)}

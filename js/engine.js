@@ -1,4 +1,5 @@
-import { fmt, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { fmt, khDigits, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { showDigits } from './digits.js';
 import { getQ, setQ } from './store.js';
 import { leoFace } from './art.js';
 import { t, artLabel, PRAISE, TRY } from './i18n.js';
@@ -20,7 +21,7 @@ function h(tag, attrs = {}, html = '') {
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 // A typed fraction ("10/24", "1 6/8") must be in its simplest form.
 export function notSimplest(val) {
-  const m = String(val ?? '').trim().match(/(\d+)\s*\/\s*(\d+)\s*$/);
+  const m = khDigits(val).trim().match(/(\d+)\s*\/\s*(\d+)\s*$/);
   return !!m && +m[2] > 0 && gcd(+m[1], +m[2]) > 1;
 }
 // Separate numerator/denominator boxes: equal value but not reduced.
@@ -71,8 +72,11 @@ export function checkQuestion(q, resp) {
 }
 
 // Template tokens: {0}  simple input;  {f:0,1} fraction input;  {m:0,1,2} mixed-number input
+// A short label such as "c =" or "ពណ៌ស៖" stays on the same line as the box that follows it.
+const LABEL = /(^|[\s;>(])((?:<(b|i|span)[^<>]*>[^<>{}]{1,14}<\/\3>|[^\s<>{}&;]{1,14})(?: ?=|[:៖])) ?(\{(?:[mf]:)?[\d,]+\})/g;
 export function renderTemplate(tpl, blanks) {
   return fmt(tpl)
+    .replace(LABEL, '$1<span class="lab">$2 $4</span>')
     .replace(/\{m:(\d+),(\d+),(\d+)\}/g, (_, a, b, c) => `<span class="mixin">${inp(a, blanks, 'sm')}<span class="fin">${inp(b, blanks, 'sm')}<span class="bar"></span>${inp(c, blanks, 'sm')}</span></span>`)
     .replace(/\{f:(\d+),(\d+)\}/g, (_, a, b) => `<span class="fin">${inp(a, blanks, 'sm')}<span class="bar"></span>${inp(b, blanks, 'sm')}</span>`)
     .replace(/\{(\d+)\}/g, (_, a) => inp(a, blanks, blanks[a]?.size || ''));
@@ -214,7 +218,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = true; if (b.dataset.sym === q.pairs[i][2]) { b.classList.add('right'); b.classList.remove('wrong'); } }));
     if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => {
       const b = q.blanks[i.dataset.i];
-      if (!checkBlank(b, i.value)) { i.value = String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥'); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
+      if (!checkBlank(b, i.value)) { i.value = showDigits(String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥')); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
       else i.classList.add('ok');
       i.readOnly = true;
     });

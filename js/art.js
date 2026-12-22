@@ -124,14 +124,32 @@ export function palm(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0 q-2 -60 2 -120 h6 q4 60 2 120z" fill="#8a5a3c" ${S}/>
     <g transform="translate(1 -120)">${fans}<circle r="7" fill="#2c9654" ${S} stroke-width="2"/></g></g>`;
 }
-export function hdb(x, y, w, h, c, floors) {
-  let win = '';
-  const fh = h / floors;
-  for (let f = 0; f < floors - 1; f++) for (let i = 0; i < Math.floor(w / 18); i++)
-    win += `<rect x="${x + 8 + i * 18}" y="${y + 10 + f * fh}" width="10" height="${fh * .45}" rx="2" fill="#cfe9ff"/>`;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" ${S}/>${win}
-    <rect x="${x - 4}" y="${y - 8}" width="${w + 8}" height="12" rx="4" fill="#fff" ${S}/>
-    <rect x="${x + w / 2 - 12}" y="${y + h - 24}" width="24" height="24" fill="#5d6b88"/>`;
+// A Phnom Penh shophouse: tiled roof, shuttered windows, a balcony on each upper floor, and a shop with an awning below.
+export function shophouse(x, y, w, h, c, floors) {
+  const n = Math.min(floors, 4), fh = h / n, roof = Math.min(20, h * .16), cols = Math.max(2, Math.floor(w / 26)), cw = w / cols;
+  let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" ${S}/>
+    <path d="M${x - 5} ${y + 3} l9 ${-roof} h${w - 8} l9 ${roof}z" fill="#c9603f" ${S}/>`;
+  for (let f = 0; f < n - 1; f++) {
+    const top = y + f * fh + fh * .2, hh = fh * .5;
+    for (let i = 0; i < cols; i++) {
+      const cx = x + (i + .5) * cw;
+      g += `<rect x="${cx - 4}" y="${top}" width="8" height="${hh}" fill="#fff7e6"/><rect x="${cx - 8}" y="${top}" width="4" height="${hh}" fill="#3f8f86"/><rect x="${cx + 4}" y="${top}" width="4" height="${hh}" fill="#3f8f86"/>`;
+    }
+    g += `<path d="M${x} ${y + (f + 1) * fh - 1} h${w}" stroke="${INK}" stroke-width="2.4"/><path d="M${x + 3} ${y + (f + 1) * fh - fh * .22} h${w - 6}" stroke="${INK}" stroke-width="1.4"/>`;
+  }
+  const gy = y + (n - 1) * fh;
+  return g + `<rect x="${x + 5}" y="${gy + fh * .34}" width="${w - 10}" height="${fh * .66}" fill="#7a5638"/>
+    <path d="M${x - 3} ${gy + 4} h${w + 6} l-3 ${fh * .3} h${-w}z" fill="#ff8f6b" ${S} stroke-width="2"/>`;
+}
+// A wooden house on stilts, with a stair and a clay water jar; (x, y) is the ground at its left post.
+export function stiltHouse(x, y, s = 1, c = '#c98b55') {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${[4, 38, 72, 104].map(p => `<rect x="${p}" y="-52" width="6" height="52" fill="#8a5a3c" ${S} stroke-width="2"/>`).join('')}
+    <rect x="-2" y="-104" width="118" height="54" rx="2" fill="${c}" ${S}/>${[-90, -77, -64].map(p => `<path d="M0 ${p} h114" stroke="#8a5a3c" stroke-width="1.6"/>`).join('')}
+    <rect x="16" y="-92" width="20" height="22" fill="#fff3c9" ${S} stroke-width="2"/><rect x="80" y="-92" width="20" height="22" fill="#fff3c9" ${S} stroke-width="2"/><rect x="48" y="-94" width="20" height="44" fill="#6e4a2c" ${S} stroke-width="2"/>
+    <path d="M-14 -102 L22 -142 H92 L128 -102z" fill="#c9603f" ${S}/>
+    <path d="M48 -50 L30 0 M66 -50 L48 0 M45 -40 h18 M41 -28 h18 M36 -15 h18" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M82 0 q-10 -13 2 -22 h12 q12 9 2 22z" fill="#b9653f" ${S} stroke-width="2"/></g>`;
 }
 export function mrt(x, y, s = 1) {
   const car = cx => `<rect x="${cx}" y="0" width="96" height="36" rx="12" fill="#f4f6fb" ${S}/>
@@ -149,7 +167,7 @@ export function heroScene() {
   <rect width="520" height="400" rx="28" fill="url(#${g})"/>
   <circle cx="440" cy="70" r="34" fill="#ffd45c"/><circle cx="440" cy="70" r="46" fill="#ffd45c" opacity=".25"/>
   ${cloud(40, 50, 1.1)}${cloud(250, 30, .8)}${cloud(330, 100, .7)}
-  ${hdb(30, 120, 90, 170, '#ffe3b3', 8)}${hdb(132, 90, 80, 200, '#cdeee0', 9)}${hdb(380, 130, 100, 160, '#ffd2cc', 7)}
+  ${stiltHouse(48, 300, 1.15)}${stiltHouse(376, 300, 1.05, '#d9a566')}
   ${palm(250, 300, 1.1)}${palm(310, 304, .9)}
   <path d="M0 300 q130 -20 260 0 t260 0 v100 h-520z" fill="#8edb9f"/>
   <path d="M0 330 q130 -14 260 0 t260 0 v70 h-520z" fill="#6fcf87"/>

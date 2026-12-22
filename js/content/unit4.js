@@ -262,16 +262,16 @@ const t10 = {
   title: 'Choosing the Best Meeting Point',
   intro: 'Where should a bus stop go so that everyone walks the least? Not always in the middle of the road! Discover the surprising "middle person" rule.',
   skills: ['Number lines', 'Distance', 'Reasoning'],
-  img: { src: 'img/p4/t10-banner.webp', alt: 'A straight, leafy road between blocks of flats leading to a community library' },
+  img: { src: 'img/p4/t10-banner.webp', alt: 'A straight, leafy road between pastel shophouses leading to a small community library with a tiled roof' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     ${A.cloud(20, 18, .8)}${A.cloud(250, 12, .65)}
     <path d="M0 130 h360 v70 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>
-    ${A.hdb(26, 52, 58, 88, '#ffe3b3', 5)}${A.hdb(150, 40, 60, 100, '#cdeee0', 6)}${A.hdb(282, 60, 56, 80, '#ffd2cc', 5)}
+    ${A.shophouse(26, 52, 58, 88, '#ffe3b3', 5)}${A.shophouse(150, 40, 60, 100, '#cdeee0', 6)}${A.shophouse(282, 60, 56, 80, '#ffd2cc', 5)}
     <rect x="10" y="150" width="340" height="28" rx="14" fill="#c9cfdc" ${S}/><line x1="24" y1="164" x2="336" y2="164" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>
     ${busStop(206, 150, 1)}
     <circle cx="55" cy="164" r="6" fill="${INK}"/><circle cx="180" cy="164" r="6" fill="${INK}"/><circle cx="310" cy="164" r="6" fill="${INK}"/>
     <text x="236" y="98" ${HF} font-size="30" fill="#ff6b5b">?</text>
-    <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three blocks of flats along a road and a bus stop with a question mark'),
+    <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three shophouses along a road and a bus stop with a question mark'),
   explore: {
     setup: 'Kan, Sophea and Dara live along the same straight road, Street 63. They want to meet at one spot and then walk to the community library together. Where should they meet so that their <b>total</b> walking distance is the least?',
     img: { src: 'img/p4/t10-explore.webp', alt: 'Kan, Sophea and Dara walking along a straight road towards the library' },

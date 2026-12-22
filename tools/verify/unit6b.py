@@ -23,11 +23,12 @@ k = unique([k for k in C if (7 + 4) * k - 7 * k == 340], 't18c')     # Siti pays
 res['t18/c'] = [k / 100, 7 * k / 100]
 bc = unique([(b, c) for b in range(1, 100) for c in range(1, 100) if 8 * b + c == 39 and 5 * b + c == 27], 't18d')  # 100 g units
 res['t18/d'] = [bc[0] / 10, bc[1] / 10]
-rl = unique([(r, l) for r in C for l in C if r + 2 * l == 770 and 3 * r + l == 1510], 't18e')
-res['t18/e'] = [rl[0] / 100, rl[1] / 100]
+K = range(100, 30001, 100)   # riel prices
+rl = unique([(r, l) for r in K for l in K if r + 2 * l == 14000 and 3 * r + l == 27000], 't18e')
+res['t18/e'] = list(rl)
 res['t18/f'] = list(unique([(c, k, m) for c in range(1, 60) for k in range(1, 60) for m in range(1, 60) if c + k == 15 and k + m == 17 and c + m == 22], 't18f'))
-lt = unique([(l, t) for l in C for t in C if 2 * l + 3 * t == 1510 and 3 * l + 2 * t == 1840], 't18g')
-res['t18/g'] = [lt[0] / 100, lt[1] / 100]
+lt = unique([(l, t) for l in K for t in K if 2 * l + 3 * t == 21000 and 3 * l + 2 * t == 24000], 't18g')
+res['t18/g'] = list(lt)
 ga = unique([(g, a) for g in C for a in C if 5 * g + 8 * a == 630 and 4 * g + a == 7 * a + g], 't18h')
 res['t18/h'] = [ga[0] / 100, ga[1] / 100]
 

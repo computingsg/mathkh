@@ -370,7 +370,7 @@ const t15 = {
     <path d="M0 132 V96 q30 -14 70 -4 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>
     <rect x="12" y="66" width="16" height="30" fill="#c9cfdc" ${S} stroke-width="2"/><rect x="34" y="56" width="18" height="40" fill="#dfe4ee" ${S} stroke-width="2"/>
     <path d="M290 132 V92 q36 -10 70 0 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>
-    ${A.hdb(304, 46, 40, 50, '#ffe3b3', 4)}
+    ${A.shophouse(304, 46, 40, 50, '#ffe3b3', 4)}
     ${water(0, 132, 360, 88, '#7cc4ef')}
     <rect x="0" y="122" width="360" height="14" fill="#c9cfdc" ${S} stroke-width="2.4"/>
     ${track(0, 360, 122)}
@@ -383,7 +383,7 @@ const t15 = {
     img: { src: 'img/p4/t15-explore.webp', alt: 'Kan holds up a stopwatch and Sophea points as a train is about to cross a long bridge over the river.' },
     art: () => svg('0 0 340 300', panel(340, 300, `
       ${A.cloud(16, 14, .6)}${A.cloud(200, 8, .5)}
-      ${A.hdb(14, 40, 54, 80, '#ffd2cc', 5)}${A.hdb(270, 30, 56, 90, '#cdeee0', 6)}
+      ${A.shophouse(14, 40, 54, 80, '#ffd2cc', 5)}${A.shophouse(270, 30, 56, 90, '#cdeee0', 6)}
       <rect y="120" width="340" height="60" fill="#8edb9f"/>
       ${water(0, 150, 340, 36)}
       ${[50, 170, 290].map(x => `<rect x="${x - 7}" y="112" width="14" height="64" fill="#dfe4ee" ${S} stroke-width="2.4"/>`).join('')}

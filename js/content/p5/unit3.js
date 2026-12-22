@@ -120,7 +120,7 @@ const t10 = {
   title: 'Same Area, New Shape',
   intro: 'Slide the tip of a triangle along a line parallel to its base and its area <b>never changes</b>! Use this magic to find areas that look impossible.',
   skills: ['Same base, same height', 'Parallel lines', 'Half of a rectangle'],
-  img: { src: 'img/p5/t10-banner.webp', alt: 'The ground floor of a block of flats decorated with strings of colourful triangular bunting' },
+  img: { src: 'img/p5/t10-banner.webp', alt: 'The space under a wooden stilt house decorated for Khmer New Year with strings of colourful triangular bunting' },
   explore: {
     setup: 'For the Water Festival (Bon Om Touk), Leakhena\'s class is making triangular bunting. Every flag must be sewn onto the same string, so every flag\'s base lies along the bottom line, and every tip just touches the same <b>dotted line</b>, which is parallel to it.',
     img: { src: 'img/p5/t10-explore.webp', alt: 'Leakhena\'s class cuts and sews triangular flags onto a long string of bunting for the Water Festival.' },
@@ -267,7 +267,7 @@ const L1 = {
   title: 'Maths in Life: Packing with the Least Material',
   intro: 'Delivery riders, shops and families all wrap parcels. Stack the boxes the smart way and you save paper, tape and money, and help the environment too!',
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
-  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacking parcels on a trolley at the lift lobby of a block of flats with two children helping' },
+  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacking parcels on a motorbike trailer outside a shophouse with two children helping' },
   explore: {
     img: { src: 'img/p5/l1-explore.webp', alt: 'Piseth and his mother wrapping three stacked gift boxes in brown paper' },
     setup: 'Piseth is sending three identical gift boxes to his cousins in Battambang. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',

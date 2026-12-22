@@ -19,9 +19,9 @@ const cz = {
   skills: ['Choosing a strategy', 'Spotting patterns', 'Checking'],
   img: { src: 'img/p5/cz-banner.webp', alt: 'Pupils climbing a colourful staircase towards a golden trophy' },
   explore: {
-    img: { src: 'img/p5/cz-explore.webp', alt: 'A girl in school uniform running up the steps to the lift lobby of a block of flats in Phnom Penh' },
+    img: { src: 'img/p5/cz-explore.webp', alt: 'Safiyah hopping up the stone steps from a boat landing on the Mekong in Kampong Cham' },
     title: 'How to Tackle a Tough Problem',
-    setup: 'Safiyah climbs the <b>5</b> steps up to the lift lobby of her flat in Phnom Penh. Each time she climbs <b>1</b> step or <b>2</b> steps. In how many different ways can she reach the top?',
+    setup: 'Safiyah climbs the <b>5</b> steps from the boat landing up to the riverside road in Kampong Cham. Each time she climbs <b>1</b> step or <b>2</b> steps. In how many different ways can she reach the top?',
     art: () => stairs(5),
     steps: [
       { who: 'leo', text: '<b>1. Understand.</b> "1, 2, 2" and "2, 2, 1" are different ways (the order matters). We need every possible order.' },

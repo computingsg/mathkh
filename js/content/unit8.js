@@ -181,7 +181,7 @@ const t22 = {
   title: 'Trying Out Specific Numbers',
   intro: 'Some problems never tell you the total: "a tank", "a batch", "her money". The trick? <b>Suppose</b> a friendly number for it, and the problem becomes easy!',
   skills: ['Supposition', 'Common multiples', 'Rates'],
-  img: { src: 'img/p4/t22-banner.webp', alt: 'Neighbours folding paper stars at a table on the ground floor of their block of flats' },
+  img: { src: 'img/p4/t22-banner.webp', alt: 'Neighbours folding paper stars on a woven mat in the shade under a stilt house' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     <rect x="14" y="34" width="132" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="128" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
     <rect x="216" y="34" width="54" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="216" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
@@ -195,8 +195,8 @@ const t22 = {
     <g transform="rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
       <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 litres'),
   explore: {
-    setup: 'For Independence Day on 9 November, the neighbours need a batch of paper stars to decorate the ground floor of their block of flats in Phnom Penh. <b>Safiyah</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Kan</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
-    img: { src: 'img/p4/t22-explore.webp', alt: 'Safiyah and Kan folding red and white paper stars on the ground floor of their block of flats' },
+    setup: 'For Independence Day on 9 November, the neighbours in a village near Kampong Cham need a batch of paper stars to decorate the open space under Grandma Kim\'s stilt house. <b>Safiyah</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Kan</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
+    img: { src: 'img/p4/t22-explore.webp', alt: 'Safiyah and Kan folding red and white paper stars in the shade under a stilt house' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef4fb"/>
       <rect x="0" y="0" width="340" height="40" rx="20" fill="#d9e3f2"/>
       <rect x="18" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/><rect x="296" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/>
@@ -206,7 +206,7 @@ const t22 = {
       ${A.table(40, 184, 260)}
       <path d="M44 196 h252 v44 q-126 10 -252 0z" fill="#fff" ${S}/><path d="M44 196 h252 v14 h-252z" fill="#e1484b" ${S} stroke-width="2.4"/>
       ${star(96, 174, 11, '#ffc94a', 10)}${star(124, 176, 9, '#ff6b5b', -8)}${star(150, 173, 11, '#7b61ff', 4)}${star(212, 175, 10, '#3dbb6b', -12)}${star(240, 173, 11, '#4aa8ff', 6)}
-      <text x="170" y="282" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Safiyah and Kan folding paper stars on the ground floor of their block of flats'),
+      <text x="170" y="282" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Safiyah and Kan folding paper stars under a stilt house'),
     steps: [
       { who: 'arjun', mood: 'think', text: 'If we fold together, how long will it take? We don\'t even know how many stars there are!' },
       { who: 'leo', text: 'When a number is missing, <b>suppose</b> one! Choose a number that divides nicely by both 3 and 6. Let\'s suppose the batch has <b>12 stars</b>.' },
@@ -245,7 +245,7 @@ const t22 = {
       hint: 'Suppose the tank holds 12 litres. How many litres does each tap pour in 1 hour?',
       solution: ['Suppose the tank holds 12 L (a multiple of both 4 and 12).', 'In 1 hour: Tap A pours 12 ÷ 4 = 3 L and Tap B pours 12 ÷ 12 = 1 L.', 'Together: 3 + 1 = 4 L every hour.', 'Time: 12 ÷ 4 = <b>3 hours</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: `For Khmer New Year, Chenda\'s mother fills three jars, A, B and C, with the <b>same number</b> of num akor (little rice cakes). Then Chenda moves <b>12</b> pieces from Jar A to Jar B, then <b>7</b> pieces from Jar B to Jar C, and then <b>10</b> pieces from Jar C to Jar A. Which jar now has the most, which has the fewest, and how many more does the fullest jar have than the emptiest?`,
-      template: 'Most: Jar {0} &nbsp; Fewest: Jar {1} &nbsp; Difference: {2} pieces', blanks: [{ answer: ['B', 'Jar B', 'Balang B', 'ពាង B'], kind: 'text', size: 'sm' }, { answer: ['C', 'Jar C', 'Balang C', 'ពាង C'], kind: 'text', size: 'sm' }, { answer: 8, size: 'sm' }],
+      template: 'Most: Jar {0} &nbsp; Fewest: Jar {1} &nbsp; Difference: {2} pieces', blanks: [{ answer: ['B', 'Jar B', 'ពាង B'], kind: 'text', size: 'sm' }, { answer: ['C', 'Jar C', 'ពាង C'], kind: 'text', size: 'sm' }, { answer: 8, size: 'sm' }],
       hint: 'We are not told how many pieces each jar had. Suppose each jar started with 50 pieces, then follow the moves one by one.',
       solution: ['Suppose each jar started with 50 pieces.',
         tbl(['', 'Jar A', 'Jar B', 'Jar C'], [['Start', '50', '50', '50'], ['A→B&nbsp;12', '38', '62', '50'], ['B→C&nbsp;7', '38', '55', '57'], ['C→A&nbsp;10', H('48'), H('55'), H('47')]], '', true),
@@ -272,43 +272,39 @@ const t22 = {
   adult: 'Links to school work: the MoEYS Grade 4 curriculum (Number: whole-number operations; fractions of a whole number, met from Grade 3). Choosing a convenient number is a classic problem-solving heuristic ("make a supposition") that pupils use later in Grade 5–6 fraction, ratio and percentage problems. Work-rate and meeting problems are not in the MoEYS Grades 1–6 curriculum, so this topic is <b>Enrichment: beyond the MoEYS Grade 4 content</b>. Note that question 1 needs [[f:1/3]] + [[f:1/4]]; in Cambodia, adding fractions with different denominators is taught in Grade 6, so supposing 12,000 riel lets Grade 4 pupils solve it with whole numbers instead. Question 7 (up by [[f:1/5]], then down by [[f:1/5]]) previews Grade 5–6 percentage and profit-and-loss work. Common mistakes: adding the times (3 h + 6 h) instead of the amounts done per hour; thinking "up by [[f:1/5]] then down by [[f:1/5]]" returns to the same price. Tip: ask your child to solve the problem twice with two different supposed numbers. Getting the same answer is a powerful check.',
 };
 
-/* ---------- S3 helpers: apartment block faces and grid maps ---------- */
+/* ---------- S3 helpers: market stall plans and grid maps ---------- */
 const pad2 = n => String(n).padStart(2, '0');
-// The face of a pretend block of flats: floors fl[0]..fl[1] above an open ground floor (level 1), units un[0]..un[1] from left to right.
-// hi: [{f, u, c, lc}] highlighted flats (fill c, floor/unit labels in colour lc). zone: {f0, f1, u0, u1, c, flag} a shaded rectangle of flats.
-function blockFace({ x = 0, y = 0, fl = [2, 8], un = [9, 13], cw = 32, ch = 19, vd = 22, hi = [], zone = null, fs = 14, body = '#ffe3b3', caps = true } = {}) {
-  const nF = fl[1] - fl[0] + 1, nU = un[1] - un[0] + 1, W = nU * cw, Hb = nF * ch;
-  const cx = u => x + (u - un[0]) * cw, cy = f => y + (fl[1] - f) * ch;
-  const inZone = (f, u) => zone && f >= zone.f0 && f <= zone.f1 && u >= zone.u0 && u <= zone.u1;
-  let g = `<rect x="${x - 6}" y="${y - 10}" width="${W + 12}" height="12" rx="4" fill="#fff" ${S}/>
-    <rect x="${x}" y="${y}" width="${W}" height="${Hb}" fill="${body}"/>`;
-  for (let f = fl[0]; f <= fl[1]; f++) for (let u = un[0]; u <= un[1]; u++) {
-    const X0 = cx(u), Y0 = cy(f), h = hi.find(p => p.f === f && p.u === u), z = inZone(f, u);
-    if (h || z) g += `<rect x="${X0 + 1.5}" y="${Y0 + 1.5}" width="${cw - 3}" height="${ch - 3}" rx="3" fill="${h ? h.c : zone.c}"/>`;
-    if (z && zone.flag) { const fw = cw * .5, fh = ch - 8, fx = X0 + 4, fy = Y0 + 3.5; // Cambodian flag: blue, a red band twice as tall, blue; a small white temple in the middle
+const AWNING = ['#ffb86b', '#8fdcd3', '#ffd9e2', '#c9e7a5', '#cfe0ff'];
+// One section of a pretend market seen from above: rows rw[0]..rw[1] from the front aisle to the back, stalls st[0]..st[1] from left to right.
+// hi: [{r, s, c, lc}] highlighted stalls (fill c, row/stall labels in colour lc). zone: {r0, r1, s0, s1, c, flag} a shaded rectangle of stalls.
+function stallPlan({ x = 0, y = 0, rw = [2, 8], st = [9, 13], cw = 32, ch = 19, front = 22, hi = [], zone = null, fs = 14, caps = true } = {}) {
+  const nR = rw[1] - rw[0] + 1, nS = st[1] - st[0] + 1, W = nS * cw, Hb = nR * ch;
+  const cx = s => x + (s - st[0]) * cw, cy = r => y + (rw[1] - r) * ch;
+  const inZone = (r, s) => zone && r >= zone.r0 && r <= zone.r1 && s >= zone.s0 && s <= zone.s1;
+  let g = `<rect x="${x - 6}" y="${y - 6}" width="${W + 12}" height="${Hb + front + 6}" rx="6" fill="#f3e6cb" ${S}/>`;
+  for (let r = rw[0]; r <= rw[1]; r++) for (let s = st[0]; s <= st[1]; s++) {
+    const X0 = cx(s) + 2.5, Y0 = cy(r) + 2.5, w = cw - 5, hh = ch - 5, h = hi.find(p => p.r === r && p.s === s), z = inZone(r, s);
+    const c = h ? h.c : z ? zone.c : AWNING[(r * 2 + s) % AWNING.length];
+    g += `<rect x="${X0}" y="${Y0}" width="${w}" height="${hh}" rx="2.5" fill="${c}"/>`; // the awning, with white stripes
+    if (!(z && zone.flag)) g += [.2, .6].map(k => `<rect x="${X0 + w * k}" y="${Y0}" width="${w * .2}" height="${hh}" fill="#fff" opacity=".55"/>`).join('');
+    else { const fw = cw * .5, fh = ch - 8, fx = X0 + (w - fw) / 2, fy = Y0 + (hh - fh) / 2; // Cambodian flag: blue, a red band twice as tall, blue; a small white temple in the middle
       g += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#1f3c99"/><rect x="${fx}" y="${fy + fh / 4}" width="${fw}" height="${fh / 2}" fill="#e1484b"/>`;
       g += `<path d="M${fx + fw * .3} ${fy + fh * .7} h${fw * .4} l${-fw * .06} ${-fh * .22} l${-fw * .14} ${-fh * .12} l${-fw * .14} ${fh * .12}z" fill="#fff"/><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" stroke="${INK}" stroke-width="1"/>`; }
-    else g += `<rect x="${X0 + 4}" y="${Y0 + 4}" width="${cw * .36}" height="${ch - 9}" rx="1.5" fill="${h ? '#fff' : '#cfe9ff'}"/>`;
-    g += `<rect x="${X0 + cw * .6}" y="${Y0 + 3}" width="${cw * .26}" height="${ch - 3}" rx="1.5" fill="#a86f3f"/>`;
+    g += `<rect x="${X0}" y="${Y0}" width="${w}" height="${hh}" rx="2.5" fill="none" stroke="#b08a4e" stroke-width="1.2"/>`;
   }
-  for (let f = fl[0]; f < fl[1]; f++) g += `<line x1="${x}" y1="${cy(f)}" x2="${x + W}" y2="${cy(f)}" stroke="#c9a25e" stroke-width="2"/>`;
-  for (let u = un[0] + 1; u <= un[1]; u++) g += `<line x1="${cx(u)}" y1="${y}" x2="${cx(u)}" y2="${y + Hb}" stroke="#d9b77a" stroke-width="1.4"/>`;
-  if (zone) g += `<rect x="${cx(zone.u0) - 2}" y="${cy(zone.f1) - 2}" width="${(zone.u1 - zone.u0 + 1) * cw + 4}" height="${(zone.f1 - zone.f0 + 1) * ch + 4}" rx="4" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-dasharray="7 4"/>`;
-  for (const p of hi) g += `<rect x="${cx(p.u) + 1}" y="${cy(p.f) + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="none" stroke="${p.lc}" stroke-width="3"/>`;
-  g += `<rect x="${x}" y="${y}" width="${W}" height="${Hb}" fill="none" ${S}/>`;
-  // open ground floor with pillars
-  g += `<rect x="${x}" y="${y + Hb}" width="${W}" height="${vd}" fill="#9aa7c2" ${S}/>`;
-  for (let i = 0; i <= nU; i += 1) { const px = Math.min(Math.max(x + i * cw - 4, x), x + W - 8); g += `<rect x="${px}" y="${y + Hb}" width="8" height="${vd}" fill="#f4f6fb" ${S} stroke-width="2"/>`; }
+  if (zone) g += `<rect x="${cx(zone.s0) - 2}" y="${cy(zone.r1) - 2}" width="${(zone.s1 - zone.s0 + 1) * cw + 4}" height="${(zone.r1 - zone.r0 + 1) * ch + 4}" rx="4" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+  for (const p of hi) g += `<rect x="${cx(p.s) + 1}" y="${cy(p.r) + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="none" stroke="${p.lc}" stroke-width="3"/>`;
+  g += `<text x="${x + W / 2}" y="${y + Hb + front / 2 + 3}" text-anchor="middle" ${NF} font-size="${Math.min(13, front - 7)}" fill="#8a6a35">front aisle</text>`;
   // labels
   const lab = (tx, ty, t, anc, col) => {
     const w = fs * 1.4;
     const bx = anc === 'end' ? tx - w + 2 : tx - w / 2;
     return `${col ? `<rect x="${bx - 3}" y="${ty - fs + 1}" width="${w + 4}" height="${fs + 5}" rx="7" fill="${col}" opacity=".18"/>` : ''}<text x="${tx}" y="${ty}" text-anchor="${anc}" ${NF} font-size="${fs}" fill="${col || INK}">${t}</text>`;
   };
-  for (let f = fl[0]; f <= fl[1]; f++) { const h = hi.find(p => p.f === f); g += lab(x - 8, cy(f) + ch / 2 + fs * .36, pad2(f), 'end', h && h.lc); }
-  for (let u = un[0]; u <= un[1]; u++) { const h = hi.find(p => p.u === u); g += lab(cx(u) + cw / 2, y + Hb + vd + fs + 6, pad2(u), 'middle', h && h.lc); }
-  if (caps) g += `<text x="${x - 8}" y="${y - 14}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5d6b88">floor</text>
-    <text x="${x - 8}" y="${y + Hb + vd + fs + 6}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5d6b88">unit</text>`;
+  for (let r = rw[0]; r <= rw[1]; r++) { const h = hi.find(p => p.r === r); g += lab(x - 10, cy(r) + ch / 2 + fs * .36, pad2(r), 'end', h && h.lc); }
+  for (let s = st[0]; s <= st[1]; s++) { const h = hi.find(p => p.s === s); g += lab(cx(s) + cw / 2, y + Hb + front + fs + 6, pad2(s), 'middle', h && h.lc); }
+  if (caps) g += `<text x="${x - 10}" y="${y - 14}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5d6b88">row</text>
+    <text x="${x - 10}" y="${y + Hb + front + fs + 6}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5d6b88">stall</text>`;
   return g;
 }
 
@@ -351,38 +347,33 @@ const zooMap = () => grid(8, 6, { pts: ZOO, bg: '#f2fbef', label: 'Phnom Tamao m
 // A big city park in Phnom Penh: a simplified, not-to-scale grid map
 const PARK = [{ x: 1, y: 1, t: 'Main Gate', c: '#7b61ff' }, { x: 1, y: 6, t: 'Bird Park', c: '#a86f3f' }, { x: 4, y: 4, t: 'Deer Park', c: '#ff6b5b', at: 't' }, { x: 6, y: 6, t: 'Butterfly Park', c: '#4aa8ff' }, { x: 5, y: 1, t: 'Orchid Garden', c: '#ffc94a', at: 'b' }, { x: 8, y: 2, t: 'Hibiscus Garden', c: '#3dbb6b', at: 'l' }];
 const parkMap = (opts = {}) => grid(9, 7, { u: 38, pts: PARK, bg: '#eef9ff', label: 'Grid map of a city park: Main Gate (1, 1), Bird Park (1, 6), Deer Park (4, 4), Butterfly Park (6, 6), Orchid Garden (5, 1), Hibiscus Garden (8, 2)', maxw: 460, ...opts });
-// Our borey map in the explore: Block B (1, 1), playground (4, 3), food court (3, 4)
-const ESTATE = [{ x: 1, y: 1, t: 'Block B', c: '#ffc94a', at: 't' }, { x: 4, y: 3, t: 'Playground', c: '#ff6b5b' }, { x: 3, y: 4, t: 'Food court', c: '#4aa8ff', at: 't' }];
-const estateMap = (opts = {}) => grid(6, 5, { pts: ESTATE, bg: '#f2fbef', label: 'Map of the borey: Block B (1, 1), playground (4, 3), food court (3, 4)', maxw: 320, ...opts });
+// Map of the streets around the market in the explore: market (1, 1), playground (4, 3), noodle stalls (3, 4)
+const ESTATE = [{ x: 1, y: 1, t: 'Market', c: '#ffc94a', at: 't' }, { x: 4, y: 3, t: 'Playground', c: '#ff6b5b' }, { x: 3, y: 4, t: 'Noodle stalls', c: '#4aa8ff', at: 't' }];
+const estateMap = (opts = {}) => grid(6, 5, { pts: ESTATE, bg: '#f2fbef', label: 'Map of the streets round the market: market (1, 1), playground (4, 3), noodle stalls (3, 4)', maxw: 320, ...opts });
 
 const COUSIN = { name: 'Phan', skin: '#9c6a4c', hair: 'ponytail', hairC: '#1d1716', shirt: '#7b61ff', bottom: '#ff8fb1' };
-// Explore scene: Kan's cousin Phan on Level 12, outside B-12-05 instead of B-05-12
-function corridorScene() {
-  const bars = [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${50 + i * 11}" y1="112" x2="${50 + i * 11}" y2="240" stroke="#5d6b88" stroke-width="3"/>`).join('');
+// Explore scene: Kan's cousin Phan in Row 12, at stall B-12-05 (fish) instead of B-05-12 (kramas)
+function marketScene() {
+  const fish = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M-16 0 q14 -11 28 0 q-14 11 -28 0z M10 0 l10 -7 v14z" fill="${c}" ${S} stroke-width="2"/><circle cx="-9" cy="-1.5" r="1.6" fill="${INK}"/></g>`;
   return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fbf1de"/>
-    <path d="M0 20 q0 -20 20 -20 h300 q20 0 20 20 v18 h-340z" fill="#e6d6b8"/>
-    <rect x="150" y="14" width="40" height="10" rx="4" fill="#fff" ${S} stroke-width="2"/>
-    <path d="M0 240 h340 v40 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#d9dee8"/>
-    <path d="M0 240 h340" stroke="${INK}" stroke-width="3"/>
-    ${[60, 140, 220, 300].map(x => `<path d="M${x} 240 l-14 60" stroke="#c3cad8" stroke-width="2"/>`).join('')}
-    <rect x="40" y="104" width="86" height="136" rx="4" fill="#a86f3f" ${S}/>
-    <circle cx="112" cy="176" r="4" fill="#ffc94a" ${S} stroke-width="1.6"/>
-    ${bars}<rect x="44" y="108" width="78" height="132" fill="none" stroke="#5d6b88" stroke-width="3"/><path d="M44 150 h78 M44 196 h78" stroke="#5d6b88" stroke-width="3"/>
-    <rect x="41" y="66" width="84" height="28" rx="6" fill="#fff" ${S}/>
-    <text x="83" y="86" text-anchor="middle" ${HF} font-size="18" fill="${INK}">B-12-05</text>
-    <rect x="252" y="72" width="64" height="58" rx="10" fill="#0f9d94" ${S}/>
-    <text x="284" y="89" text-anchor="middle" ${NF} font-size="12" fill="#fff">LEVEL</text>
-    <text x="284" y="122" text-anchor="middle" ${HF} font-size="32" fill="#fff">12</text>
-    <rect x="248" y="150" width="72" height="90" rx="4" fill="#c9cfdc" ${S}/><path d="M284 152 v88" stroke="${INK}" stroke-width="2.4"/>
-    <text x="284" y="144" text-anchor="middle" ${NF} font-size="11" fill="#5d6b88">LIFT</text>
-    ${kid(COUSIN, { x: 184, y: 132, s: .8, pose: 'think', mood: 'think', flip: true })}
-    <rect x="206" y="214" width="30" height="24" rx="3" fill="#ff6b5b" ${S} stroke-width="2.4"/><path d="M221 214 v24 M206 224 h30" stroke="#ffc94a" stroke-width="3.5"/>
+    <path d="M0 240 h340 v40 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#e3d3b4"/><path d="M0 240 h340" stroke="${INK}" stroke-width="3"/>
+    <rect x="22" y="92" width="6" height="148" fill="#a86f3f" ${S} stroke-width="2"/><rect x="136" y="92" width="6" height="148" fill="#a86f3f" ${S} stroke-width="2"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${12 + i * 23.5} 84 h23.5 v24 q-11.75 12 -23.5 0z" fill="${i % 2 ? '#fff' : '#4aa8ff'}" ${S} stroke-width="2"/>`).join('')}
+    <rect x="40" y="122" width="84" height="28" rx="6" fill="#fff" ${S}/><text x="82" y="142" text-anchor="middle" ${HF} font-size="18" fill="${INK}">B-12-05</text>
+    <path d="M14 186 h136 l-8 54 h-120z" fill="#c98b55" ${S}/><path d="M14 186 q34 -14 68 -10 t68 10z" fill="#dff3ff" ${S} stroke-width="2"/>
+    ${fish(44, 180, '#9fb8cf')}${fish(84, 176, '#ff9f8f')}${fish(122, 181, '#9fb8cf')}
+    <rect x="252" y="100" width="64" height="58" rx="10" fill="#0f9d94" ${S}/>
+    <text x="284" y="117" text-anchor="middle" ${NF} font-size="12" fill="#fff">ROW</text>
+    <text x="284" y="150" text-anchor="middle" ${HF} font-size="32" fill="#fff">12</text>
+    <rect x="281" y="158" width="6" height="82" fill="#5d6b88" ${S} stroke-width="2"/>
+    ${kid(COUSIN, { x: 196, y: 132, s: .8, pose: 'think', mood: 'think', flip: true })}
+    <rect x="222" y="214" width="30" height="24" rx="3" fill="#ff6b5b" ${S} stroke-width="2.4"/><path d="M230 214 q7 -12 14 0" fill="none" ${S} stroke-width="2.4"/>
     <g>
       <path d="M106 10 h160 q12 0 12 12 v30 q0 12 -12 12 h-160 q-12 0 -12 -12 v-30 q0 -12 12 -12z" fill="#fff" ${S}/>
-      <circle cx="176" cy="76" r="5" fill="#fff" ${S} stroke-width="2"/><circle cx="182" cy="88" r="3" fill="#fff" ${S} stroke-width="2"/>
+      <circle cx="186" cy="76" r="5" fill="#fff" ${S} stroke-width="2"/><circle cx="191" cy="88" r="3" fill="#fff" ${S} stroke-width="2"/>
       <text x="186" y="33" text-anchor="middle" ${NF} font-size="13" fill="${INK}">Kan said 5 and 12…</text>
-      <text x="186" y="54" text-anchor="middle" ${HF} font-size="15" fill="#7b61ff">so this must be it!</text>
-    </g>`, 'Kan\'s cousin Phan outside flat B-12-05 on Level 12, holding a gift and looking puzzled');
+      <text x="186" y="54" text-anchor="middle" ${HF} font-size="15" fill="#7b61ff">but this stall sells fish!</text>
+    </g>`, 'Kan\'s cousin Phan in Row 12 of a market, puzzled at stall B-12-05, which sells fish');
 }
 
 /* ===================== Maths Story: Two Numbers, One Place ===================== */
@@ -390,55 +381,55 @@ const TEAL = { c: '#8fdcd3', lc: '#0f7a73' }, CORAL = { c: '#ffb0a6', lc: '#d645
 const S3 = {
   id: 'S3',
   title: 'Two Numbers, One Place',
-  intro: 'Kan\'s family lives in a block of flats in Phnom Penh: Block B, flat <b>B-05-12</b>. His cousin went to <b>B-12-05</b> instead and knocked on a stranger\'s door! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
+  intro: 'Kan\'s aunt sells kramas (checked scarves) at a big market in Phnom Penh, at stall <b>B-05-12</b>. His cousin went to <b>B-12-05</b> instead and found a table full of fish! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
   skills: ['Order matters', 'Grids and coordinates', 'Area on a grid'],
-  img: { src: 'img/p4/s3-banner.webp', alt: 'A tall block of flats with many floors of corridors and a playground' },
+  img: { src: 'img/p4/s3-banner.webp', alt: 'A bird\'s-eye view of rows and rows of stalls inside a big domed market in Phnom Penh' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff1ff"/>
     ${A.cloud(250, 70, .55)}${A.cloud(150, 2, .45)}
     <path d="M0 196 h360 v4 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>
-    ${blockFace({ x: 52, y: 34, fl: [2, 8], un: [9, 13], cw: 32, ch: 19, vd: 20, body: '#cdeee0', hi: [{ f: 5, u: 12, ...CORAL }], fs: 13, caps: false })}
-    <rect x="220" y="12" width="132" height="34" rx="12" fill="#fff" ${S}/>
-    <text x="286" y="35" text-anchor="middle" ${HF} font-size="16" fill="#d6453a">Unit B-05-12</text>
+    ${stallPlan({ x: 52, y: 34, rw: [2, 8], st: [9, 13], cw: 32, ch: 19, front: 20, hi: [{ r: 5, s: 12, ...CORAL }], fs: 13, caps: false })}
+    <rect x="226" y="12" width="126" height="34" rx="12" fill="#fff" ${S}/>
+    <text x="289" y="35" text-anchor="middle" ${HF} font-size="16" fill="#d6453a">Stall B-05-12</text>
     <path d="M240 48 q-12 32 -52 46" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
     <path d="M240 48 q-12 32 -52 46" fill="none" stroke="#d6453a" stroke-width="3.5" stroke-linecap="round"/>
     <path d="M184 96 l14 -1 l-6 -10z" fill="#d6453a" stroke="#d6453a" stroke-width="2" stroke-linejoin="round"/>
-    <text x="30" y="24" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">floor</text><text x="28" y="206" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">unit</text>
-    ${leo({ x: 300, y: 122, s: .58, pose: 'wave' })}`, 'The face of Block B with numbered floors and units; unit B-05-12 (floor 5, unit 12) is highlighted'),
+    <text x="28" y="24" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">row</text><text x="26" y="206" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">stall</text>
+    ${leo({ x: 300, y: 122, s: .58, pose: 'wave' })}`, 'Section B of a market from above, with numbered rows and stalls; stall B-05-12 (row 5, stall 12) is highlighted'),
   explore: {
-    title: 'The Story: The Wrong Door',
-    setup: 'Kan\'s cousin <b>Phan</b> comes from Sen Monorom to stay with Kan\'s family in Phnom Penh and watch the Water Festival boat races. It is her first visit. Kan texts her his address: Block B, flat <b>B-05-12</b>. A few minutes later, she calls him… from <b>Level 12</b>!',
-    img: { src: 'img/p4/s3-explore.webp', alt: 'Kan\'s cousin Phan, holding her phone and a travel bag, looks puzzled at a row of front doors on the corridor of a block of flats in Phnom Penh.' },
-    art: corridorScene,
+    title: 'The Story: The Wrong Stall',
+    setup: 'Kan\'s cousin <b>Phan</b> comes from Sen Monorom to Phnom Penh to watch the Water Festival boat races. It is her first visit. Kan is helping at his aunt\'s krama stall in the big market, and he texts Phan the stall number: <b>B-05-12</b>. A few minutes later, she calls him… from <b>Row 12</b>!',
+    img: { src: 'img/p4/s3-explore.webp', alt: 'Kan\'s cousin Phan, holding her phone and a travel bag, looks puzzled in front of a fish stall in a busy market in Phnom Penh.' },
+    art: marketScene,
     steps: [
-      { who: 'arjun', mood: 'think', text: 'Phan remembered the numbers 5 and 12, but she went to <b>B-12-05</b> and rang a stranger\'s doorbell! The auntie there was very kind and sent her down to Level 5.' },
-      { who: 'leo', text: 'Same two numbers, but a <b>different flat</b>! In a flat number like B-05-12, the letter is the <b>block</b>, the first number is the <b>floor</b> and the second is the <b>unit</b>. B-05-12 means Block B, floor 5, unit 12. B-12-05 means Block B, floor 12, unit 5.',
-        art: () => svg('0 0 300 296', `${blockFace({ x: 50, y: 28, fl: [2, 12], un: [5, 12], cw: 30, ch: 16, vd: 18, hi: [{ f: 5, u: 12, ...TEAL }, { f: 12, u: 5, ...CORAL }] })}
-          <rect x="22" y="258" width="16" height="12" rx="3" fill="${TEAL.c}" stroke="${TEAL.lc}" stroke-width="2.4"/><text x="44" y="269" ${NF} font-size="13" fill="${INK}"><tspan fill="${TEAL.lc}">B-05-12</tspan> floor 5, unit 12: Kan ✓</text>
-          <rect x="22" y="278" width="16" height="12" rx="3" fill="${CORAL.c}" stroke="${CORAL.lc}" stroke-width="2.4"/><text x="44" y="289" ${NF} font-size="13" fill="${INK}"><tspan fill="${CORAL.lc}">B-12-05</tspan> floor 12, unit 5: a stranger!</text>`,
-        'A block face with floors 2 to 12 and units 5 to 12. Unit B-05-12 (floor 5, unit 12) and unit B-12-05 (floor 12, unit 5) are in different places', 'style="max-width:300px"') },
+      { who: 'arjun', mood: 'think', text: 'Phan remembered the numbers 5 and 12, but she went to <b>B-12-05</b>, and that is a fish stall! The fish seller there was very kind and showed her the way to Row 5.' },
+      { who: 'leo', text: 'Same two numbers, but a <b>different stall</b>! In a number like B-05-12, the letter is the <b>section</b> of the market, the first number is the <b>row</b> and the second is the <b>stall</b>. B-05-12 means Section B, row 5, stall 12. B-12-05 means Section B, row 12, stall 5.',
+        art: () => svg('0 0 300 296', `${stallPlan({ x: 50, y: 28, rw: [2, 12], st: [5, 12], cw: 30, ch: 16, front: 18, hi: [{ r: 5, s: 12, ...TEAL }, { r: 12, s: 5, ...CORAL }] })}
+          <rect x="22" y="258" width="16" height="12" rx="3" fill="${TEAL.c}" stroke="${TEAL.lc}" stroke-width="2.4"/><text x="44" y="269" ${NF} font-size="13" fill="${INK}"><tspan fill="${TEAL.lc}">B-05-12</tspan> row 5, stall 12: kramas ✓</text>
+          <rect x="22" y="278" width="16" height="12" rx="3" fill="${CORAL.c}" stroke="${CORAL.lc}" stroke-width="2.4"/><text x="44" y="289" ${NF} font-size="13" fill="${INK}"><tspan fill="${CORAL.lc}">B-12-05</tspan> row 12, stall 5: fish!</text>`,
+        'A market section from above, with rows 2 to 12 and stalls 5 to 12. Stall B-05-12 (row 5, stall 12) and stall B-12-05 (row 12, stall 5) are in different places', 'style="max-width:300px"') },
       { who: 'chloe', text: 'So <b>one place needs two numbers</b>, and everybody must agree which number comes <b>first</b>. Swap them and you end up somewhere else. It\'s like Phnom Penh street addresses: house No. 12, Street 63 and house No. 63, Street 12 are in different parts of the city!' },
-      { who: 'leo', text: 'On a <b>grid map</b>, maths has one fixed rule: <b>ACROSS first, then UP</b>. Careful! An apartment address is written the other way round: after the block letter, it gives the floor (the <b>up</b> number) first.',
-        art: () => tbl(['', '1st', '2nd'], [['Flat<br>B&#8209;05&#8209;12', 'floor&nbsp;5<br>(up)', 'unit&nbsp;12<br>(along)'], ['Grid<br>(4,&nbsp;3)', H('4<br>across'), H('3<br>up')]], 'On a maths grid, always say across first, then up.', true) },
-      { who: 'weiming', text: 'Here\'s a grid map of the borey (housing estate) around Kan\'s block. Start at the corner <b>(0, 0)</b>. Go <b>4 squares across</b>, then <b>3 squares up</b>: that\'s the playground, at <b>(4, 3)</b>. The food court is at <b>(3, 4)</b>. Same numbers swapped, different place, just like Phan\'s mix-up!',
+      { who: 'leo', text: 'On a <b>grid map</b>, maths has one fixed rule: <b>ACROSS first, then UP</b>. Careful! Our market\'s stall numbers are written the other way round: after the section letter, they give the row (the <b>up</b> number on the plan) first.',
+        art: () => tbl(['', '1st', '2nd'], [['Stall<br>B&#8209;05&#8209;12', 'row&nbsp;5<br>(up)', 'stall&nbsp;12<br>(along)'], ['Grid<br>(4,&nbsp;3)', H('4<br>across'), H('3<br>up')]], 'On a maths grid, always say across first, then up.', true) },
+      { who: 'weiming', text: 'Here\'s a grid map of the streets around the market. Start at the corner <b>(0, 0)</b>. Go <b>4 squares across</b>, then <b>3 squares up</b>: that\'s the playground, at <b>(4, 3)</b>. The noodle stalls are at <b>(3, 4)</b>. Same numbers swapped, different place, just like Phan\'s mix-up!',
         art: () => estateMap({ guides: [[4, 3]] }) },
-      { who: 'aisyah', text: 'To walk from Block B at (1, 1) to the playground at (4, 3) along the paths, Phan goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
+      { who: 'aisyah', text: 'To walk from the market at (1, 1) to the playground at (4, 3) along the streets, Phan goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
         art: () => estateMap({ path: [[1, 1], [4, 1], [4, 3]] }) },
       { who: 'leo', mood: 'teach', text: 'Grids help with shapes too. A new fitness corner from (2, 1) to (5, 3) is 5 − 2 = 3 squares long and 3 − 1 = 2 squares wide, so it covers 3 × 2 = <b>6 squares</b>. Pairs of numbers like (4, 3) are called <b>coordinates</b>. You will meet them again in secondary school!',
         art: () => grid(6, 4, { rects: [{ p: [[2, 1], [5, 1], [5, 3], [2, 3]], c: '#ffc94a' }], pts: [{ x: 2, y: 1, t: '(2, 1)', at: 'b', c: INK }, { x: 5, y: 3, t: '(5, 3)', at: 't', c: INK }], bg: '#f2fbef', label: 'A rectangle from (2, 1) to (5, 3) covering 6 squares', maxw: 320 }) },
     ],
   },
   keys: [
-    { title: 'Two numbers, one place', text: 'One place needs <b>two</b> numbers, and the <b>order</b> matters. B-05-12 and B-12-05 are different flats; (4, 3) and (3, 4) are different points.' },
-    { title: 'Across first, then up', text: 'On a grid, (5, 2) means go 5 squares <b>across</b> from (0, 0), then 2 squares <b>up</b>. (An apartment address is different: block-floor-unit, so the floor comes before the unit.)' },
+    { title: 'Two numbers, one place', text: 'One place needs <b>two</b> numbers, and the <b>order</b> matters. B-05-12 and B-12-05 are different stalls; (4, 3) and (3, 4) are different points.' },
+    { title: 'Across first, then up', text: 'On a grid, (5, 2) means go 5 squares <b>across</b> from (0, 0), then 2 squares <b>up</b>. (The market\'s stall numbers are different: section-row-stall, so the row comes before the stall.)' },
     { title: 'Moving on a grid', text: 'Moving right adds to the first number; moving up adds to the second. Left and down take away. Shortest grid distance = squares across + squares up or down.' },
     { title: 'Rectangles on a grid', text: 'Length = difference of the across numbers. Width = difference of the up numbers. Area = length × width; perimeter = 2 × (length + width).' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'Here is one side of <b>Block C</b>. In this block, the floors are numbered upwards and the units are numbered from left to right. Mr Sok lives at <b>C-04-16</b> (marked). Uncle Heng lives in the flat <b>directly above</b> Mr Sok\'s. What is Uncle Heng\'s address?',
-      art: svg('0 0 250 230', blockFace({ x: 58, y: 28, fl: [2, 8], un: [14, 18], cw: 34, ch: 20, vd: 22, hi: [{ f: 4, u: 16, ...CORAL }] }), 'Block C: floors 2 to 8, units 14 to 18, with unit C-04-16 marked', 'style="max-width:320px"'),
+    { id: 'a', level: 1, type: 'mcq', prompt: 'Here is a plan of <b>Section C</b> of the market. The rows are numbered from the front aisle to the back, and the stalls are numbered from left to right. Mr Sok sells rice at <b>C-04-16</b> (marked). Uncle Heng\'s fruit stall is <b>directly behind</b> Mr Sok\'s, one row further back. What is Uncle Heng\'s stall number?',
+      art: svg('0 0 250 230', stallPlan({ x: 58, y: 28, rw: [2, 8], st: [14, 18], cw: 34, ch: 20, front: 22, hi: [{ r: 4, s: 16, ...CORAL }] }), 'Section C: rows 2 to 8, stalls 14 to 18, with stall C-04-16 marked', 'style="max-width:320px"'),
       options: ['C-05-16', 'C-04-17', 'C-16-05', 'C-03-16'], answer: 0,
-      hint: 'Directly above means one floor higher, in the same unit. Which number in C-04-16 is the floor?',
-      solution: ['In C-04-16, C is the block, the first number is the <b>floor</b> (4) and the second is the <b>unit</b> (16).', 'Directly above: go up one floor and keep the same unit. Floor 4 + 1 = 5, unit 16.', 'Uncle Heng lives at <b>C-05-16</b>.', 'C-04-17 is next door on the same floor, C-03-16 is directly below, and C-16-05 swaps the numbers (floor 16 is not even in this block!).'] },
+      hint: 'Directly behind means the next row, with the same place in the row. Which number in C-04-16 is the row?',
+      solution: ['In C-04-16, C is the section, the first number is the <b>row</b> (4) and the second is the <b>stall</b> (16).', 'Directly behind: go back one row and keep the same place. Row 4 + 1 = 5, stall 16.', 'Uncle Heng is at <b>C-05-16</b>.', 'C-04-17 is next door in the same row, C-03-16 is directly in front, and C-16-05 swaps the numbers (there is no row 16 on this plan!).'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Here is a simple grid map of some animals at <b>Phnom Tamao</b> wildlife centre. What is at <b>(6, 3)</b>?',
       art: zooMap(),
       options: ['Tigers', 'Elephants', 'Sun bears', 'Gibbons'], answer: 1,
@@ -464,12 +455,12 @@ const S3 = {
       template: 'Area = {0} m² &nbsp;&nbsp; Perimeter = {1} m', blanks: [{ answer: 15, size: 'sm' }, { answer: 16, size: 'sm' }],
       hint: 'Length = difference of the across numbers of P and Q. Width = difference of the up numbers of Q and R.',
       solution: ['Length PQ: 7 − 2 = 5 m. Width QR: 4 − 1 = 3 m.', 'Area = 5 × 3 = <b>15 m²</b> (count the squares to check!).', 'Perimeter = 5 + 3 + 5 + 3 = <b>16 m</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: '<b>Block D</b> has flats on floors 02 to 12, above the ground floor. On every floor, the units are numbered <b>41 to 46</b> from left to right. For <b>Independence Day</b>, the residents\' committee gives a Cambodian flag to every flat in a rectangle on the side of the block. One corner of the rectangle is <b>D-03-42</b>, and the opposite corner is <b>D-10-45</b>. How many floors and how many units on each floor does the rectangle cover? How many flags are needed?',
-      template: '{0} floors &nbsp;&nbsp; {1} units on each floor &nbsp;&nbsp; {2} flags', blanks: [{ answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 32 }],
-      hint: 'Write out the floors from 3 to 10 and count them. Do the same for the units from 42 to 45. Careful: 10 − 3 does not count the floors!',
-      solution: ['In D-03-42 and D-10-45, the first numbers are floors and the second numbers are units.', 'Floors: 3, 4, 5, 6, 7, 8, 9, 10. That is 10 − 3 + 1 = <b>8 floors</b>. (10 − 3 = 7 only counts the steps <i>between</i> floor 3 and floor 10.)', 'Units: 42, 43, 44, 45. That is 45 − 42 + 1 = <b>4 units</b> on each floor.',
-        svg('0 0 300 254', blockFace({ x: 50, y: 28, fl: [2, 12], un: [41, 46], cw: 34, ch: 16, vd: 18, zone: { f0: 3, f1: 10, u0: 42, u1: 45, c: '#ffe08a', flag: true }, hi: [{ f: 3, u: 42, ...CORAL }, { f: 10, u: 45, ...CORAL }] }), 'Block D: the flats from D-03-42 to D-10-45 form a rectangle 4 units wide and 8 floors high, each with a Cambodian flag', 'style="max-width:300px"'),
-        'Flags: 8 × 4 = <b>32</b>.', 'On a block face, every flat has its own number, so we count the numbers from one end to the other, including both ends.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: '<b>Section D</b> of the market has rows 02 to 12. In every row, the stalls are numbered <b>41 to 46</b> from left to right. For <b>Independence Day</b>, the market office gives a Cambodian flag to every stall in a rectangle of the plan. One corner of the rectangle is <b>D-03-42</b>, and the opposite corner is <b>D-10-45</b>. How many rows and how many stalls in each row does the rectangle cover? How many flags are needed?',
+      template: '{0} rows &nbsp;&nbsp; {1} stalls in each row &nbsp;&nbsp; {2} flags', blanks: [{ answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 32 }],
+      hint: 'Write out the rows from 3 to 10 and count them. Do the same for the stalls from 42 to 45. Careful: 10 − 3 does not count the rows!',
+      solution: ['In D-03-42 and D-10-45, the first numbers are rows and the second numbers are stalls.', 'Rows: 3, 4, 5, 6, 7, 8, 9, 10. That is 10 − 3 + 1 = <b>8 rows</b>. (10 − 3 = 7 only counts the steps <i>between</i> row 3 and row 10.)', 'Stalls: 42, 43, 44, 45. That is 45 − 42 + 1 = <b>4 stalls</b> in each row.',
+        svg('0 0 300 254', stallPlan({ x: 50, y: 28, rw: [2, 12], st: [41, 46], cw: 34, ch: 16, front: 18, zone: { r0: 3, r1: 10, s0: 42, s1: 45, c: '#ffe08a', flag: true }, hi: [{ r: 3, s: 42, ...CORAL }, { r: 10, s: 45, ...CORAL }] }), 'Section D: the stalls from D-03-42 to D-10-45 form a rectangle 4 stalls wide and 8 rows deep, each with a Cambodian flag', 'style="max-width:300px"'),
+        'Flags: 8 × 4 = <b>32</b>.', 'On a market plan, every stall has its own number, so we count the numbers from one end to the other, including both ends.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A cleaning robot at <b>Phnom Penh airport</b> starts at (0, 0) on the floor grid. It moves <b>3 right</b>, <b>4 up</b>, <b>2 right</b>, <b>1 down</b> and then <b>4 left</b>. Where does it stop? Then it must go back to (0, 0) along the grid lines. What is the shortest distance back, in squares?',
       art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#3dbb6b' }], bg: '#f4f6fb', label: 'A floor grid with the robot starting at (0, 0)', maxw: 320 }),
       template: 'It stops at ( {0} , {1} ). Shortest way back: {2} squares.', blanks: [{ answer: 1, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 4, size: 'sm' }],
@@ -483,10 +474,10 @@ const S3 = {
       hint: 'First count the grid squares: lawn squares minus pond squares. Then remember each square is 10 m × 10 m = 100 m².',
       solution: ['Lawn: (7 − 1) × (5 − 1) = 6 × 4 = 24 squares.', 'Pond: (5 − 3) × (4 − 2) = 2 × 2 = 4 squares.', 'Grass: 24 − 4 = 20 squares.', 'Each square is 10 m × 10 m = 100 m², so the grass covers 20 × 100 = <b>2000 m²</b>.'] },
   ],
-  adult: 'This Maths Story is an original Cambodian story built on two things children here meet in daily life: the number of a flat in one of Phnom Penh\'s apartment blocks, such as <b>B-05-12</b>, and street addresses such as house No. 12, Street 63. After the block letter comes a pair of numbers in a fixed order (floor, then unit), and swapping them gives a different flat. The story then moves to grid maps, where the fixed order is <b>across first, then up</b>. These number pairs are called <b>coordinates</b>. Coordinates are not listed in the MoEYS Grades 1–6 curriculum (they come in lower secondary), so the grid work is <b>Enrichment</b>. The <b>area and perimeter</b> of rectangles (questions f and i) are within the MoEYS curriculum (area by counting squares from Grade 3; perimeter and area of rectangles in Grades 3 to 6). The shortest-path and robot questions (e and h) and the counting in question g are stretch questions. Please point out the one trap on purpose: a flat number names the floor (the <i>up</i> number) first, while a maths grid always names the <i>across</i> number first. In real blocks unit numbers do not always run neatly from left to right (and some blocks skip floors such as 4 or 13), so the questions use tidy pretend blocks. Common mistakes: writing the up number first, e.g. (3, 6) for (6, 3); counting dots instead of squares when finding lengths; and in question g, using 10 − 3 = 7 for the number of floors from 3 to 10 (there are 8, because both ends count). Tip: when you visit a block of flats or walk along a numbered street, ask your child to read the numbers and say which one tells the floor (or the street) and which one tells the flat (or the house). Then sketch it as a grid together.',
+  adult: 'This Maths Story is an original Cambodian story built on two things children here meet in daily life: finding a stall in a big market, and street addresses such as house No. 12, Street 63. In our story, a stall number such as <b>B-05-12</b> has a section letter and then a pair of numbers in a fixed order (row, then stall), and swapping them gives a different stall. The story then moves to grid maps, where the fixed order is <b>across first, then up</b>. These number pairs are called <b>coordinates</b>. Coordinates are not listed in the MoEYS Grades 1–6 curriculum (they come in lower secondary), so the grid work is <b>Enrichment</b>. The <b>area and perimeter</b> of rectangles (questions f and i) are within the MoEYS curriculum (area by counting squares from Grade 3; perimeter and area of rectangles in Grades 3 to 6). The shortest-path and robot questions (e and h) and the counting in question g are stretch questions. Please point out the one trap on purpose: a stall number names the row (the <i>up</i> number on the plan) first, while a maths grid always names the <i>across</i> number first. Real markets number their stalls in many different ways, so the questions use a tidy pretend market. Common mistakes: writing the up number first, e.g. (3, 6) for (6, 3); counting dots instead of squares when finding lengths; and in question g, using 10 − 3 = 7 for the number of rows from 3 to 10 (there are 8, because both ends count). Tip: when you visit a market or walk along a numbered street, ask your child how they would tell a friend where one stall (or house) is, using only two numbers. Then sketch it as a grid together.',
 };
 
-// Keep apartment addresses such as "B-05-12" and points such as (4, 3) on one line in S3's text (SVG pictures and MCQ options are left alone).
+// Keep stall numbers such as "B-05-12" and points such as (4, 3) on one line in S3's text (SVG pictures and MCQ options are left alone).
 {
   const nw = x => typeof x === 'string' && !/^\s*<svg/.test(x) ? x.replace(/\b[A-Z]-\d\d-\d\d\b|\(\d+, \d+\)/g, m => `<span style="white-space:nowrap">${m}</span>`) : x;
   S3.intro = nw(S3.intro); S3.explore.setup = nw(S3.explore.setup); S3.adult = nw(S3.adult);

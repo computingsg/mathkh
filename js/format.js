@@ -25,11 +25,27 @@ export function fmt(str) {
 // Parse what a child types: "0.625", ".5", "7/4", "1 3/4", "1,200", "$12", "12 cm"
 // Khmer digits ០–៩ typed by a child count the same as 0–9.
 export const khDigits = x => String(x ?? '').replace(/[\u17E0-\u17E9]/g, d => String(d.charCodeAt(0) - 0x17E0));
+// Commas: "1,200" and "12,345.6" use them for thousands; "0,5" and "2,75" use one as the decimal mark, as many
+// Cambodian (and French-style) books do. A comma counts as "thousands" only before exact groups of three digits.
+export function readCommas(s) {
+  return s.replace(/\d[\d,]*(?:\.\d+)?/g, n => {
+    if (!n.includes(',')) return n;
+    if (/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(n)) return n.replace(/,/g, '');
+    return /^\d+,\d+$/.test(n) ? n.replace(',', '.') : n; // anything else (1,2,3) stays as typed and is not a number
+  });
+}
+// Units a child may type after a number, in English and Khmer.
+const UNITS = ['km\\/h', 'm\\/s', '(?:km|cm|mm|m)[²³23]?', 'kg', 'g', 'ml', 'l', 'hours?', 'hrs?', 'h', 'minutes', 'mins?', 'seconds?', 'secs?', 's', 'days?', 'weeks?', 'months?', 'years?',
+  'pages?', 'riels?', 'khr', '៛', 'usd', 'dollars?', 'cents?', '¢', '%', 'percent', '°', 'degrees?',
+  '(?:គីឡូម៉ែត្រ|សង់ទីម៉ែត្រ|មីលីម៉ែត្រ|ម៉ែត្រ)(?:ការ៉េ|គូប)?', 'គីឡូក្រាម', 'ក្រាម', 'មីលីលីត្រ', 'លីត្រ', 'ម៉ោង', 'នាទី', 'វិនាទី', 'ថ្ងៃ', 'សប្តាហ៍', 'សប្ដាហ៍', 'ខែ', 'ឆ្នាំ',
+  'រៀល', 'ដុល្លារ', 'សេន', 'ភាគរយ', 'ដឺក្រេ', 'ទំព័រ', 'នាក់', 'ក្បាល', 'គ្រាប់'];
+const UNIT = new RegExp(`\\s*(?:${UNITS.join('|')})$`);
 export function parseNum(raw) {
   if (raw == null) return NaN;
   let s = khDigits(raw).trim().toLowerCase()
-    .replace(/^(rm|usd|khr|៛)\s*/, '').replace(/[$,]/g, '').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/\s*(km\/h|km\/j|m\/s|cm²|m²|cm2|m2|hours?|hrs?|jam|seconds?|secs?|saat|pages?|halaman|muka surat|cents?|sen|¢|riels?|៛|usd|khr|dollars?|រៀល|ដុល្លារ|សេន|ម៉ោង|នាទី|វិនាទី|ថ្ងៃ|ឆ្នាំ|ទំព័រ|ដឺក្រេ|សង់ទីម៉ែត្រ|ម៉ែត្រ|គីឡូម៉ែត្រ|គីឡូក្រាម|ក្រាម|លីត្រ|មីលីលីត្រ|នាក់|cm|m|km|kg|g|l|ml|years?|tahun|min|mins|minutes|minit|s|h|°|degrees?|darjah)$/, '')
+    .replace(/^(usd|khr|៛)\s*/, '').replace(/\$/g, '').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(UNIT, '')
     .replace(/[−–]/g, '-').replace(/÷/g, '/').trim();
+  s = readCommas(s);
   if (s === '') return NaN;
   let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
   if (m) { const w = +m[1], n = +m[2], d = +m[3]; if (!d) return NaN; return w < 0 ? w - n / d : w + n / d; }
@@ -51,7 +67,7 @@ const clean = s => khDigits(s).trim().replace(/[−–]/g, '-').replace(/[×·]/
 export function parseSet(raw) {
   const s = clean(raw).toLowerCase().replace(/\b[a-z]\s*=\s*/g, '');
   if (!s) return null;
-  const parts = s.split(/\s*(?:,|;|\bor\b|\band\b)\s*/).filter(Boolean);
+  const parts = s.split(/\s*(?:,|;|\bor\b|\band\b|ឬ|និង)\s*/).filter(Boolean);
   const v = parts.map(parseNum);
   return v.some(x => !isFinite(x)) ? null : v.sort((a, b) => a - b);
 }
@@ -64,7 +80,7 @@ export function sameSet(a, b) {
 // Ordered pair / coordinates: "(2, -1)", "2,-1", "x=2, y=-1".
 export function parsePair(raw) {
   const s = clean(raw).toLowerCase().replace(/[()（）\[\]]/g, '').replace(/\b[a-z]\s*=\s*/g, '');
-  const parts = s.split(/\s*[,;]\s*|\s+and\s+|\s+/).filter(Boolean);
+  const parts = s.split(/\s*[,;]\s*|\s+and\s+|\s*និង\s*|\s+/).filter(Boolean);
   if (parts.length !== 2) return null;
   const v = parts.map(parseNum);
   return v.every(isFinite) ? v : null;

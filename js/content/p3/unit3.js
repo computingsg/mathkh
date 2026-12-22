@@ -167,7 +167,7 @@ const t07 = {
   title: 'Pick a Base Number',
   intro: 'When numbers are all <b>close to one round number</b>, pick that number as a <b>base</b>. Add up the base many times, then fix the small differences above and below it.',
   skills: ['Choose a base', 'Ups and downs', 'Finding an average'],
-  img: { src: 'img/p3/t07-banner.webp', alt: 'Children skipping rope on the ground floor of a block of flats, with a boy in a red T-shirt jumping while friends turn the rope and cheer' },
+  img: { src: 'img/p3/t07-banner.webp', alt: 'Children skipping rope in a sunny school yard, with a boy in a red T-shirt jumping while friends turn the rope and cheer' },
   explore: {
     setup: 'Rithy skips rope every day for a week. His counts are <b>152, 148, 151, 149, 153, 147</b> and <b>150</b>. He writes down every count honestly, even on the days he did fewer. How many skips is that altogether?',
     steps: [

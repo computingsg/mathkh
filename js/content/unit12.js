@@ -182,18 +182,19 @@ const bannerArt = () => {
 const exploreArt = () => {
   const sec = [61, 170, 279];
   return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e6f4ff"/>
-    ${A.hdb(26, 52, 86, 110, '#cdeee0', 5)}${A.hdb(220, 44, 96, 118, '#ffd2cc', 5)}${A.cloud(120, 46, .7)}
-    <rect x="0" y="0" width="340" height="30" fill="#dfe6ee"/><path d="M0 30 h340" ${S}/>
+    ${A.cloud(30, 34, .7)}${A.cloud(230, 24, .6)}
+    <path d="M0 96 q50 -16 110 -6 t120 -2 t110 4 v20 h-340z" fill="#a9d9a4"/>
+    <rect x="0" y="104" width="340" height="58" fill="#9fd4ee"/><path d="M20 120 h40 M150 128 h50 M270 118 h44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
     <rect x="0" y="236" width="340" height="64" fill="#e8dcc8"/>
     <rect x="0" y="160" width="340" height="76" fill="#f4efe6" ${S}/>
     <rect x="-4" y="150" width="348" height="12" rx="5" fill="#8fb5c9" ${S}/>
-    ${[0, 108, 216, 324].map(x => `<rect x="${x}" y="28" width="16" height="208" fill="#f4efe6" ${S}/>`).join('')}
+    ${[0, 108, 216, 324].map(x => `<rect x="${x}" y="132" width="16" height="104" fill="#e2d6bd" ${S}/><rect x="${x - 3}" y="124" width="22" height="10" rx="4" fill="#f4efe6" ${S}/>`).join('')}
     ${sec.map((x, i) => `<circle cx="${x}" cy="184" r="12" fill="${TEAL}"/><text x="${x}" y="190" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">${'ABC'[i]}</text>`).join('')}
     ${pigeon(60, 132, .72)}${pigeon(176, 132, .72, { flip: true })}${pigeon(258, 132, .72)}${pigeon(300, 132, .72, { flip: true })}
     <path d="M0 236 h340" ${S}/>
     ${kid('arjun', { x: 52, y: 230, s: .58, pose: 'think', mood: 'think' })}
     ${kid('aisyah', { x: 296, y: 230, s: .58, pose: 'wave', flip: true })}`,
-  'A corridor on the 9th floor of a block of flats: pillars split the railing into sections A, B and C. Four pigeons rest on it, two of them in section C. Kan and Safiyah watch.');
+  'The riverside promenade in Phnom Penh: stone posts split the railing into sections A, B and C. Four pigeons rest on it, two of them in section C. Kan and Safiyah watch.');
 };
 
 const bagStep = () => {
@@ -290,11 +291,11 @@ const t26 = {
   title: 'The Pigeonhole Principle',
   intro: 'Four pigeons, three holes: someone has to share! This simple idea lets you be <b>100% sure</b> of things without checking. The trick is to imagine the <b>unluckiest</b> case.',
   skills: ['Worst-case thinking', 'Division with remainder', 'Finding the boxes'],
-  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons resting on the corridor railing of a block of flats' },
+  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons resting on the riverside railing at Sisowath Quay in Phnom Penh' },
   art: bannerArt,
   explore: {
-    setup: 'On the 9th floor of a block of flats in Phnom Penh, Kan and Safiyah are waiting for the lift. Pillars split the corridor railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
-    img: { src: 'img/p4/t26-explore.webp', alt: 'Kan and Safiyah waiting for the lift on a high floor while pigeons perch on the railing' },
+    setup: 'On the riverside promenade in Phnom Penh, Kan and Safiyah stop to watch the pigeons. Stone posts split the railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
+    img: { src: 'img/p4/t26-explore.webp', alt: 'Kan and Safiyah watching pigeons perch on the riverside railing in Phnom Penh' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Look, <b>4</b> pigeons have landed on the railing, and two of them are squeezed into section C. Was that just bad luck for them?' },

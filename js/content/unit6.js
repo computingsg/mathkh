@@ -200,11 +200,11 @@ const t16 = {
   title: 'Average',
   intro: 'Some stacks are tall and some are short. What if we shared everything out so that they were all the <b>same</b>? That fair-share level is called the <b>average</b>.',
   skills: ['Levelling out', 'Total = average × number', 'Rectangle models'],
-  img: { src: 'img/p4/t16-banner.webp', alt: 'Children sorting drink cans into blue recycling bins' },
+  img: { src: 'img/p4/t16-banner.webp', alt: 'Children sorting drink cans into woven baskets at a floating village on the Tonle Sap lake' },
   art: t16art,
   explore: {
-    setup: 'After a recycling drive on the ground floor of their block of flats, four friends count the drink cans each of them collected: Safiyah <b>12</b>, Kan <b>7</b>, Sophea <b>9</b> and Chenda <b>8</b>.',
-    img: { src: 'img/p4/t16-explore.webp', alt: 'Safiyah, Kan, Sophea and Chenda holding bags of cans beside a recycling bin on the ground floor of a block of flats' },
+    setup: 'After a clean-up at a floating village on the Tonle Sap lake, four friends count the drink cans each of them collected: Safiyah <b>12</b>, Kan <b>7</b>, Sophea <b>9</b> and Chenda <b>8</b>.',
+    img: { src: 'img/p4/t16-explore.webp', alt: 'Safiyah, Kan, Sophea and Chenda holding bags of cans beside a big basket on a jetty at a floating village' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
       <path d="M20 0 h300 q20 0 20 20 v24 h-340 v-24 q0 -20 20 -20z" fill="#cdd6e3"/>
       <rect x="70" y="10" width="200" height="28" rx="8" fill="${LEAF}" ${S} stroke-width="2.5"/><text x="170" y="30" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">RECYCLING DRIVE</text>
@@ -215,7 +215,7 @@ const t16 = {
       ${kid('aisyah', { x: 70, y: 140, s: .78, pose: 'cheer' })}${kid('arjun', { x: 150, y: 146, s: .74, pose: 'think', mood: 'think' })}${kid('chloe', { x: 214, y: 140, s: .76, pose: 'wave', flip: true })}
       ${[0, 1, 2, 3].map(i => can(38 + i * 13, 262, ['#e1484b', SUN, LEAF, SKY][i])).join('')}${[0, 1, 2, 3, 4, 5].map(i => can(44 + i * 12, 280, ['#e1484b', SKY, SUN, LEAF][i % 4])).join('')}
       ${[0, 1, 2].map(i => can(132 + i * 13, 274, [LEAF, '#e1484b', SUN][i])).join('')}
-      ${[0, 1, 2, 3].map(i => can(190 + i * 13, 276, [SKY, SUN, '#e1484b', LEAF][i])).join('')}`, 'Safiyah, Kan and Sophea at a recycling drive on the ground floor of their flats with piles of drink cans and a blue recycling bin'),
+      ${[0, 1, 2, 3].map(i => can(190 + i * 13, 276, [SKY, SUN, '#e1484b', LEAF][i])).join('')}`, 'Safiyah, Kan and Sophea at a clean-up on the jetty with piles of drink cans and a blue recycling bin'),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Safiyah collected the most and I collected the fewest. If we had all collected the <b>same</b> number of cans, how many would each of us have?',
         art: () => cols([12, 7, 9, 8], { names: ['Safiyah', 'Kan', 'Sophea', 'Chenda'], unit: 13, w: 46, gap: 22, label: 'Columns of cans: Safiyah 12, Kan 7, Sophea 9, Chenda 8', max: 330 }) },

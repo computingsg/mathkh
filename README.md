@@ -52,7 +52,9 @@ possible, and checks that each puzzle has exactly one solution. Money moved to r
 ## English and Khmer
 The **EN | ខ្មែរ** switch in the top bar saves the choice in `localStorage` (`kmt-lang`) and reloads the page; a link with
 `?lang=km` (or `?lang=en`) sets it once. Khmer text uses Kantumruy Pro / Noto Sans Khmer (Google Fonts) with a taller
-line height. Numbers stay in Western digits on the page; children may type Khmer digits (០–៩) and they are accepted.
+line height. Numbers are stored in Western digits. The **១២៣ / 123** button in the header shows every number on the page,
+including diagram labels, in Khmer digits (`js/digits.js`, kept in localStorage `kmt-digits`, off by default, works in both
+languages). Children may type Western or Khmer digits, and a decimal point or a decimal comma, at any time.
 Answer checking is the same in both languages: the parser ignores units such as `$`, `riel`, `៛`, `រៀល`, `cm` and `នាទី`.
 
 How the Khmer text gets to the page:

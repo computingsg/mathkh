@@ -219,10 +219,10 @@ const t15 = {
   title: 'Number and Shape Patterns',
   intro: 'A <b>pattern</b> follows a rule. To find the rule, look at how each number <b>changes</b> from one step to the next: does it go up by the same amount, double, or go up by more each time? In a shape puzzle, look at how the numbers in each shape <b>relate</b> to one another.',
   skills: ['Find the step', 'Check the rule', 'Use it to find the missing number'],
-  img: { src: 'img/p2/t15-banner.webp', alt: 'Two children climb the staircase of a block of flats beside a wall mural of repeating coloured half-circles and triangles; the boy points at the pattern.' },
+  img: { src: 'img/p2/t15-banner.webp', alt: 'Dara and Sophea climb the school stairs beside a wall mural of repeating half-circles, triangles and lotus flowers; Dara points at the pattern.' },
   explore: {
-    setup: 'Sophea sees these numbers on the steps of a staircase mural at her block of flats in Siem Reap: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
-    img: { src: 'img/p2/t15-explore.webp', alt: 'Sophea stands on the staircase of a block of flats, finger on her chin, studying a wall mural of painted steps, arches and spotted balls.' },
+    setup: 'Sophea sees these numbers on the steps of a staircase mural at her school in Siem Reap: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
+    img: { src: 'img/p2/t15-explore.webp', alt: 'Sophea stands by the school stairs in Siem Reap, finger on her chin, studying a wall mural of painted steps, arches, lotus buds and spotted balls.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },
       { who: 'leo', mood: 'teach', text: 'So the rule is <b>add 3</b>. 14 + 3 = <b>17</b>.' },

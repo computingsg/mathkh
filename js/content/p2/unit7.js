@@ -16,16 +16,16 @@ export function treeRow(n, { ends = 'both', label = '', gapText = '' } = {}) {
   if (gapText) for (let i = 0; i < gaps; i++) g += T(20 + (i + 0.5) * gw, 94, gapText, { size: 11, fill: '#4a5670' });
   return svg(`0 0 ${W} 102`, g, label || `${n} trees along a path, ${gaps} gaps`, `style="max-width:${Math.min(W, 420)}px"`);
 }
-// a staircase between floors: floors from 1 to n, with flights between
-function floors(n, { label = '', mark = [] } = {}) {
+// a hill stairway with rest shelters 1 to n and a flight of stairs between each pair
+function shelters(n, { label = '', mark = [] } = {}) {
   const fh = 30, W = 220, H = n * fh + 16;
   let g = '';
   for (let f = 1; f <= n; f++) {
     const y = H - 8 - (f - 1) * fh;
-    g += `<line x1="20" y1="${y}" x2="110" y2="${y}" stroke="${INK}" stroke-width="2.4"/>` + T(130, y + 5, `Level ${f}`, { size: 13, anchor: 'start', fill: mark.includes(f) ? '#ff6b5b' : INK });
+    g += `<line x1="20" y1="${y}" x2="110" y2="${y}" stroke="${INK}" stroke-width="2.4"/>` + T(130, y + 5, `Shelter ${f}`, { size: 13, anchor: 'start', fill: mark.includes(f) ? '#ff6b5b' : INK });
     if (f < n) g += `<path d="M30 ${y} l12 -7 l12 -7 l12 -7 l12 -7" fill="none" stroke="#4aa8ff" stroke-width="2.4"/>`;
   }
-  return svg(`0 0 ${W} ${H}`, g, label || `A building with levels 1 to ${n} and a flight of stairs between each pair of levels`, 'style="max-width:220px"');
+  return svg(`0 0 ${W} ${H}`, g, label || `A stairway with rest shelters 1 to ${n} and a flight of stairs between each pair`, 'style="max-width:220px"');
 }
 // a log with k cuts
 function logCuts(k, { label = '' } = {}) {
@@ -55,7 +55,7 @@ const t17 = {
   title: 'Planting Trees in a Row',
   intro: 'When things are placed along a line at equal distances, count the <b>gaps</b> first: gaps = length ÷ distance. If there is a tree at <b>both ends</b>, trees = gaps + 1. If there are <b>no</b> trees at the ends, trees = gaps − 1. Around a <b>circle</b>, trees = gaps.',
   skills: ['Count the gaps', 'Both ends: + 1', 'No ends: − 1'],
-  img: { src: 'img/p2/t17-banner.webp', alt: 'Park workers in green shirts and sun hats plant a row of young trees along a path in a park beside blocks of flats, staking and watering them.' },
+  img: { src: 'img/p2/t17-banner.webp', alt: 'Park workers in green shirts and sun hats plant a row of young trees along the riverside in Phnom Penh, staking and watering them.' },
   explore: {
     setup: 'Park workers plant trees along one side of a <b>20 m</b> path in the borey\'s park. There is a tree at <b>both ends</b>, and the trees are <b>5 m</b> apart. How many trees do they plant?',
     img: { src: 'img/p2/t17-explore.webp', alt: 'A park worker digs a hole for a young tree while two children watch beside a measuring tape laid along the path, with three trees waiting to be planted.' },
@@ -103,48 +103,48 @@ const t17 = {
 const t18 = {
   id: 'p2t18',
   title: 'Climbing Stairs',
-  intro: 'From level 1 to level 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top level − bottom level. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
-  skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any level'],
-  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away block of flats: the lift in the ground-floor lobby is closed off with a barrier and cones, so residents climb the stairs carrying shopping and a pot of orchids.' },
+  intro: 'A long stairway up a hill has numbered rest shelters. From shelter 1 to shelter 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top number − bottom number. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
+  skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any shelter'],
+  img: { src: 'img/p2/t18-banner.webp', alt: 'A long stone stairway with carved naga railings climbs a green hill in Kampong Thom. Families with picnic baskets stop at small rest shelters on the way up.' },
   explore: {
-    setup: 'The lift in Dara\'s block of flats in Phnom Penh is being repaired. He walks up from level <b>1</b> to level <b>4</b> in <b>6</b> minutes. He is bringing Grandma, who lives on level 7, her box of fried rice for lunch. At the same speed, how long will it take him to walk from level 1 to level <b>7</b>?',
-    img: { src: 'img/p2/t18-explore.webp', alt: 'Dara, hot and tired in his school uniform, checks his watch on the stair landing of his block of flats while sparrows sit on the ledge.' },
-    art: () => floors(7, { mark: [1, 4, 7], label: 'A staircase from level 1 to level 7: 3 flights to level 4 and 6 flights to level 7' }),
+    setup: 'A long stairway climbs a hill in Kampong Thom, with a rest shelter after every flight. Shelter 1 is at the foot of the hill. Dara walks up from shelter <b>1</b> to shelter <b>4</b> in <b>6</b> minutes. Grandma is waiting for her lunch at shelter 7! At the same speed, how long will it take him to walk from shelter 1 to shelter <b>7</b>?',
+    img: { src: 'img/p2/t18-explore.webp', alt: 'Dara stops at a rest shelter on the hill stairway with Grandma\'s lunch box and looks up at the stairs ahead.' },
+    art: () => shelters(7, { mark: [1, 4, 7], label: 'A hill stairway from shelter 1 to shelter 7: 3 flights to shelter 4 and 6 flights to shelter 7' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: 'Level 4 in 6 minutes… so each level takes 6 ÷ 4 minutes?' },
-      { who: 'leo', mood: 'teach', text: 'From level 1 to level 4, how many <b>flights</b> did you climb? You started on level 1, so it\'s 4 − 1 = <b>3</b> flights.' },
+      { who: 'weiming', mood: 'think', text: 'Shelter 4 in 6 minutes… so each shelter takes 6 ÷ 4 minutes?' },
+      { who: 'leo', mood: 'teach', text: 'From shelter 1 to shelter 4, how many <b>flights</b> did you climb? You started on shelter 1, so it\'s 4 − 1 = <b>3</b> flights.' },
       { who: 'chloe', text: '3 flights in 6 minutes means <b>2 minutes</b> per flight.' },
-      { who: 'leo', mood: 'teach', text: 'Level 1 to level 7 is 7 − 1 = <b>6</b> flights. 6 × 2 = <b>12 minutes</b>.' },
-      { who: 'weiming', mood: 'happy', text: 'Not 6 ÷ 4 × 7. The ground floor doesn\'t need climbing!' },
+      { who: 'leo', mood: 'teach', text: 'Shelter 1 to shelter 7 is 7 − 1 = <b>6</b> flights. 6 × 2 = <b>12 minutes</b>.' },
+      { who: 'weiming', mood: 'happy', text: 'Not 6 ÷ 4 × 7. I start at shelter 1, so there is nothing to climb to get there!' },
     ],
   },
   keys: [
-    { title: 'Count flights', text: 'Level 1 to level n has n − 1 flights.' },
+    { title: 'Count flights', text: 'Shelter 1 to shelter n has n − 1 flights.' },
     { title: 'Per flight', text: 'Time for one flight = time ÷ number of flights.' },
-    { title: 'Between two levels', text: 'Level 3 to level 8: 8 − 3 = 5 flights.' },
+    { title: 'Between two shelters', text: 'Shelter 3 to shelter 8: 8 − 3 = 5 flights.' },
     { title: 'Steps', text: 'Total steps = steps per flight × number of flights.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'How many flights of stairs are there from level 1 to level 5?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'How many flights of stairs are there from shelter 1 to shelter 5?',
       template: '{0} flights', blanks: [{ answer: 4 }], hint: '5 − 1.', solution: ['5 − 1 = <b>4</b> flights.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Each flight has <b>10</b> steps. How many steps from level 1 to level 4?',
-      template: '{0} steps', blanks: [{ answer: 30 }], hint: 'Level 1 to level 4 is 3 flights.', solution: ['3 × 10 = <b>30</b> steps.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Safiyah climbs <b>1</b> flight in <b>2</b> minutes. How long from level 1 to level 6?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Each flight has <b>10</b> steps. How many steps from shelter 1 to shelter 4?',
+      template: '{0} steps', blanks: [{ answer: 30 }], hint: 'Shelter 1 to shelter 4 is 3 flights.', solution: ['3 × 10 = <b>30</b> steps.'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Safiyah climbs <b>1</b> flight in <b>2</b> minutes. How long from shelter 1 to shelter 6?',
       template: '{0} minutes', blanks: [{ answer: 10 }], hint: '5 flights.', solution: ['6 − 1 = 5 flights; 5 × 2 = <b>10</b> minutes.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Kan walks from level 1 to level 3 in <b>4</b> minutes. How long will he take from level 1 to level 9?',
-      template: '{0} minutes', blanks: [{ answer: 16 }], hint: 'Level 1 to 3 is 2 flights.', solution: ['2 flights in 4 minutes: 2 minutes per flight.', 'Level 1 to 9 is 8 flights: 8 × 2 = <b>16</b> minutes.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Sophea lives on level <b>8</b>. Her friend lives on level <b>3</b>. Each flight has <b>12</b> steps. How many steps does Sophea walk down to visit her friend?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Kan walks from shelter 1 to shelter 3 in <b>4</b> minutes. How long will he take from shelter 1 to shelter 9?',
+      template: '{0} minutes', blanks: [{ answer: 16 }], hint: 'Shelter 1 to 3 is 2 flights.', solution: ['2 flights in 4 minutes: 2 minutes per flight.', 'Shelter 1 to 9 is 8 flights: 8 × 2 = <b>16</b> minutes.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Sophea is at shelter <b>8</b>. Her friend is resting at shelter <b>3</b>. Each flight has <b>12</b> steps. How many steps does Sophea walk down to meet her friend?',
       template: '{0} steps', blanks: [{ answer: 60 }], hint: '8 − 3 = 5 flights.', solution: ['5 × 12 = <b>60</b> steps.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'From level 1, Dara climbs <b>45</b> steps. Each flight has <b>15</b> steps. Which level is he on now?',
-      template: 'level {0}', blanks: [{ answer: 4 }], hint: '45 ÷ 15 = 3 flights. Start counting from level 1.', solution: ['3 flights up from level 1 is level 1 + 3 = <b>level 4</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'The lift takes <b>3</b> seconds per level. Going from level 2 to level 10 takes how long?',
-      template: '{0} seconds', blanks: [{ answer: 24 }], hint: '10 − 2 = 8 levels to pass.', solution: ['8 × 3 = <b>24</b> seconds.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Safiyah climbs from level 1 to level 5 in <b>8</b> minutes. Her brother is twice as fast. How long does he take from level 1 to level 9?',
-      template: '{0} minutes', blanks: [{ answer: 8 }], hint: 'First, how long does one flight take Safiyah?', solution: ['Safiyah: 4 flights in 8 minutes, 2 minutes per flight.', 'Her brother: 1 minute per flight.', 'Level 1 to 9 is 8 flights: <b>8</b> minutes.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'From shelter 1, Dara climbs <b>45</b> steps. Each flight has <b>15</b> steps. Which shelter is he at now?',
+      template: 'shelter {0}', blanks: [{ answer: 4 }], hint: '45 ÷ 15 = 3 flights. Start counting from shelter 1.', solution: ['3 flights up from shelter 1 is shelter 1 + 3 = <b>shelter 4</b>.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A swallow flies up beside the stairs. It takes <b>3</b> seconds from one shelter to the next. How long does it take from shelter 2 to shelter 10?',
+      template: '{0} seconds', blanks: [{ answer: 24 }], hint: '10 − 2 = 8 gaps to fly.', solution: ['8 × 3 = <b>24</b> seconds.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Safiyah climbs from shelter 1 to shelter 5 in <b>8</b> minutes. Her brother is twice as fast. How long does he take from shelter 1 to shelter 9?',
+      template: '{0} minutes', blanks: [{ answer: 8 }], hint: 'First, how long does one flight take Safiyah?', solution: ['Safiyah: 4 flights in 8 minutes, 2 minutes per flight.', 'Her brother: 1 minute per flight.', 'Shelter 1 to 9 is 8 flights: <b>8</b> minutes.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'The old clock in the school hall strikes <b>4</b> times at 4 o\'clock, and it takes <b>6</b> seconds from the first strike to the last. How long does it take to strike <b>7</b> times at 7 o\'clock?',
-      template: '{0} seconds', blanks: [{ answer: 12 }], hint: 'Count the gaps between strikes, like flights between levels.', solution: ['4 strikes have 3 gaps: 6 ÷ 3 = 2 seconds per gap.', '7 strikes have 6 gaps: 6 × 2 = <b>12</b> seconds.'] },
+      template: '{0} seconds', blanks: [{ answer: 12 }], hint: 'Count the gaps between strikes, like flights between shelters.', solution: ['4 strikes have 3 gaps: 6 ÷ 3 = 2 seconds per gap.', '7 strikes have 6 gaps: 6 × 2 = <b>12</b> seconds.'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: not named in the MoEYS curriculum; it is the same "gaps" idea as Planting Trees in a Row, using Grade 2 multiplication and division.<br><b>Common mistakes:</b> dividing by the level number (4) instead of the number of flights (3).<br><b>Tip:</b> draw the levels as lines and the flights as the spaces between them.',
+  adult: '<b>MoEYS link:</b> Enrichment: not named in the MoEYS curriculum; it is the same "gaps" idea as Planting Trees in a Row, using Grade 2 multiplication and division.<br><b>Common mistakes:</b> dividing by the shelter number (4) instead of the number of flights (3).<br><b>Tip:</b> draw the shelters as lines and the flights as the spaces between them.',
 };
 
 // ---------- t19 · Cutting logs ----------

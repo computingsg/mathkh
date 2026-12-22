@@ -34,7 +34,7 @@ const t02 = {
   intro: 'When things can be arranged in equal rows with nothing left over, factors are at work. Learn to find <b>every</b> factor of a number, quickly and without missing any.',
   skills: ['Factors', 'Multiples', 'Factor pairs'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff3ff"/>
-    ${A.cloud(250, 18, .6)}${A.hdb(14, 30, 70, 130, '#ffe3b3', 6)}
+    ${A.cloud(250, 18, .6)}${A.shophouse(14, 30, 70, 130, '#ffe3b3', 6)}
     <path d="M0 150 h360 v50 a20 20 0 0 1 -20 20 h-320 a20 20 0 0 1 -20 -20z" fill="#bfe8c9"/>
     <rect x="132" y="66" width="214" height="146" rx="14" fill="#fff8ea" stroke="${INK}" stroke-width="2.5"/>
     ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => pot(166 + c * 48, 98 + r * 40, ['#3dbb6b', '#2fa35b', '#58c97c'][r])).join('')).join('')}
@@ -340,8 +340,8 @@ const t05 = {
   skills: ['Factor trees', 'Prime factors', 'Counting factors'],
   img: { src: 'img/p5/t05-banner.webp', alt: 'Pupils building a large paper factor tree in a school makerspace with their teacher' },
   explore: {
-    img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages at a family party on the ground floor of a block of flats' },
-    setup: 'At a family party on the ground floor of their block of flats in Phnom Penh, Cousin Chenda says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
+    img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages at a Khmer New Year party under their grandmother\'s stilt house' },
+    setup: 'At a Khmer New Year party under their grandmother\'s stilt house in Battambang, Cousin Chenda says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
     steps: [
       { who: 'arjun', mood: 'think', text: '1001 is big… where do I even start? Guessing will take forever.' },
       { who: 'leo', text: 'Break it into <b>prime factors</b>. Try the small primes one by one: 1001 is odd (not ÷ 2), its digits add to 2 (not ÷ 3), it does not end in 0 or 5 (not ÷ 5). Try 7: 1001 ÷ 7 = <b>143</b>. Then 143 ÷ 11 = <b>13</b>.', art: () => factorTree([1001, 7, [143, 11, 13]]) },
@@ -614,7 +614,7 @@ const t08 = {
   adult: '<b>MoEYS link:</b> "defined operations" are not in the MoEYS Grades 1–6 curriculum, but they practise <b>brackets</b> and missing numbers with all four operations (MoEYS Grade 5) and prepare children for <b>letters for numbers</b> (Grade 6) and algebra (Grade 7). This topic is <b>Enrichment</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
 };
 
-/* ===================== Story 1: Climbing the Block Stairs ===================== */
+/* ===================== Story 1: Climbing the Stilt House Stairs ===================== */
 const stairs = n => { const f = [1, 1]; for (let i = 2; i <= n; i++) f[i] = f[i - 1] + f[i - 2]; return f[n]; };
 function _unusedStairsPic(paths) {
   // up to 4 steps, each path drawn as hops
@@ -630,13 +630,13 @@ function _unusedStairsPic(paths) {
 }
 const S1 = {
   id: 'p5S1',
-  title: 'Maths Story: Climbing the Block Stairs',
-  intro: 'Dara climbs the stairs up from the ground floor of his block of flats in Phnom Penh every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
+  title: 'Maths Story: Climbing the Stilt House Stairs',
+  intro: 'Dara is staying in Kampong Phluk, a village of very tall stilt houses by the Tonle Sap. He climbs the long stairs every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
   img: { src: 'img/p5/s1-banner.webp', alt: 'A teacher shows pupils the spiral pattern of seeds in a giant sunflower in the school garden, with a pine cone and a pineapple on the table.' },
   explore: {
-    img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an apartment block one or two steps at a time while a friend counts from the landing' },
-    setup: 'The lift in Dara\'s block of flats on Street 128 is under repair, so Dara walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Safiyah wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
+    img: { src: 'img/p5/s1-explore.webp', alt: 'Dara climbing the long wooden stairs of a tall stilt house at Kampong Phluk while Safiyah counts from the porch' },
+    setup: 'The houses in Kampong Phluk stand high on stilts, because the lake rises many metres in the rainy season. Dara walks up to the porch. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Safiyah wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
     steps: [
       { who: 'weiming', mood: 'think', text: 'Ten steps is too many to list. Let me start small. 1 step: only (1). 2 steps: (1,1) or (2), which is 2 ways. 3 steps: (1,1,1), (1,2), (2,1): 3 ways.' },
       { who: 'aisyah', text: '4 steps: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2. That makes <b>5 ways</b>. So far it goes 1, 2, 3, 5…' },
@@ -666,7 +666,7 @@ const S1 = {
       options: ['21', '40', '89', '100', '144'], answer: [0, 2, 4],
       hint: 'List the Fibonacci numbers up to 150.',
       solution: '1, 1, 2, 3, 5, 8, 13, <b>21</b>, 34, 55, <b>89</b>, <b>144</b>. 40 and 100 are not in the list.' },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'The staircase to the rooftop garden has <b>12</b> steps. How many ways can Sophea climb it, taking 1 or 2 steps at a time?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'The stairs of the village school have <b>12</b> steps. How many ways can Sophea climb it, taking 1 or 2 steps at a time?',
       template: '{0} ways', blanks: [{ answer: 233 }],
       hint: '10 steps: 89 ways. 9 steps: 55 ways. Keep going.',
       solution: ['11 steps: 89 + 55 = 144', '12 steps: 144 + 89 = <b>233</b>'] },
@@ -682,7 +682,7 @@ const S1 = {
       template: '{0} ways', blanks: [{ answer: 24 }],
       hint: 'Now the last move can come from 1, 2 or 3 steps below. ways(1) = 1, ways(2) = 2, ways(3) = 4.',
       solution: ['ways(n) = ways(n − 1) + ways(n − 2) + ways(n − 3).', 'ways(1) = 1, ways(2) = 2, ways(3) = 4 (1+1+1, 1+2, 2+1, 3).', 'ways(4) = 4 + 2 + 1 = 7, ways(5) = 7 + 4 + 2 = 13, ways(6) = 13 + 7 + 4 = <b>24</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'The stairs in Dara\'s block are broken at <b>step 5</b>: nobody may stand on it. Taking 1 or 2 steps at a time, how many ways can Dara climb <b>10 steps</b>?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'The stairs of another stilt house are broken at <b>step 5</b>: nobody may stand on it. Taking 1 or 2 steps at a time, how many ways can Dara climb <b>10 steps</b>?',
       template: '{0} ways', blanks: [{ answer: 25 }],
       hint: 'He must jump from step 4 straight to step 6. Count the ways to reach step 4, then the ways from step 6 to step 10.',
       solution: ['To avoid step 5, he must step on 4 and then take a 2-step to 6.', 'Ways to reach step 4: 5. Ways from step 6 to step 10 (4 more steps): 5.', 'Total: 5 × 5 = <b>25</b>'] },
@@ -691,7 +691,7 @@ const S1 = {
       hint: 'The 11th Fibonacci number is 89.',
       solution: ['1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 + 55 = <b>143</b>.', 'The 11th is 34 + 55 = 89, and the 12th is 55 + 89 = <b>144</b>.', 'The sum of the first n Fibonacci numbers is always 1 less than the (n + 2)th one!'] },
   ],
-  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of an apartment block, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>MoEYS link:</b> number patterns (MoEYS Patterns and Algebra, Grades 1–5); recursive counting is <b>Enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature in a park, a garden or the market near home: count the spirals on a pineapple, a sunflower or a lotus seed head.',
+  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of a tall stilt house at Kampong Phluk, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>MoEYS link:</b> number patterns (MoEYS Patterns and Algebra, Grades 1–5); recursive counting is <b>Enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature in a park, a garden or the market near home: count the spirals on a pineapple, a sunflower or a lotus seed head.',
 };
 
 export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1 };

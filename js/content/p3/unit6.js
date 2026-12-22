@@ -117,7 +117,7 @@ const t15 = {
   img: { src: 'img/p3/t15-banner.webp', alt: 'Sports Day on a school running track, with a boy in a yellow vest pulling ahead of a girl in blue on the bend while classmates cheer with house flags' },
   explore: {
     setup: 'Dara leaves home for school, walking <b>60 m</b> each minute. <b>5 minutes</b> later, his sister sees his water bottle on the table. She cycles after him at <b>160 m</b> each minute. How long does she take to catch him?',
-    img: { src: 'img/p3/t15-explore.webp', alt: 'Dara\'s sister cycling along a covered walkway between blocks of flats holding out his water bottle, as Dara walks ahead with his school bag' },
+    img: { src: 'img/p3/t15-explore.webp', alt: 'Dara\'s sister cycling along a village road holding out his water bottle, as Dara walks ahead with his school bag' },
     art: () => path({ ends: ['home', 'school'], walkers: [{ at: 0.04, dir: 1, text: 'sister 160 m/min', color: BLUE }, { at: 0.42, dir: 1, text: 'Dara 60 m/min' }], spans: [{ from: 0, to: 0.4, text: '300 m head start' }], label: 'A path from home to school: Dara is 300 m ahead walking at 60 m a minute, and his sister starts from home cycling at 160 m a minute' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I had a 5-minute head start. How far ahead was I?' },

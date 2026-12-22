@@ -53,6 +53,11 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
+// decimal commas, thousands, units and Khmer digits and words
+pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answer: 2.5 }, '២,៥', true], [{ answer: 0.125 }, '0,125', true], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1,200 riel', true],
+  [{ answer: 1234567 }, '1,234,567', true], [{ answer: 1234.5 }, '1,234.5', true], [{ answer: 123 }, '1,2,3', false], [{ answer: 14000 }, '១៤,០០០ រៀល', true],
+  [{ answer: 50 }, '50%', true], [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 12 }, '12 ម៉ែត្រការ៉េ', true], [{ answer: 12 }, '12 mm', true], [{ answer: 3 }, '3 ខែ', true], [{ answer: 3 }, '3 weeks', true], [{ answer: 3 }, '3 days', true],
+  [{ kind: 'set', answer: [3, 5] }, '៣ ឬ ៥', true], [{ kind: 'pair', answer: [2, 5] }, '2 និង 5', true], [{ answer: 0.5 }, '១០/២០', false], [{ answer: 0.5 }, '១/២', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

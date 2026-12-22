@@ -16,7 +16,7 @@ def left(x): r = x - Fr(2, 5) * x; return r - Fr(1, 3) * r
 chk('t20 explore', [x for x in range(1, 1000) if left(x) == 24], [60])
 chk('t20 explore %', [x for x in range(1, 1000) if Fr(80, 100) * x == 36], [45])
 chk('t20 a', Fr(27) / Fr(3, 4), 36)
-chk('t20 b', [x for x in range(1, 1000) if x * Fr(75, 100) == 54], [72])
+chk('t20 b', [x for x in range(1, 1000) if x * Fr(75, 100) == 18], [24])
 chk('t20 c', [x for x in range(1, 2000) if x - Fr(3, 8) * x == 150], [240])
 chk('t20 d', [h for h in range(1, 1000) if h + Fr(3, 4) * h == 210], [120])
 chk('t20 e', [c for c in range(1, 1000) if Fr(70, 100) * c - Fr(40, 100) * c == 36], [120])

@@ -624,7 +624,7 @@ const L1 = {
   title: 'Sprinklers on the Rooftop Farm',
   intro: 'In Phnom Penh, some vegetables now grow on rooftops, even on top of car parks! Each sprinkler waters a circle. Where should they go, and how much ground stays dry?',
   skills: ['Circle areas in real life', 'Overlaps and gaps', 'Quarter circles at corners'],
-  img: { src: 'img/p6/l1-banner.webp', alt: 'Rows of raised vegetable beds with spinning sprinklers on top of a multi-storey car park among blocks of flats' },
+  img: { src: 'img/p6/l1-banner.webp', alt: 'Rows of raised vegetable beds with spinning sprinklers on a flat rooftop, with shophouses and a pagoda beyond' },
   explore: {
     setup: 'A rooftop farm on top of a multi-storey car park is a <b>20 m</b> by <b>10 m</b> rectangle. Uncle Heng has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
     img: { src: 'img/p6/l1-explore.webp', alt: 'Uncle Heng in a straw hat adjusts a sprinkler between vegetable beds on a rooftop farm while Dara and Safiyah watch' },

@@ -64,7 +64,7 @@ const t22 = {
   title: 'Counting Shortest Routes',
   intro: 'How many different shortest ways are there to walk from home to school on a grid of streets? Too many to draw one by one, but a clever <b>adding trick</b> counts them all.',
   skills: ['Addition principle', 'Labelling points', 'Grids'],
-  img: { src: 'img/p5/t22-banner.webp', alt: 'A grid of streets between colourful blocks of flats, seen from above' },
+  img: { src: 'img/p5/t22-banner.webp', alt: 'A grid of streets between rows of colourful shophouses in Phnom Penh, seen from above' },
   explore: {
     img: { src: 'img/p5/t22-explore.webp', alt: 'Two pupils tracing routes with their fingers on a big street map on a classroom table' },
     setup: 'Safiyah walks from her home <b>A</b> to the market <b>B</b>. Like many streets in Phnom Penh, the streets make a grid, 4 blocks across and 2 blocks up. She always walks <b>right</b> or <b>up</b>, so every route is a shortest route. How many different shortest routes are there?',
@@ -132,7 +132,7 @@ const t23 = {
   title: 'Shortest Routes on Tricky Maps',
   intro: 'Real maps are not perfect rectangles. There are ponds, staircases, closed roads and shortcuts. The adding trick still works: you just have to be careful at the tricky corners.',
   skills: ['Irregular grids', 'Closed roads', 'Shortcuts'],
-  img: { src: 'img/p5/t23-banner.webp', alt: 'Children walking along a path around a park pond with a wooden bridge and blocks of flats behind' },
+  img: { src: 'img/p5/t23-banner.webp', alt: 'Children walking along a path around a lotus pond with a small wooden bridge and a pagoda behind' },
   explore: {
     img: { src: 'img/p5/t23-explore.webp', alt: 'A boy climbing wide stone steps in a park' },
     setup: 'The wide stone steps in the park have tiles that make a grid shaped like a staircase. Dara starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always moving <b>right</b> or <b>up</b> along the lines. How many shortest routes are there?',
