@@ -50,7 +50,7 @@ const t06 = {
   title: 'Split and Make Tens',
   intro: 'Numbers that end in <b>0</b> are easy to add and subtract. So <b>split</b> a number into easy parts, or <b>round</b> it to a nearby ten or hundred and then fix the difference. For example, 98 is 100 − 2, so <b>438 + 98 = 438 + 100 − 2</b>.',
   skills: ['Split into hundreds, tens and ones', 'Round, then fix', 'Make tens'],
-  img: { src: 'img/p2/t06-banner.webp', alt: 'In a bright school library a man carries in a box of new books to the librarian while pupils read on beanbags.' },
+  img: { src: 'img/p2/t06-banner.webp', alt: 'In a bright school library a man carries in a box of new books to the librarian while pupils read on floor cushions.' },
   explore: {
     setup: 'The school library has <b>438</b> books. A parent donates <b>98</b> more. How many books are there now? Can you do it in your head?',
     img: { src: 'img/p2/t06-explore.webp', alt: 'Dara unpacks a box of new picture books while Safiyah puts them on the library shelf.' },

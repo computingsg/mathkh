@@ -31,7 +31,7 @@ const t07 = {
   img: { src: 'img/p1/t07-banner.webp', alt: 'A teacher holds up a plus card and a minus card while Grade 1 pupils raise their hands.' },
   explore: {
     setup: 'In class, Teacher Bopha holds up two missing-sign cards: <b>4 ○ 5 = 9</b> and <b>7 ○ 2 = 5</b>. Then she writes <b>7 + 5 ○ 11</b>. Which signs go in the circles?',
-    img: { src: 'img/p1/t07-explore.webp', alt: 'A smiling teacher holds up a card in front of a whiteboard. Kan and Sophea raise their hands at their desk.' },
+    img: { src: 'img/p1/t07-explore.webp', alt: 'A smiling teacher holds up a card beside a chalkboard. Kan and Sophea raise their hands at their desk.' },
     art: () => cards([4, '○', 5, '=', 9]) + cards([7, '○', 2, '=', 5]),
     steps: [
       { who: 'arjun', mood: 'think', text: '4 and 5 make 9. The answer is bigger than both numbers…' },

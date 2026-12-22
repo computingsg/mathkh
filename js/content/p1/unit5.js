@@ -137,7 +137,7 @@ const t12 = {
   title: 'Solid Shapes',
   intro: 'Solid shapes are all around us. A dice is a <b>cube</b>. A tissue box is a <b>cuboid</b>. A Milo tin is a <b>cylinder</b>. A ball is a <b>sphere</b>. An ice-cream cone is a <b>cone</b>. Shapes with curved faces can <b>roll</b>; shapes with flat faces can <b>stack</b>.',
   skills: ['Name the solids', 'Roll or stack?', 'Spot solids around you'],
-  img: { src: 'img/p1/t12-banner.webp', alt: 'A family shops in a supermarket aisle: Mum and Dad push a trolley and a boy points at the oranges, near cans, juice cartons and party hats.' },
+  img: { src: 'img/p1/t12-banner.webp', alt: 'A family shops in a mini-mart aisle: Mum and Dad push a trolley and a boy points at the oranges, near cans, juice cartons and party hats.' },
   explore: {
     setup: 'Back home from the supermarket, Dara unpacks the shopping while Safiyah watches: a box of orange juice, a can of soup, an orange and a party hat. Which ones will <b>roll</b> off the table? Which ones can he <b>stack</b>?',
     img: { src: 'img/p1/t12-explore.webp', alt: 'In the kitchen, Dara unpacks a juice box, a can and a party hat from a shopping bag. An orange lies on the table and Safiyah watches.' },

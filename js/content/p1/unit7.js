@@ -51,7 +51,7 @@ const t19 = {
   title: 'Counting Shapes',
   intro: 'A picture can hide shapes made of <b>more than one piece</b>. Count in an <b>order</b> so you don\'t miss any: first the shapes made of 1 piece, then 2 pieces, then 3 pieces, and so on. Add up all your counts.',
   skills: ['Count 1-piece, 2-piece, 3-piece shapes', 'Don\'t forget the biggest one', 'Use a pattern'],
-  img: { src: 'img/p1/t19-banner.webp', alt: 'In class, pupils point at triangles and squares drawn on a whiteboard, with shape tiles on the floor mat.' },
+  img: { src: 'img/p1/t19-banner.webp', alt: 'In class, pupils point at triangles and squares drawn on a chalkboard, with shape tiles on the floor mat.' },
   explore: {
     setup: 'Dara draws a big triangle and two lines from the top. "I see 3 triangles," he says. Safiyah says there are more. How many triangles are there?',
     img: { src: 'img/p1/t19-explore.webp', alt: 'Dara holds up his drawing of a triangle and Safiyah points at it, smiling.' },

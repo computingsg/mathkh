@@ -104,7 +104,7 @@ const t10 = {
   title: 'Making Tens',
   intro: 'Ten is a friendly number. Look for pairs that <b>make 10</b>: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Add those first. To work out 9 + 6, borrow <b>1</b> from the 6 to turn 9 into 10: 10 + 5 = 15.',
   skills: ['Number bonds to 10', 'Pair numbers that make 10', 'Borrow to make a ten'],
-  img: { src: 'img/p1/t10-banner.webp', alt: 'A busy school canteen: pupils queue at a snack stall and eat at long tables.' },
+  img: { src: 'img/p1/t10-banner.webp', alt: 'Recess at school: pupils queue at food stalls under a big tree and eat at low wooden tables.' },
   explore: {
     setup: 'At recess, Kan buys snacks from the stalls by the school gate. He pays with 100-riel notes: <b>7</b> notes, <b>8</b> notes, <b>3</b> notes and <b>2</b> notes at four stalls. Each time, he says, "Thank you, Auntie!" Sophea says she can add up his notes in her head in one go. How?',
     img: { src: 'img/p1/t10-explore.webp', alt: 'Kan holds out his money to a smiling stall auntie at a fruit and snack stall, with Sophea beside him.' },
