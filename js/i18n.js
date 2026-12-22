@@ -122,6 +122,14 @@ export const KM = {
   'start.': 'ចាប់ផ្តើម។',
   'Maths-thinking practice from <b>Grade 1</b> to <b>Grade 6</b>, set around Cambodia and built on the MoEYS curriculum. Pick any grade, then jump straight to any topic: you do not have to begin at Topic 1.':
     'លំហាត់ការគិតបែបគណិតវិទ្យាពី <b>ថ្នាក់ទី 1</b> ដល់ <b>ថ្នាក់ទី 6</b> ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា និងផ្អែកលើកម្មវិធីសិក្សារបស់ក្រសួងអប់រំ យុវជន និងកីឡា។ ជ្រើសរើសថ្នាក់ណាមួយ រួចចូលទៅប្រធានបទណាមួយភ្លាម៖ ប្អូនមិនចាំបាច់ចាប់ផ្តើមពីប្រធានបទ 1 ទេ។',
+  'A weaver crosses red threads with white threads, and squares appear. How many are there, without counting every one?':
+    'អ្នកតម្បាញខ្វែងអំបោះក្រហមជាមួយអំបោះស ហើយការ៉េក៏លេចឡើង។ តើមានការ៉េប៉ុន្មាន ដោយមិនបាច់រាប់ម្តងមួយៗ?',
+  'Pick your grade': 'ជ្រើសរើសថ្នាក់របស់អ្នក',
+  'Each grade has its own krama.': 'ថ្នាក់នីមួយៗមានក្រមាផ្ទាល់ខ្លួន។',
+  'Or go straight to a topic': 'ឬទៅកាន់ប្រធានបទណាមួយដោយផ្ទាល់',
+  'Maths from Cambodian life': 'គណិតវិទ្យាពីជីវិតរស់នៅកម្ពុជា',
+  'Weaving, rice, rain, the New Year and the great lake: each story starts with something you can see around you.':
+    'តម្បាញ ស្រូវ ភ្លៀង បុណ្យចូលឆ្នាំ និងបឹងទន្លេសាប៖ រឿងនីមួយៗចាប់ផ្តើមពីអ្វីដែលអ្នកអាចឃើញនៅជុំវិញខ្លួន។',
   'Grade': 'ថ្នាក់',
   'Topic': 'ប្រធានបទ',
   'Start here →': 'ចាប់ផ្តើមនៅទីនេះ →',

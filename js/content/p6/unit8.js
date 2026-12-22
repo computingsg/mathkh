@@ -20,7 +20,7 @@ const t21 = {
   title: 'Biggest and Smallest',
   intro: 'What is the biggest area you can fence with a fixed length? Which split of a number gives the largest product? Look at the <b>extremes</b>: when two numbers have a fixed <b>sum</b>, their product is biggest when they are <b>as close as possible</b>; when they have a fixed <b>product</b>, their sum is smallest when they are close and biggest when they are far apart.',
   skills: ['Fixed sum, biggest product', 'Fixed product, smallest sum', 'Arranging digits'],
-  img: { src: 'img/p6/t21-banner.webp', alt: 'At a community farm beside a housing estate, an uncle and three children peg out a square chicken run with posts and string while hens peck around them.' },
+  img: { src: 'img/p6/t21-banner.webp', alt: 'At a community farm beside wooden stilt houses, an uncle and three children peg out a square chicken run with posts and string while hens peck around them.' },
   explore: {
     setup: 'Uncle Sophal has <b>36 m</b> of fencing for a rectangular chicken run at the community farm by their borey (housing estate) in Battambang. The sides must be whole numbers of metres. Which rectangle gives the chickens the <b>most</b> space?',
     img: { src: 'img/p6/t21-explore.webp', alt: 'Kan and Safiyah kneel on the grass tying ropes to wooden pegs, laying out one long thin rectangle and one square, while chickens watch.' },

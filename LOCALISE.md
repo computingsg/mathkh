@@ -197,3 +197,13 @@ Patterns and Algebra; 7 lessons a week in Grades 1–3, 6 in Grades 4–6). Text
   squares/cubes, equations beyond simple unknowns and 4x + 2x, permutations and combinations, the pigeonhole principle,
   chickens-and-rabbits supposition, clock-hand angle problems, work-rate problems, defined operations, area of
   triangles/parallelograms by formula (only counting squares is listed), coordinates (not listed in Grades 1–6).
+
+## Look and feel (since December 2026)
+
+The site has its own look, different from the sister sites in other countries.
+
+- **Motif:** krama checks. Any element with a `--k` colour can wear them: `background-color:var(--k); background-image:var(--checks)`. The fringe is `var(--fringe)`. Each grade has its own krama colour (`KRAMA` in `js/app.js`).
+- **Colours:** sandstone paper, sugar-palm green, lotus pink, krama red, palm sugar and Tonle Sap blue, all in `:root` in `css/style.css`. Unit colours in the catalogs come from the same set and are dark enough for white or paper-coloured text.
+- **Lettering:** Bree Serif for headings and Andika (made for new readers) for text. In Khmer, Moul for page titles and Battambang for text. Drawings keep Nunito, Baloo 2 and Kantumruy Pro, because their labels are placed for those widths.
+- **Pictures:** soft coloured pencil on cream paper. The home page, grade pages, Cambodian-life pages and some others were redrawn in Canva; the rest were given the same finish with `python3 tools/pictures/pencil.py OUT_DIR/ img/p1/x.webp`. Run it once only, on a picture that is not yet in pencil.
+- After changing `css/style.css` or `js/app.js`, raise the `?v=` in `index.html` so that visitors get both at once. After changing picture files, raise `PV` in `js/app.js`.

@@ -28,7 +28,7 @@ const t01 = {
   title: 'Decimals That Stop and Decimals That Go On',
   intro: 'Some divisions finish neatly. Others go on and on forever! Learn to spot the difference and write never-ending decimals the smart way.',
   skills: ['Division', 'Decimals', 'Patterns'],
-  img: { src: 'img/p4/t01-banner.webp', alt: 'A mother in the kitchen of her flat pouring pink dragon-fruit juice into a row of equal glasses while her children watch' },
+  img: { src: 'img/p4/t01-banner.webp', alt: 'A mother in the kitchen of her wooden house pouring pink dragon-fruit juice into a row of equal glasses while her children watch' },
   art: () => svg('0 0 360 210', `
     <rect width="360" height="210" rx="20" fill="#fff0f5"/>
     ${A.bottle(24, 50, { label: '1 L' })}
