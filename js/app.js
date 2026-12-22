@@ -142,7 +142,7 @@ function renderIndex() {
       </form>
       ${btnAdults()}
     </div>
-    <div class="hero-art hero-photo"><img src="img/home.webp" width="1200" height="675" alt="${tr('Safiyah, Dara, Kan and Sophea walk along a path between green rice fields, with stilt houses, sugar palms and the towers of Angkor Wat behind')}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Kiri the elephant calf'))}</div></div>
+    <div class="hero-art hero-photo"><img src="img/home-ricefields.webp" width="1200" height="675" alt="${tr('Safiyah, Dara, Kan and Sophea walk along a path between green rice fields, with stilt houses, sugar palms and the towers of Angkor Wat behind')}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Kiri the elephant calf'))}</div></div>
   </section>
   <div class="level-grid">${ready.map(({ L, topics }) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
