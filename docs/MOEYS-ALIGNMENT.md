@@ -35,9 +35,9 @@ Suggested use: treat Grade 1–3 pages as stretch work for strong pupils in the 
 A keyword sweep of all pages, checked against the curriculum list, found these MoEYS items with little or no practice. They are candidates for new pages:
 
 - **Grade 1–2:** reading and writing numbers in **Khmer numerals** (the ១២៣ button shows the whole site in Khmer digits, and Grade 4 page L3 teaches how to read them); picture graphs; comparing with non-standard units; hour and half-hour on a clock.
-- **Grade 3:** chance language (likely/unlikely); reading simple timetables; nets of pyramids and cones are only touched in Grade 6 pages.
+- **Grade 3:** chance language (one page, p3L7); reading simple timetables (one page, p3L6); nets of pyramids and cones are only touched in Grade 6 pages.
 - **Grade 4:** measuring angles with a **protractor** (one page); tallies and tables; one-decimal-place addition and ordering as routine skills.
-- **Grade 5:** **line graphs, bar graphs and pie charts** (one page so far: line graph on p5L4, pie charts on p6L5); **12/24-hour time** (none); **map scales** (none); currency exchange (p6L5 and a few riel/dollar pages); constructing circles and angles with ruler and compasses.
+- **Grade 5:** **line graphs, bar graphs and pie charts** (one page so far: line graph on p5L4, pie charts on p6L5); **12/24-hour time** (one page, p5L5); **map scales** (none); currency exchange (p6L5 and a few riel/dollar pages); constructing circles and angles with ruler and compasses.
 - **Grade 6:** **simple interest** (p6L5 only), writing and checking **receipts and household bills** (a few pages), the **hectare** (none), constructions (bisecting lines, 60° and 90°), choosing scales for graphs.
 
 Money: the site now uses riel for many small everyday purchases (sometimes scaled ×100 or ×1,000 from the original, with the answers re-verified) and US dollars for bigger prices and anything with cents, as in daily life in Cambodia. A few riel amounts on Grade 1–2 pages go beyond the grade's note range (up to 1,000 riel in Grade 2).

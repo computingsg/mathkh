@@ -37,6 +37,7 @@ export const UNITS = [
       { id: 'p3t11', n: 11, title: 'Reasoning with a Table' },
       { id: 'p3t12', n: 12, title: 'Number Patterns' },
       { id: 'p3t13', n: 13, title: 'Number Tables and Calendars' },
+      { id: 'p3L6', n: 'Life', title: 'Maths in Life: A Morning at School', feature: true },
       { id: 'p3L2', n: 'Life', title: 'Maths in Life: The Question You Can\'t Say No To', feature: true },
     ] },
   { id: 6, part: 'A', title: 'Maths Modelling', icon: 'model', color: '#3dbb6b',
@@ -68,6 +69,7 @@ export const UNITS = [
     topics: [
       { id: 'p3t24', n: 24, title: 'Counting Shapes' },
       { id: 'p3t25', n: 25, title: 'Making Numbers with Rules' },
+      { id: 'p3L7', n: 'Life', title: 'Maths in Life: Will It Rain Today?', feature: true },
     ] },
   { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#7b61ff',
     topics: [{ id: 'p3t26', n: 26, title: 'Two Overlapping Groups' }] },

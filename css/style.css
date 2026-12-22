@@ -185,6 +185,7 @@ main{max-width:1080px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 60px;outli
 .tbl{border-collapse:collapse;margin:8px 0;font-size:17px}
 .tbl td,.tbl th{border:2px solid var(--line);padding:6px 12px;text-align:center}
 .tbl th{background:var(--bg)}
+.tbl.tight{font-size:15px}.tbl.tight td,.tbl.tight th{padding:6px 7px}
 
 /* progress widgets */
 .meter{height:14px;background:#eaf0f7;border-radius:999px;overflow:hidden}

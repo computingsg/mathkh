@@ -40,6 +40,7 @@ export const UNITS = [
       { id: 'p5t15', n: 15, title: 'Reading Journey Graphs' },
       { id: 'p5t16', n: 16, title: 'Catching Up' },
       { id: 'p5L4', n: 'Life', title: 'Maths in Life: The Lake That Grows', feature: true },
+      { id: 'p5L5', n: 'Life', title: 'Maths in Life: The Minute the New Year Arrives', feature: true },
     ] },
   { id: 6, part: 'B', title: 'Draw a Diagram', icon: 'bar', color: '#0f9d94',
     topics: [
