@@ -157,7 +157,7 @@ const t11 = {
   title: 'Reasoning with a Table',
   intro: 'Some puzzles give clues like "Sophea is not the one who…". Draw a <b>table</b> with people down the side and choices across the top. Put <b>✗</b> for every "no", and <b>✓</b> when only one choice is left. Each row and each column gets exactly one ✓.',
   skills: ['Turn clues into ✗', 'One ✓ per row and column', 'Fill in the last one'],
-  img: { src: 'img/p3/t11-banner.webp', alt: 'A busy school canteen at recess, with pupils queueing at a drinks stall for chocolate malt, a pink drink and soya milk' },
+  img: { src: 'img/p3/t11-banner.webp', alt: 'A busy school yard at recess, with pupils queueing at a drinks stall for chocolate malt, a pink drink and soya milk' },
   explore: {
     setup: 'At recess, Kan, Sophea and Dara each buy a different drink: <b>Milo</b>, <b>sugarcane juice</b> or <b>soya milk</b>.<br>• Sophea\'s drink is not soya milk.<br>• Kan sits with the sugarcane juice drinker.<br>• Dara walked to the canteen with the sugarcane juice drinker.<br>• Kan doesn\'t like soya milk.<br>Who bought which drink?',
     art: () => tickTable(['Kan', 'Sophea', 'Dara'], ['Milo', 'sugarcane', 'soya'], [['y', 'n', 'n'], ['n', 'y', 'n'], ['n', 'n', 'y']], { label: 'A reasoning table with Kan, Sophea and Dara down the side and Milo, sugarcane and soya across the top. Kan: Milo ticked. Sophea: sugarcane ticked. Dara: soya ticked. All other boxes crossed' }),
@@ -347,7 +347,7 @@ const L2 = {
   title: 'The Question You Can\'t Say No To',
   intro: 'Logic is about what <b>must</b> be true. With a few clever yes/no questions, Sophea gets the answer she wants every time. Then try some puzzles about people who always tell the truth and people who always lie.',
   skills: ['Yes or no logic', 'If … then …', 'Truth-tellers and liars'],
-  img: { src: 'img/p3/l2-banner.webp', alt: 'A school concert, with pupils in animal costumes playing violins and a choir singing on stage while families clap in the audience' },
+  img: { src: 'img/p3/l2-banner.webp', alt: 'A school concert, with pupils in animal costumes, Khmer instruments and a choir on stage while families clap in the audience' },
   explore: {
     setup: 'Sophea wants her brother to come to her school concert on Saturday. She says, "Answer my three questions with only <b>yes</b> or <b>no</b>, and honestly."<br>Q1: "Will you answer my next two questions honestly?" "Yes."<br>Q2: "If my third question is <i>Will you come to my concert?</i>, will your answer to it be the <b>same</b> as your answer to <b>this</b> question?"<br>Q3: "Will you come to my concert?"',
     steps: [

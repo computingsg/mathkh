@@ -182,7 +182,7 @@ const t19 = {
   img: { src: 'img/p3/t19-banner.webp', alt: 'A three-generation family birthday party: grandparents, parents and children smile around a cake with candles and a plate of peach-shaped longevity buns' },
   explore: {
     setup: 'Sophea is <b>9</b>. Her aunt laughs: "When you are as old as I am now, I will be <b>51</b>!" How old is her aunt now?',
-    img: { src: 'img/p3/t19-explore.webp', alt: 'Sophea and her aunt laugh together on a sofa as they look through a photo album' },
+    img: { src: 'img/p3/t19-explore.webp', alt: 'Sophea and her aunt laugh together on a wooden bench as they look through a photo album' },
     art: () => bars([{ name: 'ages', segs: [{ n: 3, text: '9', fill: '#fff' }, { n: 6, text: 'gap', fill: '#ffd27a' }, { n: 6, text: 'gap', fill: '#9fd8ff' }] }], { u: 18, braces: [{ row: 0, from: 0, to: 15, text: '51' }, { row: 0, from: 3, to: 15, text: '2 gaps = 42', top: true }], label: 'A bar from 0 to 51: Sophea\'s age 9, then two equal age gaps' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Two different times, two different ages… this is confusing.' },

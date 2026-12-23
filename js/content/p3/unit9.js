@@ -38,7 +38,7 @@ const t23 = {
   title: 'Passing the Ball',
   intro: 'How many different ways can a ball travel between friends? Don\'t list every way. Make a <b>table</b>: after each pass, write how many ways the ball can be with each person. To fill in a box, <b>add up</b> the boxes of everyone who could have passed to that person.',
   skills: ['Ways after each pass', 'Add the ways from everyone else', 'Watch the rules'],
-  img: { src: 'img/p3/t23-banner.webp', alt: 'Pupils pass balls to each other in a school sports hall while a PE teacher with a whistle and clipboard looks on' },
+  img: { src: 'img/p3/t23-banner.webp', alt: 'Pupils pass balls to each other in the school yard while a PE teacher with a whistle and clipboard looks on' },
   explore: {
     setup: 'Dara, Safiyah and Sophea pass a ball in PE. Nobody may keep the ball, so each pass goes to one of the other two. Dara starts. In how many ways can the ball be back with <b>Dara</b> after <b>4</b> passes?',
     img: { src: 'img/p3/t23-explore.webp', alt: 'Dara, Safiyah and Sophea stand in a triangle on a field passing a red ball, with dotted arrows showing the passes' },

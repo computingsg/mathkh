@@ -114,7 +114,7 @@ const t15 = {
   title: 'Catching Up',
   intro: 'When a faster person <b>chases</b> a slower one in the same direction, the gap shrinks by the <b>difference</b> in their distances each minute. So: time to catch up = head start ÷ (difference each minute).',
   skills: ['Find the head start', 'Take away the two distances per minute', 'Time to catch up'],
-  img: { src: 'img/p3/t15-banner.webp', alt: 'Sports Day on a school running track, with a boy in a yellow vest pulling ahead of a girl in blue on the bend while classmates cheer with house flags' },
+  img: { src: 'img/p3/t15-banner.webp', alt: 'Sports Day on a school running track, with a boy in a yellow vest pulling ahead of a girl in blue on the bend while classmates cheer with coloured flags' },
   explore: {
     setup: 'Dara leaves home for school, walking <b>60 m</b> each minute. <b>5 minutes</b> later, his sister sees his water bottle on the table. She cycles after him at <b>160 m</b> each minute. How long does she take to catch him?',
     img: { src: 'img/p3/t15-explore.webp', alt: 'Dara\'s sister cycling along a village road holding out his water bottle, as Dara walks ahead with his school bag' },
@@ -231,7 +231,7 @@ const L3 = {
   title: 'The Counting-Off Game',
   intro: 'Children sit in a ring and count off "1, 2, 1, 2, …" round and round. Whoever says <b>2</b> leaves the ring. The last one left wins. Where should you sit to win? Try small rings first and look for a pattern.',
   skills: ['Try small cases', 'Spot the pattern', 'Use the pattern for a big ring'],
-  img: { src: 'img/p3/l3-banner.webp', alt: 'Children sitting in a ring on a play mat at a birthday party in a flat, with balloons and a cake, as some children get up and leave the ring laughing' },
+  img: { src: 'img/p3/l3-banner.webp', alt: 'Children sitting in a ring on a woven mat on the porch of a stilt house, as some children get up and leave the ring laughing' },
   explore: {
     setup: 'At Sophea\'s birthday party, <b>10</b> children sit in a ring with name cards <b>1 to 10</b>. Starting from child 1, they count "1, 2, 1, 2, …" round and round. Everyone who says "2" leaves. Which card wins?',
     art: () => ring(10, { out: [2, 4, 6, 8, 10, 3, 7, 1, 9], win: 5, label: '10 children in a ring numbered 1 to 10. Children 1, 2, 3, 4, 6, 7, 8, 9 and 10 are crossed out and child 5 is the winner' }),
