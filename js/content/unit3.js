@@ -375,8 +375,8 @@ const t08 = {
   img: { src: 'img/p4/t08-banner.webp', alt: 'Pupils using protractors and rulers at their desks during a maths lesson' },
   art: t08banner,
   explore: {
-    setup: 'During a maths lesson, Kiri draws two straight lines crossing on the whiteboard. Sophea measures <b>one</b> of the four angles with her protractor. It is <b>40°</b>.',
-    img: { src: 'img/p4/t08-explore.webp', alt: 'Sophea measuring an angle with a protractor at the classroom whiteboard' },
+    setup: 'During a maths lesson, Kiri draws two straight lines crossing on the board. Sophea measures <b>one</b> of the four angles with her protractor. It is <b>40°</b>.',
+    img: { src: 'img/p4/t08-explore.webp', alt: 'Sophea measuring an angle with a protractor at the classroom chalkboard' },
     art: () => {
       const O = [170, 95];
       return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>

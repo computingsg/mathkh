@@ -111,7 +111,7 @@ async function route() {
 window.addEventListener('hashchange', route);
 
 // Picture version: raise it when picture files change, so that browsers fetch the new ones.
-const PV = '?v=pencil5';
+const PV = '?v=pencil6';
 
 // Section icons, drawn like the pictures: a palm-leaf fan of rays (explore), a lotus (remember), a pencil (practise)
 const ICO = {
