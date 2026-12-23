@@ -63,7 +63,7 @@ const t18 = {
   title: 'Matching Quantities',
   intro: 'Two shopping trips, two receipts, but no price list! Line the purchases up, match what is the same, and the difference tells you the price of one item.',
   skills: ['Comparing', 'Money', 'Bar models'],
-  img: { src: 'img/p4/t18-banner.webp', alt: 'Pupils in white shirts and dark-blue uniforms queuing at the school snack stall with curry puffs and soya milk' },
+  img: { src: 'img/p4/t18-banner.webp', alt: 'Pupils in white shirts and navy uniforms queue at the snack stall by the school gate for curry puffs and soya milk' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     <rect x="0" y="0" width="360" height="44" fill="${TEAL}"/>
     ${tx(180, 30, 'SCHOOL BOOKSHOP', { size: 20, fill: '#fff', b: true })}

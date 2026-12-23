@@ -117,7 +117,7 @@ const L4 = {
   title: 'Measuring Volume with Water',
   intro: 'How do you find the volume of a stone, a toy or a key? You can\'t measure its length, breadth and height. But you can put it in water and measure how much the water <b>rises</b>. This is the <b>displacement</b> method.',
   skills: ['Rise in water level', 'Overflow', 'Objects taller than the water'],
-  img: { src: 'img/p6/l4-banner.webp', alt: 'Pupils in lab coats lower a stone and small toys into a beaker and a clear tank of water with a ruler on its side, while their teacher watches.' },
+  img: { src: 'img/p6/l4-banner.webp', alt: 'Pupils lower a stone into a clear tank of water while their teacher watches.' },
   explore: {
     setup: 'For a science project, Kan has a glass tank with a base of <b>20 cm by 15 cm</b>. The water is <b>10 cm</b> deep. He drops in a pebble from his fish tank (pebbles and shells are left on the beach for everyone), and the water rises to <b>12.4 cm</b>. What is the volume of the pebble?',
     img: { src: 'img/p6/l4-explore.webp', alt: 'Kan drops a pebble from a bowl of fish-tank pebbles into a clear glass tank of water with a ruler taped to its side.' },

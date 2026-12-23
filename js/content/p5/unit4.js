@@ -86,7 +86,7 @@ const t12 = {
   skills: ['Doubling', 'Rounds', 'Patterns in tables'],
   img: { src: 'img/p5/t12-banner.webp', alt: 'Pupils from the school football club passing on a message to each other by phone' },
   explore: {
-    img: { src: 'img/p5/t12-explore.webp', alt: 'A teacher making a phone call in the staff room with a branching phone-tree chart on the wall' },
+    img: { src: 'img/p5/t12-explore.webp', alt: 'A teacher makes a phone call in the school office with a branching phone-tree chart on the wall' },
     setup: 'The school\'s Sports Day has moved because of heavy rainy-season storms! Teacher Bopha must tell <b>30 pupils</b> in her class. Each phone call takes <b>1 minute</b>, and nobody can make two calls at once. What is the <b>shortest</b> time needed for everyone to know?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'If Teacher Bopha calls everyone herself, that takes 30 minutes. Too slow!' },
@@ -152,7 +152,7 @@ const t13 = {
   skills: ['Working backwards', 'Remainders', 'Key positions'],
   img: { src: 'img/p5/t13-banner.webp', alt: 'A grandfather and grandson playing a seed-and-hole board game on a woven mat under a wooden stilt house' },
   explore: {
-    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of sweets at a school fun fair booth' },
+    img: { src: 'img/p5/t13-explore.webp', alt: 'A boy thinks over a row of ice-cream sticks while two boys behind a school fair stall smile' },
     setup: 'At the school fun fair, Kosal runs a game stall to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Kosal always seems to win… what is his secret?',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Let\'s work backwards. If it is my turn and there are 1, 2 or 3 sticks left, I take them all and win. But if <b>4</b> are left, whatever I take (1, 2 or 3), my opponent takes the rest. 4 is a <b>losing</b> number for whoever must move!' },

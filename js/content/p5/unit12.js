@@ -86,9 +86,9 @@ const s4 = {
   title: 'Maths Story: The Pigeonhole Principle at Recess',
   intro: 'At recess, Auntie Fatimah at the snack stall by the school gate puts <b>8</b> curry puffs onto <b>3</b> plates. Sophea says: "However you do it, one plate will have at least 3!" Is she right?',
   skills: ['Pigeonhole principle', 'Sharing as evenly as possible', 'Rounding up'],
-  img: { src: 'img/p5/s4-banner.webp', alt: 'Busy snack stalls at recess with pupils queueing at four stalls' },
+  img: { src: 'img/p5/s4-banner.webp', alt: 'Busy snack stalls in the school yard at recess, with pupils queueing at four stalls' },
   explore: {
-    img: { src: 'img/p5/s4-explore.webp', alt: 'A stall auntie in a headscarf putting curry puffs onto three plates while three pupils watch' },
+    img: { src: 'img/p5/s4-explore.webp', alt: 'A stall auntie in a headscarf holds a tray of curry puffs over three empty plates while three pupils watch' },
     setup: 'Auntie Fatimah has <b>8</b> curry puffs and <b>3</b> plates. Sophea claims that <b>however</b> they are placed, some plate gets at least 3. How can she be so sure?',
     art: () => drawers(['● ● ●', '● ● ●', '● ●'], { w: 84, size: 20, label: 'Three plates with 3, 3 and 2 curry puffs' }),
     steps: [

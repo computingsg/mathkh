@@ -220,7 +220,7 @@ const t07 = {
   title: 'Clever Circle Perimeters I',
   intro: 'The curved parts of a shape can look messy, but they often join up into whole circles or semicircles. Spot that, and the perimeter is easy.',
   skills: ['Circumference', 'Semicircles and quarter circles', 'Arcs that join up'],
-  img: { src: 'img/p6/t07-banner.webp', alt: 'Runners in house T-shirts crouch at staggered starting lines on a curved school running track while classmates cheer' },
+  img: { src: 'img/p6/t07-banner.webp', alt: 'Runners in coloured T-shirts crouch at staggered starting lines on a curved running track while classmates cheer' },
   explore: {
     setup: 'Sports day is coming! Dara\'s school track has two straights of <b>85 m</b> and two semicircular ends with diameter <b>50 m</b> (π = 3.14). Why do runners in the outer lane start further ahead?',
     img: { src: 'img/p6/t07-explore.webp', alt: 'Dara, Safiyah, Kan and Sophea in sports attire stand on the curved end of a track and point at the staggered lane lines' },

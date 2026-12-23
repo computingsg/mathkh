@@ -23,7 +23,7 @@ const t21 = {
   img: { src: 'img/p6/t21-banner.webp', alt: 'At a community farm beside wooden stilt houses, an uncle and three children peg out a square chicken run with posts and string while hens peck around them.' },
   explore: {
     setup: 'Uncle Sophal has <b>36 m</b> of fencing for a rectangular chicken run at the community farm by their borey (housing estate) in Battambang. The sides must be whole numbers of metres. Which rectangle gives the chickens the <b>most</b> space?',
-    img: { src: 'img/p6/t21-explore.webp', alt: 'Kan and Safiyah kneel on the grass tying ropes to wooden pegs, laying out one long thin rectangle and one square, while chickens watch.' },
+    img: { src: 'img/p6/t21-explore.webp', alt: 'Kan and Safiyah kneel on the grass beside ropes tied to wooden pegs, one long thin rectangle and one square, while chickens watch.' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'The perimeter is 36 m, so length + width = 18 m. Let\'s try some.' },
       { who: 'aisyah', text: '17 × 1 = 17 m². 14 × 4 = 56 m². 12 × 6 = 72 m². 10 × 8 = 80 m². 9 × 9 = <b>81 m²</b>!',

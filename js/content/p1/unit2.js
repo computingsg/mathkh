@@ -208,7 +208,7 @@ const S1 = {
   explore: {
     title: 'The Floating Raft',
     setup: 'At Phnom Tamao Wildlife Rescue Centre, the keepers want to know how heavy the baby elephant is. Their scale only weighs things up to <b>20 kg</b>! Dara has an idea. The baby elephant steps onto a wooden raft in the pool, and the raft sinks down to a red line. The elephant steps off. The keepers load sacks of rice, <b>10 kg</b> each, until the raft sinks to the <b>same red line</b>. It takes <b>15</b> sacks. How heavy is the baby elephant?',
-    img: { src: 'img/p1/s1-explore.webp', alt: 'The baby elephant stands on a wooden raft in the pool. Two keepers and Dara watch, with a pile of sacks on the rocks nearby.' },
+    img: { src: 'img/p1/s1-explore.webp', alt: 'The baby elephant stands on a wooden raft in the pool. Two keepers and Dara watch, with a pile of sacks on the bank nearby.' },
     art: () => rafts(15, { label: 'Two rafts sinking to the same red line: one carries the baby elephant, the other carries 15 sacks of rice' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'The raft sank to the same line both times. So the sacks push it down just as much as the elephant did.' },

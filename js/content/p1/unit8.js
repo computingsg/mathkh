@@ -59,7 +59,7 @@ const t23 = {
   title: 'Give and Make Equal',
   intro: 'If one person has <b>more</b> and wants to share so that both have the <b>same</b>, they do not give away all the extra. They give away <b>half of the difference</b>. Draw two bars to see it: cut the extra part into two equal halves.',
   skills: ['Find the difference', 'Give half of the difference', 'Check both are the same'],
-  img: { src: 'img/p1/t23-banner.webp', alt: 'A girl shares sweets from a jar with a younger boy on the living-room floor.' },
+  img: { src: 'img/p1/t23-banner.webp', alt: 'A girl shares sweets from a jar with a younger boy on the wooden floor of a stilt house.' },
   explore: {
     setup: 'Kan has <b>12</b> sweets. His sister has <b>6</b> sweets. How many sweets should Kan give her so that they have the <b>same</b>?',
     img: { src: 'img/p1/t23-explore.webp', alt: 'Kan sits on the floor sharing sweets with his little sister, with a tin of sweets between them.' },
@@ -110,7 +110,7 @@ const t24 = {
   img: { src: 'img/p1/t24-banner.webp', alt: 'Four children play marbles on the red earth under a big tree beside a wooden stilt house.' },
   explore: {
     setup: 'Sophea and Kan have <b>10</b> marbles altogether. Sophea has <b>2 more</b> than Kan. How many marbles does each of them have?',
-    img: { src: 'img/p1/t24-explore.webp', alt: 'Sophea and Kan kneel on the floor, each with a heap of marbles.' },
+    img: { src: 'img/p1/t24-explore.webp', alt: 'Sophea and Kan kneel on a woven mat, each with a small pouch of marbles.' },
     art: () => bars([{ name: 'Kan', segs: [U(4, '#4aa8ff', '?')] }, { name: 'Sophea', segs: [U(4, '#4aa8ff', '?'), U(2, '#ff6b5b', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Kan one part; Sophea one part and 2 more; 10 altogether' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '10 altogether… 5 and 5? But then I wouldn\'t have 2 more.' },

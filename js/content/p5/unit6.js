@@ -111,7 +111,7 @@ const S2 = {
   skills: ['Excess and shortage', 'Bar models', 'Comparing two plans'],
   img: { src: 'img/p5/s2-banner.webp', alt: 'Children sharing rambutans into equal piles at a garden table under a rambutan tree' },
   explore: {
-    img: { src: 'img/p5/s2-explore.webp', alt: 'A grandfather sharing a basket of rambutans with his grandchildren in a garden' },
+    img: { src: 'img/p5/s2-explore.webp', alt: 'A grandfather with a big basket of rambutans under a tree while his grandchildren reach out their hands' },
     setup: 'Ta (Grandpa) Sambath picks a basket of rambutans. "If I give each of you <b>5</b>, there will be <b>3</b> left over. But if I give each of you <b>6</b>, I will be <b>2</b> short!" How many grandchildren and how many rambutans?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'We don\'t know how many children OR how many rambutans. Two unknowns!' },

@@ -17,7 +17,7 @@ const cz = {
   title: 'Mixed Challenge Problems',
   intro: 'You have learnt a whole toolbox this year: patterns, diagrams, supposition, equations, counting routes, colouring, overlapping and the worst case. Now the problems don\'t tell you which tool to use!',
   skills: ['Choosing a strategy', 'Spotting patterns', 'Checking'],
-  img: { src: 'img/p5/cz-banner.webp', alt: 'Pupils climbing a colourful staircase towards a golden trophy' },
+  img: { src: 'img/p5/cz-banner.webp', alt: 'Pupils climb a long flight of stone steps towards a golden trophy' },
   explore: {
     img: { src: 'img/p5/cz-explore.webp', alt: 'Safiyah hopping up the stone steps from a boat landing on the Mekong in Kampong Cham' },
     title: 'How to Tackle a Tough Problem',

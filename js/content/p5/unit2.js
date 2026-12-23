@@ -338,7 +338,7 @@ const t05 = {
   title: 'Breaking Numbers into Prime Factors',
   intro: 'Every whole number bigger than 1 can be built by multiplying primes, and there is only one way to do it! Learn to draw <b>factor trees</b> and use prime factors to crack puzzles about ages, products and factors.',
   skills: ['Factor trees', 'Prime factors', 'Counting factors'],
-  img: { src: 'img/p5/t05-banner.webp', alt: 'Pupils building a large paper factor tree in a school makerspace with their teacher' },
+  img: { src: 'img/p5/t05-banner.webp', alt: 'A teacher and three pupils stand beside a large paper factor tree on the classroom wall' },
   explore: {
     img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages at a Khmer New Year party under their grandmother\'s stilt house' },
     setup: 'At a Khmer New Year party under their grandmother\'s stilt house in Battambang, Cousin Chenda says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
@@ -555,9 +555,9 @@ const t08 = {
   title: 'Make-Your-Own Operations',
   intro: '+, −, × and ÷ are not the only operations! Mathematicians invent new symbols with their own rules. Learn to read a new rule carefully and follow it exactly, even when it is backwards or nested.',
   skills: ['Following rules', 'Order of operations', 'Working backwards'],
-  img: { src: 'img/p5/t08-banner.webp', alt: 'Four pupils inventing their own symbols on a whiteboard' },
+  img: { src: 'img/p5/t08-banner.webp', alt: 'Four pupils invent their own symbols on a chalkboard' },
   explore: {
-    img: { src: 'img/p5/t08-explore.webp', alt: 'Children pressing buttons on a colourful code machine exhibit at the science museum' },
+    img: { src: 'img/p5/t08-explore.webp', alt: 'Children press buttons on a colourful code machine with two funnels on top' },
     setup: 'At the science museum, a "code machine" takes in two numbers a and b and follows a secret rule: <b>a ' + STAR + ' b = 2 × a − b + 5</b>.',
     steps: [
       { who: 'aisyah', text: 'Let me try 6 ' + STAR + ' 4. Put a = 6 and b = 4 into the rule: 2 × 6 − 4 + 5 = <b>13</b>.', art: () => machine(6, 4, '2a − b + 5', 13) },

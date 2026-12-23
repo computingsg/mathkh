@@ -164,7 +164,7 @@ const s3 = {
   skills: ['Giving and taking', 'Ages', 'Two unknowns'],
   img: { src: 'img/p5/s3-banner.webp', alt: 'A footbridge over the river in a city park with children walking across' },
   explore: {
-    img: { src: 'img/p5/s3-explore.webp', alt: 'Two groups of children waving to each other from opposite banks of a park river, with a footbridge behind' },
+    img: { src: 'img/p5/s3-explore.webp', alt: 'Two groups of children wave to each other from opposite banks of a small river, with a footbridge behind' },
     setup: 'Rithy\'s group and Chenda\'s group are on opposite banks. Rithy calls: "If one of you crosses the bridge to us, our groups will be <b>equal</b>!" Chenda replies: "If one of <i>you</i> crosses to us, we\'ll have <b>twice as many</b> as you!" How many are in each group?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Two unknowns again. Where do we start?' },

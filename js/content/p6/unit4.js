@@ -52,7 +52,7 @@ const t13 = {
   img: { src: 'img/p6/t13-banner.webp', alt: 'A teacher sets up a camera on a tripod while five pupils in school uniform line up in a row for a class photo in the school courtyard.' },
   explore: {
     setup: 'For the Reading Week display at the school library, Sophea must arrange <b>5 different books</b> on a shelf in a row. <b>2</b> of them are Khmer picture books, and the librarian wants those two <b>next to each other</b>.',
-    img: { src: 'img/p6/t13-explore.webp', alt: 'A girl arranges a row of picture books on a low shelf in the school library while her teacher watches; two of the books are tied together with a red ribbon.' },
+    img: { src: 'img/p6/t13-explore.webp', alt: 'A girl looks at a row of five books on a table in the school library while her teacher helps; two of the books are tied together with a red ribbon.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'First, with no rule at all: how many ways can 5 books stand in a row?' },
       { who: 'leo', mood: 'teach', text: 'Fill the places from left to right. The 1st place has <b>5</b> choices. Then 4 books are left for the 2nd place, 3 for the 3rd, 2 for the 4th and 1 for the last. Multiply: 5 × 4 × 3 × 2 × 1 = <b>120</b> ways.',
@@ -191,7 +191,7 @@ const L2 = {
   img: { src: 'img/p6/l2-banner.webp', alt: 'A family of eight shares a Chinese New Year reunion dinner at a round table with a hotpot in the middle, under red lanterns.' },
   explore: {
     setup: '<b>6</b> members of the Heng family sit at a round table for the reunion dinner. Two plans are the <b>same</b> if one is just the other turned round. How many different seating plans are there?',
-    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys help their grandmother to her seat at an empty round dining table with six chairs and a bowl of mandarin oranges, in a flat decorated with red lanterns.' },
+    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys help their grandmother to her seat at an empty round dining table with six chairs and a bowl of mandarin oranges, in a house decorated with red lanterns.' },
     art: () => roundTable(6, ['A', 'B', 'C', 'D', 'E', 'F']),
     steps: [
       { who: 'weiming', mood: 'think', text: 'In a row, 6 people can sit in 6 × 5 × 4 × 3 × 2 × 1 = 720 ways. Is it the same round a table?' },

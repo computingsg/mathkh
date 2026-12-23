@@ -143,7 +143,7 @@ const t21 = {
   title: 'Making Numbers with Cards',
   intro: 'To make every number from some digit cards, fill the places <b>in order</b>. Choose the <b>tens</b> digit first (it can\'t be 0!), then the ones digit from the cards that are left. Making a list in order means you never miss one or count one twice.',
   skills: ['Fill the biggest place first', 'Zero can\'t go first', 'List in order'],
-  img: { src: 'img/p1/t21-banner.webp', alt: 'Four children sit on a round rug, sorting coloured paper squares into piles.' },
+  img: { src: 'img/p1/t21-banner.webp', alt: 'Four children sit on a round woven mat, sorting coloured paper squares into piles.' },
   explore: {
     setup: 'Safiyah has three digit cards: <b>0</b>, <b>4</b> and <b>5</b>. How many different <b>3-digit</b> numbers can she make, using each card once?',
     img: { src: 'img/p1/t21-explore.webp', alt: 'Safiyah thinks hard over three blank cards on a table while Kan and Sophea lean in to watch.' },

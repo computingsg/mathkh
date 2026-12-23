@@ -40,7 +40,7 @@ const t15 = {
   title: 'Reading Journey Graphs',
   intro: 'A journey graph tells a whole story: when you set off, how fast you went, when you stopped and when you came home. Learn to read it like a pro!',
   skills: ['Line graphs', 'Speed from a graph', 'Two journeys'],
-  img: { src: 'img/p5/t15-banner.webp', alt: 'A red city bus pulls away from a stop on a tree-lined boulevard in Phnom Penh while pupils wave from the pavement.' },
+  img: { src: 'img/p5/t15-banner.webp', alt: 'A red city bus and a tuk-tuk on a tree-lined boulevard in Phnom Penh while two pupils wave.' },
   explore: {
     img: { src: 'img/p5/t15-explore.webp', alt: 'A boy cycling along a riverside path with his father jogging behind' },
     setup: 'Visal cycles along the Mekong riverside path in Kratie from home to the town library to return a book, then cycles home. The graph shows his <b>distance from home</b> during the trip.',
@@ -111,7 +111,7 @@ const t16 = {
   title: 'Catching Up',
   intro: 'Someone has a head start, but you are faster. When will you catch up? On a running track, how often will a fast runner lap a slower one? One simple idea solves them all.',
   skills: ['Head start', 'Difference in speed', 'Laps on a track'],
-  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle catching up with his sister as she walks to school beside a covered walkway' },
+  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle catches up with his sister as she walks to school along a village road' },
   explore: {
     img: { src: 'img/p5/t16-explore.webp', alt: 'A father running ahead of his son on a stadium track' },
     setup: 'Kan and his dad run on the <b>400 m</b> track at the stadium in Sen Monorom. They start together at the same spot, running the same way. Dad runs at <b>250 m/min</b> and Kan at <b>200 m/min</b>. When does Dad first lap Kan (catch him from behind)?',

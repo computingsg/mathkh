@@ -15,7 +15,7 @@ const t02 = {
   title: 'Fraction Shortcuts',
   intro: 'A long line of fractions can shrink to almost nothing once you spot the pattern. Regroup friendly pairs, take out a common factor, split fractions so they cancel like falling dominoes, or give a repeated sum a name.',
   skills: ['Regroup and factor out', 'Split and cancel', 'Name a repeated part'],
-  img: { src: 'img/p6/t02-banner.webp', alt: 'Three excited pupils watch a long curving line of colourful dominoes topple across a classroom floor' },
+  img: { src: 'img/p6/t02-banner.webp', alt: 'Three excited pupils watch a long curving line of colourful dominoes topple across the floor' },
   explore: {
     setup: 'It is Maths Week. Teacher Bopha pins a speed challenge on the class noticeboard: work out ' + F(1, '1 × 2') + ' + ' + F(1, '2 × 3') + ' + ' + F(1, '3 × 4') + ' + … + ' + F(1, '9 × 10') + ' without a calculator.',
     img: { src: 'img/p6/t02-explore.webp', alt: 'Dara, Safiyah, Kan and Sophea look up from their desks at a challenge sheet on the class noticeboard while Teacher Bopha, in a long dark-red skirt, points to it.' },
@@ -160,7 +160,7 @@ const t04 = {
   img: { src: 'img/p6/t04-banner.webp', alt: 'Three pupils try to open a treasure chest with a lock made of shape buttons, matching it against shape clue cards on the table' },
   explore: {
     setup: 'At the after-school Coding Club, Kiri writes two new rules on the whiteboard.<br><b>a ◆ b</b> = 2 × (the larger number) − (the smaller number)<br><b>a ● b</b> = 3 × a + 2 × b<br>Then he asks: <b>x</b> is a positive whole number and (5 ◆ x) ● 4 = 47. What is x?',
-    img: { src: 'img/p6/t04-explore.webp', alt: 'Dara points at a whiteboard of coloured diamonds, circles, stars and arrows while Safiyah, Kan and Sophea think, laptops open on their desks' },
+    img: { src: 'img/p6/t04-explore.webp', alt: 'Dara points at a chalkboard of diamonds, circles, stars and arrows while Safiyah, Kan and Sophea think, laptops open on the table' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'Let\'s just try x = 1, 2, 3, … until it works?' },
       { who: 'leo', mood: 'teach', text: 'That could take a while. Smarter: treat the whole bracket as one block. Call (5 ◆ x) = <b>A</b>. Then the puzzle is just A ● 4 = 47, which means 3 × A + 2 × 4 = 47.' },

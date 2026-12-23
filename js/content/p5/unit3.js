@@ -199,7 +199,7 @@ const t11 = {
   intro: 'How much paint does a stack of cubes need? Instead of counting every little square, look at it from the <b>front</b>, the <b>top</b> and the <b>side</b>!',
   skills: ['Surface area', 'Three views', 'Hidden faces'],
   explore: {
-    img: { src: 'img/p5/t11-explore.webp', alt: 'Pupils building towers from wooden cubes and painting the outside faces' },
+    img: { src: 'img/p5/t11-explore.webp', alt: 'Safiyah holds a paintbrush beside stairs built from wooden cubes while two classmates watch' },
     setup: 'For the school art corner, Safiyah glues <b>6 cubes</b> (each 1 cm) into a staircase standing on the table. She wants to paint <b>every outside face</b>, including the bottom. How many square centimetres must she paint?',
     steps: [
       { who: 'aisyah', mood: 'think', text: '6 cubes have 6 × 6 = 36 faces, but where cubes touch, the faces are hidden. Counting them one by one is confusing!', art: () => isoCubes(stair3, { label: 'Staircase of 6 cubes' }) },
@@ -267,7 +267,7 @@ const L1 = {
   title: 'Maths in Life: Packing with the Least Material',
   intro: 'Delivery riders, shops and families all wrap parcels. Stack the boxes the smart way and you save paper, tape and money, and help the environment too!',
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
-  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacking parcels on a motorbike trailer outside a shophouse with two children helping' },
+  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider with parcels stacked on a motorbike while two children help' },
   explore: {
     img: { src: 'img/p5/l1-explore.webp', alt: 'Piseth and his mother wrapping three stacked gift boxes in brown paper' },
     setup: 'Piseth is sending three identical gift boxes to his cousins in Battambang. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',

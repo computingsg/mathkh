@@ -91,10 +91,10 @@ const t11 = {
   title: 'Points, Lines, Faces and Solids',
   intro: 'A <b>point</b> is a tiny dot. When a point moves, it draws a <b>line</b>. When a line moves, it sweeps out a flat <b>face</b>. When a face moves, it makes a <b>solid</b>. A cube is a solid with 6 flat faces, 12 straight edges and 8 corners.',
   skills: ['Point, line, face, solid', 'Faces, edges and corners', 'Flat and curved faces'],
-  img: { src: 'img/p1/t11-banner.webp', alt: 'In the art room, one child draws wavy lines, one paints colour squares and two build a cardboard box.' },
+  img: { src: 'img/p1/t11-banner.webp', alt: 'Four children at an art table: one draws wavy lines and colour squares, and the others build a cardboard box.' },
   explore: {
     setup: 'Sophea touches her pencil on paper and makes a dot. Then she drags it to draw a line. Kan says, "If we keep moving things, we can build a whole solid!" What does he mean?',
-    img: { src: 'img/p1/t11-explore.webp', alt: 'Sophea draws shapes with a ruler while Kan holds up a small wooden cube and smiles.' },
+    img: { src: 'img/p1/t11-explore.webp', alt: 'Sophea lays a ruler on the table while Kan holds up a small wooden cube and smiles.' },
     art: () => pointToSolid(),
     steps: [
       { who: 'chloe', mood: 'think', text: 'A dot is a <b>point</b>. When I drag it, I get a <b>line</b>.' },
@@ -183,7 +183,7 @@ const t13 = {
   title: 'Counting Cubes',
   intro: 'To count the cubes in a stack, count <b>one tower at a time</b> or <b>one layer at a time</b>. Remember the cubes you <b>can\'t see</b>: a cube on top must be sitting on another cube underneath!',
   skills: ['Count tower by tower', 'Count layer by layer', 'Find the hidden cubes'],
-  img: { src: 'img/p1/t13-banner.webp', alt: 'Four children build with wooden cubes on a playmat: a tall tower, some steps and a pile of blocks.' },
+  img: { src: 'img/p1/t13-banner.webp', alt: 'Four children build with wooden cubes on a woven mat: a tall tower, some steps and a pile of blocks.' },
   explore: {
     setup: 'Kan builds stairs with cubes for his toy cars. When he finishes playing, he will pack every cube back into the box. How many cubes did he use? (No cubes are hidden behind.)',
     img: { src: 'img/p1/t13-explore.webp', alt: 'Kan builds a stepped wall of wooden blocks for his toy cars while Sophea watches with her chin in her hand.' },

@@ -73,7 +73,7 @@ const t15 = {
   img: { src: 'img/p6/t15-banner.webp', alt: 'Pupils in football kits do drills with cones and balls on the school field while their coach blows a whistle; a big round clock hangs on the school building behind them.' },
   explore: {
     setup: 'Kan\'s football training starts at <b>3 o\'clock</b>. Coach says, "We stop for a drink when the two hands of the clock <b>first overlap</b>." At exactly what time is the drink break?',
-    img: { src: 'img/p6/t15-explore.webp', alt: 'Kan and his football coach look up at the clock in the sports pavilion; the hour hand points to 3 and the minute hand points straight up.' },
+    img: { src: 'img/p6/t15-explore.webp', alt: 'Kan and his football coach look up at the clock beside the football field; the hour hand points to 3 and the minute hand points straight up.' },
     art: () => clock(3, 0, { shade: true, note: '90°' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'At 3 o\'clock the hands are 90° apart. The minute hand has to catch up 90°. But the hour hand keeps moving too!' },
@@ -209,7 +209,7 @@ const t17 = {
   title: 'Work Done Together, Think Separately',
   intro: 'Now the opposite trick. When someone joins partway through, split the "together" time back into <b>each person\'s own work</b>. Then add up how many days each person worked in total.',
   skills: ['Count each worker\'s days', 'Together → separately', 'What is left?'],
-  img: { src: 'img/p6/t17-banner.webp', alt: 'Pupils in school uniform water vegetables, plant seedlings and paint a long garden fence green in the school eco garden.' },
+  img: { src: 'img/p6/t17-banner.webp', alt: 'Pupils in school uniform water plants and plant seedlings in the school eco garden, beside a fence that is partly painted green.' },
   explore: {
     setup: 'For the school\'s Green Week, Kan paints a long fence alone for <b>4 days</b>. Then Sophea joins him, and together they finish in <b>6 more days</b>. Sophea alone would need <b>12 days</b> for the whole fence. How long would Kan need alone?',
     img: { src: 'img/p6/t17-explore.webp', alt: 'Kan and Sophea paint a wooden school garden fence green side by side; part of the fence is already green and the rest is bare wood.' },
