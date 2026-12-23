@@ -152,7 +152,7 @@ const t09 = {
   title: 'Planning Time Wisely',
   intro: 'Why stand around waiting? Smart planners do jobs at the same time, keep the pan full and let the quickest person go first. Let\'s save some minutes!',
   skills: ['Timelines', 'Overlapping jobs', 'Best order'],
-  img: { src: 'img/p4/t09-banner.webp', alt: 'A kitchen in a flat in the morning with a kettle, a toaster, a jar of jam and mugs of Milo' },
+  img: { src: 'img/p4/t09-banner.webp', alt: 'The open kitchen of a stilt house in the morning with a kettle, toasted bread, a jar of jam and mugs of Milo' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
     <rect x="0" y="0" width="360" height="60" rx="20" fill="#ffe1b0"/>
     ${clock(44, 32, 22, 20)}
