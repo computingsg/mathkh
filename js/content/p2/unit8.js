@@ -63,10 +63,10 @@ const t20 = {
   title: 'Queue Problems',
   intro: 'In a queue, being <b>5th from the front</b> means 4 people are in front of you. To count everyone, add the people in front, the people behind, and <b>yourself</b>. Drawing the queue stops you from counting someone twice or not at all.',
   skills: ['Draw the queue', 'Count yourself once', 'From the front and from the back'],
-  img: { src: 'img/p2/t20-banner.webp', alt: 'Pupils queue with trays at a school canteen stall while a smiling stall assistant serves rice, noodles and fruit; classmates eat at round tables behind.' },
+  img: { src: 'img/p2/t20-banner.webp', alt: 'Pupils queue at a wooden food stall in the school yard while a smiling stall owner in a krama serves rice, noodles and fruit; classmates eat at a long table behind.' },
   explore: {
-    setup: 'Pupils queue at the school canteen and wait their turn. Sophea is <b>6th from the front</b> and <b>4th from the back</b>. How many pupils are in the queue?',
-    img: { src: 'img/p2/t20-explore.webp', alt: 'In the school canteen Sophea turns and waves while holding a tray, with classmates in the queue in front of her at the food counter and others behind her.' },
+    setup: 'Pupils queue at the food stall in the school yard and wait their turn. Sophea is <b>6th from the front</b> and <b>4th from the back</b>. How many pupils are in the queue?',
+    img: { src: 'img/p2/t20-explore.webp', alt: 'In the school yard Sophea turns and waves while holding a bowl, with five classmates in the queue between her and the food stall and three behind her.' },
     art: () => queue(9, { hl: [6], label: 'A queue of 9 pupils; the 6th from the front, who is also 4th from the back, is highlighted' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '6 + 4 = 10 pupils?' },
@@ -162,7 +162,7 @@ const t22 = {
   title: 'Difference and Times',
   intro: 'If one amount is a few times another and you know the <b>difference</b>, draw units again. Bigger − smaller is a number of units: for "3 times", the difference is <b>3 − 1 = 2 units</b>. Find 1 unit: <b>difference ÷ (times − 1)</b>.',
   skills: ['Draw units', 'Difference in units', 'Difference ÷ units = 1 unit'],
-  img: { src: 'img/p2/t22-banner.webp', alt: 'In the reading corner, four pupils sit on beanbags comparing stacks of storybooks of different heights.' },
+  img: { src: 'img/p2/t22-banner.webp', alt: 'In the reading corner, four pupils sit on a woven mat comparing stacks of storybooks of different heights.' },
   explore: {
     setup: 'Sophea has <b>4 times</b> as many storybooks as Dara. She has <b>9 more</b> than he does. How many storybooks does each of them have?',
     img: { src: 'img/p2/t22-explore.webp', alt: 'Sophea raises her hand beside a tall stack of twelve storybooks while Dara laughs next to his small stack of three.' },

@@ -164,7 +164,7 @@ const t14 = {
   title: 'Fill in the Signs',
   intro: 'In these puzzles, the numbers are given but the <b>signs</b> are missing. Decide where to put <b>+</b>, <b>−</b>, <b>×</b> or <b>÷</b> to make the answer right. Look at the size of the answer first: a big answer may need ×, a small one may need −.',
   skills: ['Look at the size of the answer', 'Try and adjust', 'Use the odd/even rule'],
-  img: { src: 'img/p2/t14-banner.webp', alt: 'Four pupils sit cross-legged on a round rug playing a card game, with blank cards laid out between them.' },
+  img: { src: 'img/p2/t14-banner.webp', alt: 'Four pupils sit on a round woven mat playing a card game, with blank cards laid out between them.' },
   explore: {
     setup: 'Kan writes <b>1 2 3 4 5</b> on the whiteboard and asks: "Put + or − between the numbers to make <b>5</b>." How can it be done?',
     img: { src: 'img/p2/t14-explore.webp', alt: 'Kan stands at the whiteboard holding a marker and grins as Dara, Safiyah and Sophea think hard at their table.' },
@@ -222,7 +222,7 @@ const t15 = {
   img: { src: 'img/p2/t15-banner.webp', alt: 'Dara and Sophea climb the school stairs beside a wall mural of repeating half-circles, triangles and lotus flowers; Dara points at the pattern.' },
   explore: {
     setup: 'Sophea sees these numbers on the steps of a staircase mural at her school in Siem Reap: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
-    img: { src: 'img/p2/t15-explore.webp', alt: 'Sophea stands by the school stairs in Siem Reap, finger on her chin, studying a wall mural of painted steps, arches, lotus buds and spotted balls.' },
+    img: { src: 'img/p2/t15-explore.webp', alt: 'Sophea stands in the school yard in Siem Reap, finger on her chin, studying a wall mural of painted steps, arches, lotus buds and spotted balls.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },
       { who: 'leo', mood: 'teach', text: 'So the rule is <b>add 3</b>. 14 + 3 = <b>17</b>.' },
@@ -266,7 +266,7 @@ const t16 = {
   title: 'Shapes That Stand for Numbers',
   intro: 'Sometimes shapes hide numbers. The <b>same shape</b> is always the <b>same number</b>. Find the easiest shape first, then <b>put its value in</b> (substitute) to find the others. Sometimes a whole group of shapes can be swapped at once.',
   skills: ['Start with the easiest line', 'Substitute the value', 'Swap a whole group'],
-  img: { src: 'img/p2/t16-banner.webp', alt: 'Two children lie on a rug colouring a big activity book of stars, hearts, triangles and circles, with crayons spread beside them.' },
+  img: { src: 'img/p2/t16-banner.webp', alt: 'Two children lie on a woven mat colouring a big activity book of stars, hearts, triangles and circles, with coloured pencils spread beside them.' },
   explore: {
     setup: 'Dara finds this puzzle in a magazine. What number is each shape?',
     art: () => shapeSum([[[S('star'), S('star'), S('star'), S('star'), S('star')], 25], [[S('star'), S('tri', '×')], 15], [[S('star'), S('ci'), S('tri')], 15]], { label: 'Five stars add up to 25. A star times a triangle is 15. A star plus a circle plus a triangle is 15.' }),
