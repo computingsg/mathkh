@@ -186,7 +186,7 @@ const t13 = {
   img: { src: 'img/p1/t13-banner.webp', alt: 'Four children build with wooden cubes on a woven mat: a tall tower, some steps and a pile of blocks.' },
   explore: {
     setup: 'Kan builds stairs with cubes for his toy cars. When he finishes playing, he will pack every cube back into the box. How many cubes did he use? (No cubes are hidden behind.)',
-    img: { src: 'img/p1/t13-explore.webp', alt: 'Kan builds a stepped wall of wooden blocks for his toy cars while Sophea watches with her chin in her hand.' },
+    img: { src: 'img/p1/t13-explore.webp', alt: 'Kan has built stairs of wooden blocks for his toy cars while Sophea watches with her chin in her hand.' },
     art: () => isoCubes(wall([3, 2, 1]), { label: 'A staircase of cubes in one row: towers 3, 2 and 1 high', maxw: 200 }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I can see lots of faces. Do I count the faces?' },
@@ -372,7 +372,7 @@ const L3 = {
   img: { src: 'img/p1/l3-banner.webp', alt: 'A steel truss bridge criss-crossed with triangles spans the Mekong at Kampong Cham, with fishing boats and a riverside bench.' },
   explore: {
     setup: 'Dara and Safiyah build frames with ice-cream sticks and split pins. Dara\'s square frame wobbles and leans over. Safiyah\'s triangle frame stays firm. How can Dara fix his square?',
-    img: { src: 'img/p1/l3-explore.webp', alt: 'Dara frowns at his wobbly square frame of ice-cream sticks while Safiyah smiles and holds up a firm triangle frame.' },
+    img: { src: 'img/p1/l3-explore.webp', alt: 'Dara frowns at his wobbly square frame of ice-cream sticks, which leans over. Safiyah smiles beside her firm triangle frame.' },
     art: () => frames(),
     steps: [
       { who: 'weiming', mood: 'think', text: 'My square keeps squashing into a slanted shape. The sticks didn\'t change, so why does it move?' },

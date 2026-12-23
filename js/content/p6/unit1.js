@@ -31,7 +31,7 @@ const t01 = {
   art: () => numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18 °C', color: '#4aa8ff' }, { v: 0, label: '0', color: '#ffc94a', below: true }, { v: 4, label: '4 °C', color: '#3dbb6b' }], label: 'A number line from −20 to 8: −18 °C (the freezer) far to the left of 0, and 4 °C (the chiller) just to the right of 0' }),
   explore: {
     setup: 'Safiyah and Sophea are helping Sophea\'s mum at a minimart in Siem Reap. The chiller for milk and tofu shows <b>4 °C</b>. The ice-cream freezer shows <b>−18 °C</b> (we say "negative eighteen" or "minus eighteen").',
-    img: { src: 'img/p6/t01-explore.webp', alt: 'Sophea points at a frosty ice-cream freezer while Safiyah and Sophea\'s mum, pushing a trolley, stand beside the milk chiller in a supermarket aisle' },
+    img: { src: 'img/p6/t01-explore.webp', alt: 'Sophea points at a frosty ice-cream freezer while Safiyah and Sophea\'s mum, holding a basket, stand beside the milk chiller in a minimart' },
     steps: [
       { who: 'chloe', mood: 'think', text: '18 is bigger than 4, so is −18 bigger than 4?' },
       { who: 'leo', mood: 'think', text: 'Which one is <b>colder</b>? The freezer! So −18 °C is the <b>lower</b> temperature. On a number line, numbers get bigger as you go <b>right</b>. Numbers below zero sit to the <b>left</b> of 0.',

@@ -52,7 +52,7 @@ const t20 = {
   img: { src: 'img/p6/t20-banner.webp', alt: 'Pupils browse tables of storybooks and stationery at a school book fair in the hall, with a parent volunteer at the cashier table.' },
   explore: {
     setup: 'At the school book fair, Safiyah spends ' + F(2, 5) + ' of her money on storybooks. Then she spends ' + F(1, 3) + ' of the <b>remaining</b> money on stationery. She has <b>$24</b> left. How much money did she have at first?',
-    img: { src: 'img/p6/t20-explore.webp', alt: 'Safiyah, in a white headscarf, holds some storybooks and takes money from her small purse as she looks at a tray of pens and notebooks.' },
+    img: { src: 'img/p6/t20-explore.webp', alt: 'Safiyah, in a white headscarf, holds some storybooks at the school book fair, beside a tray of pens and a pile of notebooks.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Working backwards gets messy. Is there a straighter way?' },
       { who: 'leo', mood: 'teach', text: 'Let her money at first be <b>$x</b>. Storybooks: ' + F(2, 5) + 'x. Remaining: ' + F(3, 5) + 'x. Stationery: ' + F(1, 3) + ' × ' + F(3, 5) + 'x = ' + F(1, 5) + 'x.',

@@ -6,7 +6,7 @@
  "p6t20|skills.2": "បម្រែបម្រួលភាគរយ",
  "p6t20|img.alt": "សិស្សមើលតុដាក់សៀវភៅរឿង និងសម្ភារៈសិក្សា នៅពិព័រណ៍សៀវភៅរបស់សាលាក្នុងសាល ដោយមានមាតាបិតាស្ម័គ្រចិត្តម្នាក់នៅតុគិតលុយ។",
  "p6t20|explore.setup": "នៅពិព័រណ៍សៀវភៅរបស់សាលា សាហ្វីយ៉ាចំណាយ <span class=\"frac\"><span>2</span><span>5</span></span> នៃលុយរបស់នាងទិញសៀវភៅរឿង។ បន្ទាប់មក នាងចំណាយ <span class=\"frac\"><span>1</span><span>3</span></span> នៃលុយ<b>ដែលនៅសល់</b>ទិញសម្ភារៈសិក្សា។ នាងនៅសល់ <b>$24</b>។ តើដំបូងនាងមានលុយប៉ុន្មាន?",
- "p6t20|explore.img.alt": "សាហ្វីយ៉ា ពាក់ក្រមាពណ៌ស កាន់សៀវភៅរឿងខ្លះ ហើយយកលុយចេញពីកាបូបតូចរបស់នាង ខណៈនាងមើលថាសដាក់ប៊ិច និងសៀវភៅសរសេរ។",
+ "p6t20|explore.img.alt": "សាហ្វីយ៉ា ពាក់ក្រមាពណ៌ស កាន់សៀវភៅរឿងខ្លះនៅពិព័រណ៍សៀវភៅសាលា ក្បែរថាសដាក់ប៊ិច និងគំនរសៀវភៅសរសេរ។",
  "p6t20|explore.steps.0.text": "ការគណនាថយក្រោយកាន់តែរញ៉េរញ៉ៃ។ តើមានវិធីត្រង់ជាងនេះទេ?",
  "p6t20|explore.steps.1.text": "ឧបមាថាលុយរបស់នាងដំបូងគឺ <b>$x</b>។ សៀវភៅរឿង៖ <span class=\"frac\"><span>2</span><span>5</span></span>x។ នៅសល់៖ <span class=\"frac\"><span>3</span><span>5</span></span>x។ សម្ភារៈសិក្សា៖ <span class=\"frac\"><span>1</span><span>3</span></span> × <span class=\"frac\"><span>3</span><span>5</span></span>x = <span class=\"frac\"><span>1</span><span>5</span></span>x។",
  "p6t20|explore.steps.2.text": "លុយនៅសល់ = x − <span class=\"frac\"><span>2</span><span>5</span></span>x − <span class=\"frac\"><span>1</span><span>5</span></span>x = <span class=\"frac\"><span>2</span><span>5</span></span>x។ រឿងនិយាយថានោះគឺ $24 ដូច្នេះ <span class=\"frac\"><span>2</span><span>5</span></span>x = 24។",

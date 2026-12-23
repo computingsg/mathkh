@@ -289,7 +289,7 @@ const L2 = {
   skills: ['Logical reasoning', 'Splitting into three', 'Fewest steps'],
   img: { src: 'img/p5/l2-banner.webp', alt: 'A shopkeeper and two children checking packets of rice with a two-pan balance' },
   explore: {
-    img: { src: 'img/p5/l2-explore.webp', alt: 'A girl weighing gold-coloured tokens on a two-pan balance while a classmate takes notes' },
+    img: { src: 'img/p5/l2-explore.webp', alt: 'A girl looks at an empty two-pan balance beside nine small rice packets while a classmate takes notes' },
     setup: 'Uncle Meng at the small grocery shop has <b>9</b> identical-looking packets of rice. One was not filled properly and is <b>lighter</b>. Using a two-pan balance (no weights), what is the fewest number of weighings that is <b>sure</b> to find it?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Put 4 on each side? If one side goes up, the light packet is among those 4… then I need more weighings. Hmm.' },

@@ -269,7 +269,7 @@ const L1 = {
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
   img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider with parcels stacked on a motorbike while two children help' },
   explore: {
-    img: { src: 'img/p5/l1-explore.webp', alt: 'Piseth and his mother wrapping three stacked gift boxes in brown paper' },
+    img: { src: 'img/p5/l1-explore.webp', alt: 'Piseth and his mother at a table with three identical gift boxes and a sheet of brown paper' },
     setup: 'Piseth is sending three identical gift boxes to his cousins in Battambang. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',
     steps: [
       { who: 'arjun', text: 'There are three ways to stack them: on the 8 × 5 faces, on the 8 × 2 faces, or on the 5 × 2 faces.', art: () => `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:end">${box(8, 5, 6, { s: 9, label: '8 by 5 by 6 block', maxw: 200 })}${box(8, 15, 2, { s: 9, label: '8 by 15 by 2 block', maxw: 230 })}${box(24, 5, 2, { s: 7, label: '24 by 5 by 2 block', maxw: 260 })}</div>` },

@@ -13,7 +13,7 @@ const t22 = {
   img: { src: 'img/p1/t22-banner.webp', alt: 'An uncle at an ice-cream cart under a big umbrella serves a family in the park.' },
   explore: {
     setup: 'At the ice-cream cart, Sophea waits patiently for her turn. She is <b>4th from the front</b> and <b>3rd from the back</b> of the queue. How many people are in the queue?',
-    img: { src: 'img/p1/t22-explore.webp', alt: 'Six children queue at an ice-cream cart in the shade of the trees. The uncle cuts a block of ice cream.' },
+    img: { src: 'img/p1/t22-explore.webp', alt: 'Children queue at an ice-cream cart in the shade of the trees, and a tree trunk hides part of the queue. The uncle cuts a block of ice cream.' },
     art: () => queue(6, { hl: [4], label: 'A queue of 6 people; the 4th from the front, Sophea, is in red' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '4 + 3 = 7 people?' },
@@ -62,7 +62,7 @@ const t23 = {
   img: { src: 'img/p1/t23-banner.webp', alt: 'A girl shares sweets from a jar with a younger boy on the wooden floor of a stilt house.' },
   explore: {
     setup: 'Kan has <b>12</b> sweets. His sister has <b>6</b> sweets. How many sweets should Kan give her so that they have the <b>same</b>?',
-    img: { src: 'img/p1/t23-explore.webp', alt: 'Kan sits on the floor sharing sweets with his little sister, with a tin of sweets between them.' },
+    img: { src: 'img/p1/t23-explore.webp', alt: 'Kan and his little sister sit on a woven mat with their sweets laid out in rows and an empty tin between them.' },
     art: () => bars([{ name: 'Sister', segs: [U(6, '#4aa8ff', '6')] }, { name: 'Kan', segs: [U(6, '#4aa8ff', '6'), U(3, '#ff6b5b', '3'), U(3, '#ffd27a', '3')] }], { u: 20, braces: [{ row: 1, from: 6, to: 12, text: '6 more' }], label: 'Bar model: sister 6; Kan 12, with his extra 6 split into 3 and 3' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I have 6 more than her. Do I give her all 6?' },

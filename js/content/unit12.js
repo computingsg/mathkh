@@ -291,7 +291,7 @@ const t26 = {
   title: 'The Pigeonhole Principle',
   intro: 'Four pigeons, three holes: someone has to share! This simple idea lets you be <b>100% sure</b> of things without checking. The trick is to imagine the <b>unluckiest</b> case.',
   skills: ['Worst-case thinking', 'Division with remainder', 'Finding the boxes'],
-  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons resting on the riverside railing at Sisowath Quay in Phnom Penh' },
+  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons resting on a riverside railing, with boats on the water behind' },
   art: bannerArt,
   explore: {
     setup: 'On the riverside promenade in Phnom Penh, Kan and Safiyah stop to watch the pigeons. Stone posts split the railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
