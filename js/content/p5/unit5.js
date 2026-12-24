@@ -3,6 +3,8 @@
 import { T, INK, svg } from './draw.js';
 import { dataTable } from '../../datatable.js';
 
+// Points where the line starts, bends or ends. A marked point on a straight part is left out of the table: it may be the answer.
+const corners = pts => pts.filter(([t, d], i) => { const [p, n] = [pts[i - 1], pts[i + 1]]; if (!p || !n) return true; const a = (d - p[1]) / (t - p[0]), b = (n[1] - d) / (n[0] - t); return Math.abs(a - b) > 0.01 * Math.max(Math.abs(a), Math.abs(b)); });
 // Line graph: series = [{ pts: [[t, d], ...], color, label }], axes in units
 export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', ylab = 'Distance (m)', w = 360, h = 240, marks = [], label = 'Journey graph' } = {}) {
   const L = 58, B = 40, R = 16, Tp = 18, W = w, H = h;
@@ -18,7 +20,7 @@ export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', y
   });
   marks.forEach(([t, d, txt]) => { g += `<circle cx="${X(t)}" cy="${Y(d)}" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/>` + (txt ? T(X(t) + 8, Y(d) - 8, txt, { size: 11, anchor: 'start' }) : ''); });
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${W + 20}px"`)
-    + dataTable([series.length > 1 ? 'Line' : 'Point', xlab, ylab], series.flatMap(s => s.pts.map(([t, d], i) => [series.length > 1 ? s.label : i + 1, +t.toFixed(1), d])), 'Each row is a place where a line starts, bends or ends.');
+    + dataTable([series.length > 1 ? 'Line' : 'Point', xlab, ylab], series.flatMap(s => corners(s.pts).map(([t, d], i) => [series.length > 1 ? s.label : i + 1, +t.toFixed(1), d])), 'Each row is a place where a line starts, bends or ends.');
 }
 // Circular track picture with two runners
 function track(a, b, la, lb) {
