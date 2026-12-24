@@ -3,7 +3,7 @@
 //   { title, intro, slider: { min, max, step, value, label, unit }, view: x => ({ svg, readout, note }) }
 // view() returns HTML strings; `note` (optional) is a short message shown when x hits something worth noticing.
 // The drawing helpers below (lineGraph, track, fillBar) keep every explorer in the site's flat style.
-import { t } from './i18n.js?v=20261224b';
+import { t } from './i18n.js?v=20261224c';
 const INK = '#23304a';
 const F = 'font-family="Nunito, sans-serif" font-weight="800"';
 const txt = (x, y, s, { size = 14, fill = INK, anchor = 'middle' } = {}) =>

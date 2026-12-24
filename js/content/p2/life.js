@@ -1,6 +1,6 @@
 // Grade 2 "Maths in Life": games played at Khmer New Year.
 import { svg, T, INK } from './draw.js';
-import { isKm } from '../../i18n.js?v=20261224b';
+import { isKm } from '../../i18n.js?v=20261224c';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);

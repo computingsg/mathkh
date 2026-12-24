@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // English and Khmer names are both understood in both languages, and so are Khmer digits.
 import { khDigits } from './format.js';
-import { t } from './i18n.js?v=20261224b';
+import { t } from './i18n.js?v=20261224c';
 const sq = w => [w + 'ការ៉េ', w + 'ការេ'];
 export const UNITS = {
   $: ['$', 'us$', 'usd', 'dollar', 'dollars', 'ដុល្លារ'], cents: ['¢', 'cent', 'cents', 'សេន'], riel: ['riel', 'riels', 'khr', '៛', 'រៀល'], '%': ['%', 'percent', 'per cent', 'ភាគរយ'],

@@ -1,6 +1,6 @@
 // Grade 4 "Maths in Life": the dot that means zero on an old Khmer stone.
 import { svg, T, INK } from './p5/draw.js';
-import { isKm } from '../i18n.js?v=20261224b';
+import { isKm } from '../i18n.js?v=20261224c';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);

@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever engine.js, store.js or i18n.js changes.
-import { renderQuestion } from './engine.js?v=20261224b';
-import { sectionNav, clearSectionNav } from './lesson.js';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
-import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
+import { renderQuestion } from './engine.js?v=20261224c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224c';
+import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224c';
 import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 
@@ -28,7 +28,7 @@ const LEVELS = {
   p6: { key: 'p6', label: tr('Grade 6'), home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
 };
 await translateCatalogs(Object.values(LEVELS)); // Khmer titles and blurbs, before anything copies them
-if (isKm) (await import('./labels.js?v=20261224b')).startLabels(); // Khmer words inside the drawings
+if (isKm) (await import('./labels.js?v=20261224c')).startLabels(); // Khmer words inside the drawings
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 
@@ -318,6 +318,7 @@ function renderTopic(id) {
   sectionNav(main, [
     { label: tr('Example'), el: main.querySelector('#explore') },
     { label: tr('Key idea'), el: main.querySelector('#keys') },
+    { el: main.querySelector('#practice') },
   ], el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status));
 }
 

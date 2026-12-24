@@ -1,10 +1,10 @@
 import { fmt } from './format.js';
 import { showDigits } from './digits.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224b';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224b';
-import { boxContext, showUnit } from './units.js?v=20261224b';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224c';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224c';
+import { boxContext, showUnit } from './units.js?v=20261224c';
 import { leoFace } from './art.js';
-import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224b';
+import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224c';
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const LETTERS = 'ABCDEF';

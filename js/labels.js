@@ -1,7 +1,7 @@
 // Khmer labels inside the drawings and tables. The art functions draw their labels in English; when the site is in
 // Khmer, app.js calls startLabels() and each label is replaced as it appears, using js/i18n/labels.js.
 // A label that comes out wider than the English one is made a little smaller, so that it still fits its place.
-import { LABELS, labelKey } from './i18n/labels.js?v=20261224b';
+import { LABELS, labelKey } from './i18n/labels.js?v=20261224c';
 
 const FONT = "'Kantumruy Pro','Noto Sans Khmer','Nunito',sans-serif";
 const PLACES = '.art,.art-inline,.q-art,svg';
