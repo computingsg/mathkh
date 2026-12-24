@@ -274,6 +274,7 @@ main:focus,main:focus-visible{outline:none}
   .topbar{padding:15px 10px 0}.brand-text{font-size:18px}.brand-logo{width:38px;height:38px}
   .topnav a{padding:6px 8px;font-size:13px}
   .q{padding:14px}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .opt{padding:12px 8px;gap:7px;font-size:16px}
   .cmp-row{font-size:18px;gap:6px}.cmp-btn{width:40px;height:40px;font-size:20px}
   .blank{width:4.4em}
 }

@@ -147,6 +147,8 @@ want['p3L7/b'] = [2]  # 1 white out of 8: possible, but under half
 want['p3L7/c'] = [max(range(3), key=lambda i: F(['rrrwww', 'rrrrrw', 'rrwwww'][i].count('r'), 6))]
 rain = [F(1, 31), F(14, 31), F(22, 30), F(3, 31)]
 want['p3L7/d'] = [rain.index(max(rain))]
+records = [F(4, 5), F(5, 10)]
+want['p3L7/j'] = [records.index(max(records)) if records[0] != records[1] else 2]
 want['p3L7/e'] = [sum(1 for n in range(1, 7) if n > 4), sum(1 for n in range(1, 7) if n <= 4)]
 want['p3L7/f'] = [next(k for k in range(20) if 4 + k == 9)]
 want['p3L7/g'] = [2]

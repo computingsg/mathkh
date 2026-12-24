@@ -203,7 +203,14 @@ function chanceLine() {
   words.forEach(([w, c], i) => { g += `<circle cx="${44 + i * 98}" cy="34" r="13" fill="${c}" stroke="${INK}" stroke-width="2.5"/>` + T(44 + i * 98, 70, w, { size: 14 }); });
   return svg('0 10 480 72', g, 'A line from impossible, through unlikely, equal chance and likely, to certain', 'style="max-width:480px"');
 }
-const rainTable = () => table(['Month', 'January', 'May', 'September', 'December'], [['Days with rain', '1', '14', '22', '3']], ' tight');
+// One small calendar per month, side by side in pairs. The rainy days (blue) are spread evenly through the month.
+const RAIN = [['January', 1, 31], ['May', 14, 31], ['September', 22, 30], ['December', 3, 31]];
+const rainDays = (x, y, wet, days, perRow = 7) => Array.from({ length: days }, (_, d) => `<rect x="${x + (d % perRow) * 18}" y="${y + Math.floor(d / perRow) * 18}" width="16" height="16" rx="3" fill="${Math.floor((d + 1) * wet / days) > Math.floor(d * wet / days) ? COL.b : COL.w}" stroke="${INK}" stroke-width="1.5"/>`).join('');
+const rainCalendars = () => svg('0 0 320 306', RAIN.map(([m, wet, days], i) => {
+  const x = 18 + (i % 2) * 158, y = 28 + Math.floor(i / 2) * 154;
+  return T(x + 62, y - 10, m, { size: 16 }) + rainDays(x, y, wet, days) + T(x + 62, y + 108, `${wet} of ${days} days`, { size: 16 });
+}).join(''), `Four calendars with the rainy days coloured blue. ${RAIN.map(([m, wet, days]) => `${m}: ${wet} of ${days} days`).join('. ')}`, 'style="max-width:380px"');
+const twoRecords = () => svg('0 0 300 126', [['Village A', 4, 5], ['Village B', 5, 10]].map(([v, wet, days], i) => T(52, 34 + i * 60, v, { size: 16 }) + rainDays(108, 20 + i * 60, wet, days, 10)).join(''), 'Two rows of days with the rainy days coloured blue. Village A: 4 of 5 days. Village B: 5 of 10 days', 'style="max-width:380px"');
 
 const L7 = {
   id: 'p3L7',
@@ -226,7 +233,7 @@ const L7 = {
   keys: [
     { title: 'Certain and impossible', text: '<b>Certain</b>: it must happen. <b>Impossible</b>: it cannot happen.' },
     { title: 'Likely and unlikely', text: '<b>Likely</b>: it happens more often than not. <b>Unlikely</b>: it can happen, but not often.' },
-    { title: 'Count to compare', text: 'More red than white in the bag? Then red is more likely.' },
+    { title: 'Count to compare', text: 'More red than white in one bag? Then red is more likely. Comparing two bags? Count <b>all</b> the marbles in each bag too.' },
     { title: 'No memory', text: 'If you put the marble back, the next turn is just like the first. The bag does not remember.' },
   ],
   practice: [
@@ -244,11 +251,16 @@ const L7 = {
       options: ['Bag A', 'Bag B', 'Bag C'], answer: 1,
       hint: 'Count the red marbles in each bag.',
       solution: ['All the bags have 6 marbles. Bag A has 3 red, bag B has 5 red and bag C has 2 red.', '<b>Bag B</b> gives the best chance of red.'] },
-    { id: 'd', level: 2, type: 'mcq', prompt: 'A pupil counted the rainy days in four months. (The numbers are a made-up example.) On a day in which month is rain <b>most likely</b>?',
-      art: rainTable(),
+    { id: 'd', level: 2, type: 'mcq', prompt: 'A pupil coloured the <b>rainy days</b> blue in four months. (The numbers are a made-up example.) We pick one day from each month without looking. Which month gives the <b>best chance</b> of picking a rainy day?',
+      art: rainCalendars(),
       options: ['January', 'May', 'September', 'December'], answer: 2,
-      hint: 'Which month has the most days with rain?',
-      solution: ['September has 22 rainy days out of 30, more than any other month in the table. Rain is most likely in <b>September</b>.'] },
+      hint: 'Look at the rainy days and at all the days in the month. Which month is the most blue?',
+      solution: ['Rainy days out of all the days: January 1 of 31, May 14 of 31, September 22 of 30, December 3 of 31.', 'In September more than half of the days are rainy. In the other months less than half are rainy. <b>September</b> gives the best chance.'] },
+    { id: 'j', level: 2, type: 'mcq', think: 'explain', prompt: 'Village A wrote down the weather for <b>5</b> days, and <b>4</b> of them had rain. Village B wrote it down for <b>10</b> days, and <b>5</b> of them had rain. We pick one day from each record without looking. Which record gives the better chance of a rainy day?',
+      art: twoRecords(),
+      options: ['Village A', 'Village B', 'The chances are equal.'], answer: 0,
+      hint: 'Do not only count the blue squares. Is half of each row blue, or more than half?',
+      solution: ['Village A: 4 of 5 days had rain. That is more than half. Only 1 day was dry.', 'Village B: 5 of 10 days had rain. That is exactly half.', 'Village B has more rainy days, but <b>Village A</b> gives the better chance.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A dice has the numbers 1 to 6. How many of the 6 numbers are <b>more than 4</b>? How many are <b>4 or less</b>?',
       template: 'More than 4: {0} &nbsp;&nbsp; 4 or less: {1}', blanks: [{ answer: 2, label: 'More than 4' }, { answer: 4, label: '4 or less' }],
       hint: 'Write the six numbers and draw a ring around those more than 4.',
@@ -257,7 +269,7 @@ const L7 = {
       template: '{0} yellow marbles', blanks: [{ answer: 5 }],
       hint: 'Equal chance means the same number of each colour.',
       solution: ['9 − 4 = <b>5</b>. Now there are 9 blue and 9 yellow marbles.'] },
-    { id: 'g', level: 2, type: 'mcq', think: 'explain', prompt: 'A bag has 5 red and 5 blue marbles. Dara takes one, looks at it and <b>puts it back</b>. He gets red three times in a row. What about his next turn?',
+    { id: 'g', level: 2, type: 'mcq', think: 'explain', prompt: 'A bag has 5 red and 5 blue marbles. Dara mixes them well, takes one without looking and <b>puts it back</b>. He gets red three times in a row. What about his next turn?',
       art: oneBag('rrrrrbbbbb', 'A bag with 5 red marbles and 5 blue marbles'),
       options: ['It must be blue now.', 'It will be red again, because he is lucky.', 'Red and blue still have an equal chance.', 'Red is impossible now.'], answer: 2,
       hint: 'What is in the bag before his next turn?',
@@ -272,7 +284,7 @@ const L7 = {
       hint: 'Think of the unluckiest case. Which marbles come out first?',
       solution: ['In the unluckiest case, the first 3 marbles are all white.', 'Then only red marbles are left, so the 4th must be red. You must take <b>4</b> marbles.'] },
   ],
-  adult: '<b>Syllabus link:</b> the language of chance (certain, likely, unlikely, impossible) is MoEYS Grade 3 content. The last question looks ahead to "Think About the Worst Case" in Grade 5.<br><b>About the rain:</b> Cambodia\'s rainy season runs from about May to October, and September and October are usually the wettest months. The rainy-day numbers in question d are made up.<br><b>Common mistakes:</b> thinking that "unlikely" means "impossible"; thinking that after three reds a blue is "due".<br><b>Tip:</b> put coloured bottle caps in a krama. Guess before each turn, put the cap back, and keep a tally of 20 turns.',
+  adult: '<b>Syllabus link:</b> the language of chance (certain, likely, unlikely, impossible) is MoEYS Grade 3 content. The last question looks ahead to "Think About the Worst Case" in Grade 5.<br><b>About the rain:</b> Cambodia\'s rainy season runs from about May to October, and September and October are usually the wettest months. The rainy-day numbers in questions 4 and 5 are made up.<br><b>Common mistakes:</b> choosing the biggest count without looking at the total (question 5); thinking that "unlikely" means "impossible"; thinking that after three reds a blue is "due".<br><b>Tip:</b> put coloured bottle caps in a krama. Mix the caps well and draw without looking. Guess before each turn, put the cap back, and keep a tally of 20 turns. Then play again <b>without</b> putting the caps back, as in the last question. What changes?',
 };
 
 export default { p3L5: L5, p3L6: L6, p3L7: L7 };
