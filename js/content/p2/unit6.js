@@ -404,7 +404,7 @@ const L4 = {
     { id: 'e', level: 2, type: 'blanks', prompt: 'In the rhyme, which part has the <b>most</b> birds, and how many?',
       template: '{0}', blanks: [{ answer: 56 }], hint: 'Compare 2, 12, 30 and 56.', solution: ['"Seven eights" has <b>56</b> birds, more than half of the hundred.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Finish this rhyme so it has <b>100</b> birds: "<i>ten fives in the sky, and five ? flying by</i>".',
-      template: 'five {0}s', blanks: [{ answer: 10 }], hint: '10 × 5 = 50. How many more to make 100?', solution: ['50 more birds are needed, and five tens = 50.', 'So "five <b>tens</b>".'] },
+      template: 'five {0}s', blanks: [{ answer: 10, unit: '' }], hint: '10 × 5 = 50. How many more to make 100?', solution: ['50 more birds are needed, and five tens = 50.', 'So "five <b>tens</b>".'] },
     { id: 'g', level: 3, type: 'blanks', prompt: '"<i>Four threes, four fours, four fives</i>". How many birds?',
       template: '{0}', blanks: [{ answer: 48 }], hint: 'Four groups of (3 + 4 + 5).', solution: ['12 + 16 + 20 = <b>48</b>, or 4 × 12 = 48.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A rhyme has "<i>? nines</i>" and "<i>one more</i>" and makes <b>28</b> birds. How many nines?',

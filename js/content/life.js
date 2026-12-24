@@ -1,6 +1,6 @@
 // Grade 4 "Maths in Life": the dot that means zero on an old Khmer stone.
 import { svg, T, INK } from './p5/draw.js';
-import { isKm } from '../i18n.js';
+import { isKm } from '../i18n.js?v=20261224';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);
@@ -79,7 +79,7 @@ const L3 = {
       hint: 'Sixty is 6 tens. Which place is for tens?',
       solution: ['4 thousands, 0 hundreds, 6 tens and 0 ones make <b>4,060</b>.', '4,006 is "four thousand and six".'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Imagine two more stones. One has the Saka year <b>713</b>. The other was carved in the year <b>900</b> of our calendar. Fill in the missing years. (Add 78 to change a Saka year to our calendar.)',
-      template: 'Saka 713 → our year {0}<br>Our year 900 → Saka {1}', blanks: [{ answer: 791, label: 'Our year' }, { answer: 822, label: 'Saka year' }],
+      template: 'Saka 713 → our year {0}<br>Our year 900 → Saka {1}', blanks: [{ answer: 791, unit: '', label: 'Our year' }, { answer: 822, label: 'Saka year' }],
       hint: 'Going back to Saka is the opposite, so subtract.',
       solution: ['713 + 78 = <b>791</b>', '900 − 78 = <b>822</b>'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'The stone was carved in the year <b>683</b>. How old was it in the year <b>2026</b>?',

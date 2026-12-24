@@ -180,3 +180,12 @@ The English in the `.js` files is the source; Khmer lives in JSON files, so Engl
 - **Site shell:** every string passed to `t()`/`tr()` in `js/app.js`, `js/engine.js` and `js/explorer.js` (plus the `THINK` labels, the `ART` labels and the level-home `HEROES` text) needs a `KM` entry in `js/i18n.js` whose key is the exact English.
 - **Rules:** standard Khmer as in the MoEYS textbooks, warm and simple, Western digits 0–9, every placeholder, markup tag, `$` amount and unit abbreviation kept exactly; see `LOCALISE.md` §3 for the glossary and names.
 - **Check:** `node tools/i18n/test.mjs` must report 0 problems.
+
+## 17. Marking and saved progress (December 2026, ported from mathsg section 17a)
+
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`). `js/units.js` holds the units in English and Khmer. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question.
+- **Units:** the engine reads the unit from the text beside the box, in the English or the Khmer template: `{0} cm`, `${0}`, `{0} riel`, `{0} រៀល`. A bare number or that unit is accepted, any other unit is not. If the unit is not printed beside the box, set `unit: 'cm'` on the blank. If the next word only looks like a unit (`five {0}s`), set `unit: ''`. `tests.mjs` fails when the two languages give a box different units.
+- **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **Khmer:** every line in `SAY` and `SHOW` needs an entry in `js/i18n.js`; `tools/i18n/test.mjs` checks this.
+- **After changing `engine.js`, `store.js` or `i18n.js`:** change the `?v=` date in every import (`grep -rn "?v=2026" js index.html`), or returning visitors may get a mix of old and new files.

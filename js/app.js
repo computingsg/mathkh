@@ -6,9 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
-import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+// The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever engine.js, store.js or i18n.js changes.
+import { renderQuestion } from './engine.js?v=20261224';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
+import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224';
 import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 
@@ -304,8 +305,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -323,15 +324,15 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--sun);font-size:clamp(15px,4.4vw,22px);white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   const big = `<b style="font-size:26px;color:var(--teal)">${total}</b>`;
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Kiri the elephant calf'))}</div>
-    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p><p style="margin:6px 0 0"><small>${tr('This is the work saved in this browser. If several children share this device, their work is mixed together here, so please do not use the stars as a report of what one child can do.')}</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl stars-tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -352,13 +353,13 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions rated ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
-    <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
+    <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>Fit with the Cambodian curriculum</h3>
   <p>The topics are built on the <b>Ministry of Education, Youth and Sport (MoEYS) mathematics curriculum</b> for Grades 1 to 6: numbers and operations; fractions, decimals and percentages; money (riel); measurement and time; geometry; statistics; and patterns and algebra. Many pages are <b>enrichment</b>: they use the grade's content in non-routine problems. Some go <b>beyond the primary curriculum</b> on purpose for curious pupils, for example recurring decimals, negative numbers, the volume of cylinders and cones, arrangements, the pigeonhole principle and clock-hand problems. Each topic has a "Notes for parents &amp; teachers" box saying where it fits, common mistakes and a tip. The full topic-by-topic map, with the gaps, is in <a href="${ALIGN_DOC}" rel="noopener">docs/MOEYS-ALIGNMENT.md</a>.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Khmer digits (<code>១២៣</code>). The decimal mark can be a point or a comma (<code>0.5</code> or <code>0,5</code>). To see every number on the page in Khmer digits, press <b data-keep-digits>១២៣</b> at the top. Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code>, <code>riel</code>, <code>៛</code> or <code>$</code> are ignored, so answers work the same in English and in Khmer.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Khmer digits (<code>១២៣</code>). The decimal mark can be a point or a comma (<code>0.5</code> or <code>0,5</code>). To see every number on the page in Khmer digits, press <b data-keep-digits>១២៣</b> at the top. Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, in English or in Khmer, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Credits and licence</h3>
   <p>KH Maths Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition <a href="${MY}" rel="noopener">MY Maths Thinkers</a>. Its Primary 1 to 6 pages were localised for Cambodia and translated into Khmer. Each level's topic sequence follows the contents list of a maths-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Kiri the elephant calf and all maths diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. The Khmer translation was machine-assisted; corrections from Cambodian teachers are very welcome. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -372,13 +373,13 @@ const ABOUT_KM = `
   <ul>
     <li><b>តោះស្វែងយល់</b>៖ ឧទាហរណ៍ដោះស្រាយខ្លីមួយ ដែលបង្ហាញម្តងមួយជំហាន ដើម្បីឱ្យកុមារគិតជាមុន មុននឹងឃើញជំហានបន្ទាប់។</li>
     <li><b>ចងចាំ</b>៖ គំនិតសំខាន់ៗក្នុងប្រយោគពីរបី។</li>
-    <li><b>ហ្វឹកហាត់</b>៖ សំណួរដែលមានកម្រិតពី ★ ដល់ ★★★។ ពេលឆ្លើយខុសលើកទីមួយ កុមារនឹងទទួលបាន<i>តម្រុយ</i> ពេលឆ្លើយខុសលើកទីពីរ នឹងឃើញ<i>ដំណោះស្រាយលម្អិត</i> ហើយកុមារអាចសាកម្តងទៀតបាន។ កុមារក៏អាចចុច "បង្ហាញរបៀបធ្វើ" នៅពេលណាក៏បាន។</li>
-    <li><b>ផ្កាយ</b>៖ ទទួលបានតាមប្រធានបទនីមួយៗ (★★★ សម្រាប់ 90% ឬច្រើនជាងនេះ ដោយចម្លើយត្រូវនៅលើកទីមួយមានតម្លៃច្រើនជាងគេ)។ វឌ្ឍនភាពត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ ដូច្នេះគ្មានទិន្នន័យណាមួយត្រូវបានផ្ញើទៅកន្លែងផ្សេងទេ។</li>
+    <li><b>ហ្វឹកហាត់</b>៖ សំណួរមានបីកម្រិត៖ កម្តៅខួរក្បាល អនុវត្ត និងលំហាត់ប្រឈម។ ពេលឆ្លើយខុសលើកទីមួយ កុមារនឹងទទួលបាន<i>តម្រុយ</i> ពេលឆ្លើយខុសលើកទីពីរដោយចម្លើយផ្សេង នឹងឃើញ<i>ដំណោះស្រាយលម្អិត</i> ហើយកុមារអាចសាកម្តងទៀតបាន។ កុមារក៏អាចចុច "បង្ហាញរបៀបធ្វើ" នៅពេលណាក៏បាន។</li>
+    <li><b>ផ្កាយ</b>៖ ទទួលបានតាមប្រធានបទនីមួយៗ សម្រាប់សំណួរដែលដោះស្រាយបាន (★★★ សម្រាប់ 90% ឬច្រើនជាងនេះ ដោយចម្លើយត្រូវនៅលើកទីមួយមានតម្លៃច្រើនជាងគេ)។ ការបើកមើលដំណោះស្រាយមិនផ្តល់ផ្កាយទេ ហើយសំណួរដែលដោះស្រាយបានក្រោយមើលតម្រុយ ឬដំណោះស្រាយ ត្រូវបានរាប់ដាច់ដោយឡែកថា «ដោយមានជំនួយ»។ ផ្កាយគឺជាការលើកទឹកចិត្ត មិនមែនជាការវាយតម្លៃទេ៖ ដើម្បីដឹងថាកូនយល់ឬអត់ សូមឱ្យកូនពន្យល់ចម្លើយ ឬដោះស្រាយសំណួរស្រដៀងគ្នាដែលមានលេខថ្មី។ វឌ្ឍនភាពត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ ដូច្នេះគ្មានទិន្នន័យណាមួយត្រូវបានផ្ញើទៅកន្លែងផ្សេងទេ ហើយកុមារដែលប្រើឧបករណ៍រួមគ្នា មានកំណត់ត្រារួមគ្នា។</li>
   </ul>
   <h3>ភាពស៊ីគ្នាជាមួយកម្មវិធីសិក្សាកម្ពុជា</h3>
   <p>ប្រធានបទទាំងអស់ផ្អែកលើ<b>កម្មវិធីសិក្សាគណិតវិទ្យារបស់ក្រសួងអប់រំ យុវជន និងកីឡា</b> សម្រាប់ថ្នាក់ទី 1 ដល់ទី 6៖ ចំនួន និងប្រមាណវិធី ប្រភាគ ទសភាគ និងភាគរយ ប្រាក់ (រៀល) រង្វាស់ និងពេលវេលា ធរណីមាត្រ ស្ថិតិ និងលំនាំ និងពិជគណិត។ ទំព័រជាច្រើនជា<b>ការពង្រឹងបន្ថែម</b>៖ ពួកវាប្រើខ្លឹមសាររបស់ថ្នាក់នោះក្នុងបញ្ហាដែលមិនមែនជាលំហាត់ធម្មតា។ ទំព័រខ្លះ<b>លើសពីកម្មវិធីសិក្សាបឋមសិក្សា</b>ដោយចេតនា សម្រាប់សិស្សដែលចង់ដឹងចង់ឃើញ ឧទាហរណ៍ ទសភាគខួប ចំនួនអវិជ្ជមាន មាឌនៃស៊ីឡាំង និងកោណ ការរៀបលំដាប់ គោលការណ៍ទ្រុងព្រាប និងលំហាត់ទ្រនិចនាឡិកា។ ប្រធានបទនីមួយៗមានប្រអប់ "កំណត់សម្គាល់សម្រាប់មាតាបិតា និងគ្រូ" ដែលប្រាប់ថាវាស្ថិតនៅត្រង់ណាក្នុងកម្មវិធីសិក្សា កំហុសដែលកើតមានញឹកញាប់ និងគន្លឹះមួយ។ ផែនទីពេញលេញតាមប្រធានបទនីមួយៗ រួមទាំងចន្លោះខ្វះខាត មាននៅក្នុង <a href="${ALIGN_DOC}" rel="noopener">docs/MOEYS-ALIGNMENT.md</a>។</p>
   <h3>ការវាយបញ្ចូលចម្លើយ</h3>
-  <p>ប្រអប់ចម្លើយទទួលយកចំនួនគត់ ទសភាគ (<code>0.625</code>) ប្រភាគ (<code>7/4</code>) ចំនួនចម្រុះ (<code>1 3/4</code>) និងចំនួនអវិជ្ជមាន (<code>-5</code>) ដែលវាយដោយលេខធម្មតា ឬលេខខ្មែរ (<code>១២៣</code>)។ សញ្ញាទសភាគអាចជាចំណុច ឬក្បៀស (<code>0.5</code> ឬ <code>0,5</code>)។ ដើម្បីឱ្យលេខទាំងអស់លើទំព័របង្ហាញជាលេខខ្មែរ សូមចុច <b data-keep-digits>១២៣</b> នៅខាងលើ។ ប្រភាគត្រូវតែជា<b>ប្រភាគសម្រួលបំផុត</b>៖ ប្រភាគដែលស្មើគ្នា តែមិនទាន់សម្រួល ដូចជា <code>10/24</code> នឹងទទួលបានការរំលឹកថ្នមៗឱ្យ "សម្រួលវា"។ ខ្នាតដូចជា <code>cm</code>, <code>riel</code>, <code>៛</code> ឬ <code>$</code> មិនត្រូវបានគិតទេ ដូច្នេះចម្លើយដំណើរការដូចគ្នាទាំងភាសាអង់គ្លេស និងភាសាខ្មែរ។</p>
+  <p>ប្រអប់ចម្លើយទទួលយកចំនួនគត់ ទសភាគ (<code>0.625</code>) ប្រភាគ (<code>7/4</code>) ចំនួនចម្រុះ (<code>1 3/4</code>) និងចំនួនអវិជ្ជមាន (<code>-5</code>) ដែលវាយដោយលេខធម្មតា ឬលេខខ្មែរ (<code>១២៣</code>)។ សញ្ញាទសភាគអាចជាចំណុច ឬក្បៀស (<code>0.5</code> ឬ <code>0,5</code>)។ ដើម្បីឱ្យលេខទាំងអស់លើទំព័របង្ហាញជាលេខខ្មែរ សូមចុច <b data-keep-digits>១២៣</b> នៅខាងលើ។ ប្រភាគត្រូវតែជា<b>ប្រភាគសម្រួលបំផុត</b>៖ ប្រភាគដែលស្មើគ្នា តែមិនទាន់សម្រួល ដូចជា <code>10/24</code> នឹងទទួលបានការរំលឹកថ្នមៗឱ្យ "សម្រួលវា"។ កូនអាចមិនសរសេរខ្នាតក៏បាន។ បើកូនវាយខ្នាត ជាភាសាអង់គ្លេស ឬភាសាខ្មែរ វាត្រូវតែជាខ្នាតដែលសំណួរសួររក ដូច្នេះ <code>80 kg</code> មិនត្រូវបានទទួលយកទេ សម្រាប់ប្រវែងគិតជាសង់ទីម៉ែត្រ។</p>
   <h3>ឥណទាន និងអាជ្ញាប័ណ្ណ</h3>
   <p>KH Maths Thinkers ត្រូវបានកែសម្រួលពី <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> របស់ ComputingSG ដែលជាគេហទំព័រសិង្ហបុរីសម្រាប់ថ្នាក់បឋមសិក្សាទី 1 ដល់មធ្យមសិក្សាទី 1 តាមរយៈកំណែម៉ាឡេស៊ីរបស់វា <a href="${MY}" rel="noopener">MY Maths Thinkers</a>។ ទំព័រថ្នាក់បឋមសិក្សាទី 1 ដល់ទី 6 ត្រូវបានកែសម្រួលឱ្យស្របនឹងប្រទេសកម្ពុជា និងបកប្រែជាភាសាខ្មែរ។ លំដាប់ប្រធានបទនៃថ្នាក់នីមួយៗធ្វើតាមបញ្ជីមាតិកានៃសៀវភៅលំហាត់ការគិតបែបគណិតវិទ្យាមួយ ប៉ុន្តែគ្មានអត្ថបទ ឬរូបភាពណាមួយពីសៀវភៅទាំងនោះត្រូវបានចម្លងមកទេ។ <b>រូបភាពទិដ្ឋភាពត្រូវបានបង្កើតដោយ AI</b> ចំណែកកូនដំរីគិរី និងដ្យាក្រាមគណិតវិទ្យាទាំងអស់ត្រូវបានសរសេរកូដដោយដៃជា SVG ហើយដ្យាក្រាមនីមួយៗត្រូវបានគូរឱ្យត្រូវនឹងចំនួនក្នុងសំណួររបស់វា។ ការបកប្រែជាភាសាខ្មែរធ្វើឡើងដោយមានជំនួយពីម៉ាស៊ីន៖ យើងស្វាគមន៍យ៉ាងខ្លាំងចំពោះការកែតម្រូវពីលោកគ្រូ អ្នកគ្រូកម្ពុជា។ ខ្លឹមសារ និងរូបភាពត្រូវបានចែករំលែកក្រោមអាជ្ញាប័ណ្ណ <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a> ហើយកូដស្ថិតក្រោមអាជ្ញាប័ណ្ណ MIT។</p>
   <p class="note">ឃើញកំហុស ឬមានគំនិតថ្មី? សូមប្រាប់យើងតាមរយៈ <a href="${ISSUES}" rel="noopener">ទំព័រគម្រោង GitHub</a>។</p>`;

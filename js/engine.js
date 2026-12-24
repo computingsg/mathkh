@@ -1,9 +1,10 @@
-import { fmt, khDigits, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { fmt } from './format.js';
 import { showDigits } from './digits.js';
-import { getQ, setQ } from './store.js';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js';
+import { boxContext, showUnit } from './units.js';
 import { leoFace } from './art.js';
-import { t, artLabel, PRAISE, TRY } from './i18n.js';
-const tr = t; // tag() below has a local `t`
+import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224';
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const LETTERS = 'ABCDEF';
@@ -17,75 +18,39 @@ function h(tag, attrs = {}, html = '') {
   return e;
 }
 
-// ----- checking (pure; also used by the test script) -----
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-// A typed fraction ("10/24", "1 6/8") must be in its simplest form.
-export function notSimplest(val) {
-  const m = khDigits(val).trim().match(/(\d+)\s*\/\s*(\d+)\s*$/);
-  return !!m && +m[2] > 0 && gcd(+m[1], +m[2]) > 1;
-}
-// Separate numerator/denominator boxes: equal value but not reduced.
-export function unreducedPair(q, resp) {
-  const pairs = [...String(q.template || '').matchAll(/\{(?:f:|m:\d+,)(\d+),(\d+)\}/g)];
-  return pairs.some(([, a, b]) => {
-    const n = parseNum(resp[a]), d = parseNum(resp[b]);
-    const an = [].concat(q.blanks[a].answer)[0], ad = [].concat(q.blanks[b].answer)[0];
-    return Number.isInteger(n) && Number.isInteger(d) && d > 0 && n * ad === d * an && (n !== an || d !== ad);
-  });
-}
-// What a blank's answer looks like when we print it (and what the tests type in).
-export function answerText(b) {
-  if (b.kind === 'set') return [].concat(b.answer).map(String).join(' or ');
-  if (b.kind === 'pair') return `(${b.answer[0]}, ${b.answer[1]})`;
-  if (b.kind === 'ineq' || b.kind === 'expr') return [].concat(b.answer)[0];
-  return [].concat(b.answer)[0];
-}
-export function answerShow(b) {
-  const t = String(answerText(b));
-  if (b.show) return b.show;
-  if (b.kind === 'ineq') return showIneq(parseIneq(t));
-  return t.replace(/-/g, '−').replace(/\*/g, '×');
-}
-export function checkBlank(b, val) {
-  if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseNum(a)));
-  if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseNum(b.answer[0])) && sameNum(p[1], parseNum(b.answer[1])); }
-  if (b.kind === 'ineq') return [].concat(b.answer).some(a => sameIneq(parseIneq(val), parseIneq(a)));
-  if (b.kind === 'expr') {
-    if (b.simplified && /[()]/.test(String(val))) return false;
-    return [].concat(b.answer).some(a => sameExpr(String(val), String(a)));
-  }
-  const answers = Array.isArray(b.answer) ? b.answer : [b.answer];
-  if (b.kind === 'text') return answers.some(a => norm(a) === norm(val));
-  if (notSimplest(val)) return false;
-  const v = parseNum(val);
-  return answers.some(a => sameNum(v, typeof a === 'number' ? a : parseNum(a)));
-}
-export function checkQuestion(q, resp) {
-  if (q.type === 'mcq') {
-    const ans = [].concat(q.answer).sort().join(',');
-    return [...resp].sort().join(',') === ans;
-  }
-  if (q.type === 'compare') return q.pairs.every((p, i) => resp[i] === p[2]);
-  if (q.type === 'blanks') return q.blanks.every((b, i) => checkBlank(b, resp[i]));
-  if (q.type === 'proof') return true;
-  return false;
-}
+export { checkBlank, checkQuestion, answerText, answerShow, notSimplest };
+const LEVEL = ['', 'Warm-up', 'Practice', 'Challenge']; // difficulty in words: stars are only for earned stars
 
 // Template tokens: {0}  simple input;  {f:0,1} fraction input;  {m:0,1,2} mixed-number input
 // A short label such as "c =" or "ពណ៌ស៖" stays on the same line as the box that follows it.
 const LABEL = /(^|[\s;>(])((?:<(b|i|span)[^<>]*>[^<>{}]{1,14}<\/\3>|[^\s<>{}&;]{1,14})(?: ?=|[:៖])) ?(\{(?:[mf]:)?[\d,]+\})/g;
-export function renderTemplate(tpl, blanks) {
+// n (optional) is the question number, spoken first by a screen reader.
+export function renderTemplate(tpl, blanks, n) {
+  const names = boxNames(tpl, blanks, n), inp = (i, size) => input(i, blanks, size, names[i]);
   return fmt(tpl)
     .replace(LABEL, '$1<span class="lab">$2 $4</span>')
-    .replace(/\{m:(\d+),(\d+),(\d+)\}/g, (_, a, b, c) => `<span class="mixin">${inp(a, blanks, 'sm')}<span class="fin">${inp(b, blanks, 'sm')}<span class="bar"></span>${inp(c, blanks, 'sm')}</span></span>`)
-    .replace(/\{f:(\d+),(\d+)\}/g, (_, a, b) => `<span class="fin">${inp(a, blanks, 'sm')}<span class="bar"></span>${inp(b, blanks, 'sm')}</span>`)
-    .replace(/\{(\d+)\}/g, (_, a) => inp(a, blanks, blanks[a]?.size || ''));
+    .replace(/\{m:(\d+),(\d+),(\d+)\}/g, (_, a, b, c) => `<span class="mixin">${inp(a, 'sm')}<span class="fin">${inp(b, 'sm')}<span class="bar"></span>${inp(c, 'sm')}</span></span>`)
+    .replace(/\{f:(\d+),(\d+)\}/g, (_, a, b) => `<span class="fin">${inp(a, 'sm')}<span class="bar"></span>${inp(b, 'sm')}</span>`)
+    .replace(/\{(\d+)\}/g, (_, a) => inp(a, blanks[a]?.size || ''));
 }
-function inp(i, blanks, size) {
+// "Question 3, Boys, numerator, answer 1 of 2, in kg"
+function boxNames(tpl, blanks, n) {
+  const ctx = boxContext({ template: tpl, blanks }), part = {};
+  const W = t('whole number'), N = t('numerator'), D = t('denominator');
+  for (const m of tpl.matchAll(/\{([fm]):([\d,]+)\}/g)) m[2].split(',').forEach((i, k, a) => { part[i] = (a.length === 3 ? [W, N, D] : [N, D])[k]; });
+  return blanks.map((b, i) => {
+    const c = ctx[i] || { before: '', after: '', unit: '' };
+    const near = c.before.replace(/[$៛\s]+$/, '').split(/\n|\s{3,}|[;.។]\s/).pop().replace(/[\s:៖=]+$/, '').trim();
+    const noun = c.unit ? '' : (c.after.match(/^\s*(\p{L}[\p{L}\p{M}'-]*(?: \p{L}[\p{L}\p{M}'-]*){0,3})(?![\p{L}\p{M}'-]| *[\p{L}\p{M}]*[^.;,\n]*[:៖])/u) || [])[1];
+    return [n ? t('Question {0}', n) : '', b.label || near, part[i] || '', blanks.length > 1 ? t('answer {0} of {1}', i + 1, blanks.length) : t('answer'), c.unit ? t('in {0}', showUnit(c.unit)) : noun || '']
+      .filter(Boolean).join(', ').replace(/"/g, '&quot;');
+  });
+}
+function input(i, blanks, size, name) {
   const b = blanks[i] || {};
   const mode = b.kind || b.signed ? 'text' : 'decimal'; // signed: answers may be negative, and the decimal keypad has no minus key on iPhones
   if (b.kind && b.kind !== 'text' && !size) size = b.kind === 'expr' || b.kind === 'ineq' ? 'wide' : 'mid';
-  return `<input class="blank ${size}" data-i="${i}" inputmode="${mode}" autocomplete="off" aria-label="${b.label || t('answer {0}', +i + 1)}">`;
+  return `<input class="blank ${size}" data-i="${i}" inputmode="${mode}" autocomplete="off" aria-label="${name}">`;
 }
 
 // Thinking-skill labels (KBAT and 21st-century skills), shown as a small chip on a question that sets `think`.
@@ -97,10 +62,10 @@ export const THINK = {
 };
 
 export function renderQuestion(q, n, topicId, onChange) {
-  const el = h('article', { class: 'q', id: 'q-' + q.id });
+  const el = h('article', { class: 'q', id: 'q-' + q.id, 'aria-label': t('Question {0}', n) });
   const lv = q.level || 1;
   el.innerHTML = `<div class="q-head"><div class="q-num">${n}</div>
-    <div class="q-level" title="${t('Difficulty {0} of 3', lv)}">${'★'.repeat(lv)}<span class="off">${'★'.repeat(3 - lv)}</span></div>
+    <div class="q-level l${lv}">${t(LEVEL[lv])}</div>
     <span class="q-tag"></span></div>
     ${THINK[q.think] ? `<div class="q-think">${THINK[q.think][0]} ${t(THINK[q.think][1])}</div>` : ''}
     <div class="q-prompt">${fmt(q.prompt)}</div>
@@ -108,8 +73,8 @@ export function renderQuestion(q, n, topicId, onChange) {
   const body = h('div', { class: 'q-body' });
   el.append(body);
   let resp;          // current response
-  let tries = 0;
-  let nudged = false; // typed an equal but unsimplified fraction
+  let tries = 0;     // wrong attempts since the page opened; the saved record remembers earlier visits
+  let lastWrong = ''; // the same wrong answer again does not use up the second try
   let locked = false;
 
   // ---- build interaction ----
@@ -117,7 +82,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     const multi = Array.isArray(q.answer);
     resp = new Set();
     if (multi) body.append(h('p', { class: 'q-sub' }, '<small>' + t('<b>Choose all</b> that are correct.') + '</small>'));
-    const box = h('div', { class: 'opts' });
+    const box = h('div', { class: 'opts', role: 'group', 'aria-label': t('Question {0}, choices', n) });
     q.options.forEach((o, i) => {
       const b = h('button', { class: 'opt' + (multi ? ' multi' : ''), type: 'button', 'aria-pressed': 'false' },
         `<span class="mark">${LETTERS[i]}</span><span>${fmt(o)}</span>`);
@@ -138,10 +103,11 @@ export function renderQuestion(q, n, topicId, onChange) {
       ['<', '=', '>'].forEach(sym => {
         const b = h('button', { class: 'cmp-btn', type: 'button', 'aria-label': t({ '<': 'is less than', '=': 'is equal to', '>': 'is greater than' }[sym]) }, sym === '<' ? '&lt;' : sym === '>' ? '&gt;' : '=');
         b.dataset.sym = sym;
+        b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', () => {
           if (locked) return;
           resp[i] = sym;
-          btns.querySelectorAll('.cmp-btn').forEach(x => { x.classList.toggle('sel', x.dataset.sym === sym); x.classList.remove('wrong'); });
+          btns.querySelectorAll('.cmp-btn').forEach(x => { x.classList.toggle('sel', x.dataset.sym === sym); x.setAttribute('aria-pressed', x.dataset.sym === sym); x.classList.remove('wrong'); });
         });
         btns.append(b);
       });
@@ -150,12 +116,12 @@ export function renderQuestion(q, n, topicId, onChange) {
   } else if (q.type === 'proof') {
     body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': t('Write your working or proof here'), placeholder: t('Write your argument here first. Then reveal the model answer and tick off what you covered.') }));
   } else if (q.type === 'blanks') {
-    body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks)));
+    body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks, n)));
     const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
     const kinds = [...new Set(q.blanks.map(b => b.kind).filter(k => HELP[k]))];
     if (kinds.length) body.append(h('p', { class: 'q-sub fmt-help' }, '<small>' + kinds.map(k => t(HELP[k])).join(' ') + '</small>'));
     body.querySelectorAll('.blank').forEach(i => {
-      i.addEventListener('input', () => i.classList.remove('bad', 'ok'));
+      i.addEventListener('input', () => { i.classList.remove('bad', 'ok'); i.removeAttribute('aria-invalid'); });
       i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
     });
   }
@@ -188,17 +154,30 @@ export function renderQuestion(q, n, topicId, onChange) {
     if (q.type === 'proof') { revealProof(); return; }
     const r = readResp();
     if (incomplete(r)) { say('try', t('Finish first!'), t(q.type === 'mcq' ? 'Pick an answer, then press <b>Check</b>.' : 'Fill in every answer first.')); return; }
-    if (checkQuestion(q, r)) { finish(tries === 0 && !nudged ? 'first' : 'later'); return; }
-    if (q.type === 'blanks' && (r.some(notSimplest) || unreducedPair(q, r))) {
-      nudged = true;
-      markWrong(r);
-      say('try', t('Nearly there!'), t('Your fraction has the right value, but it is not in its <b>simplest form</b>. Divide the numerator and the denominator by a common factor, then check again.'));
-      return;
-    }
+    const d = diagnose(q, r);
+    if (d.ok) { finish('solved'); return; }
+    if (d.kind === 'entry') { markWrong(d, r); say('try', t('Check what you typed'), feedback(q, r, d)); return; }
+    if (d.kind === 'nearly') { noteMiss(topicId, q.id, 'nearly'); markWrong(d, r); say('try', t('Nearly there!'), feedback(q, r, d)); tag(); onChange && onChange(); return; }
+    const same = JSON.stringify(q.type === 'mcq' ? r.sort() : r);
+    if (tries && same === lastWrong) { sameAgain(); return; }
+    lastWrong = same;
     tries++;
-    markWrong(r);
+    noteMiss(topicId, q.id);
+    markWrong(d, r);
     if (tries >= 2) { finish('shown', true); return; }
-    say('try', pick(TRY), q.hint ? t('<b>Hint:</b> {0}', fmt(q.hint)) : t('Read the question again carefully.'));
+    const what = q.type === 'blanks' ? feedback(q, r, d) : '';
+    say('try', pick(TRY), (what ? `<p class="fb-what">${what}</p>` : '') + hintHTML());
+    tag(); onChange && onChange();
+  }
+  const hintHTML = () => (q.hint ? t('<b>Hint:</b> {0}', fmt(q.hint)) : t('Read the question again carefully.'));
+  function sameAgain() {
+    say('try', t('That is the same answer as before'), t('It has not used up your second try. What would you like to do?'));
+    const row = h('div', { class: 'q-actions' });
+    const again = h('button', { class: 'btn small', type: 'button' }, t('Try a different answer')), see = h('button', { class: 'btn alt small', type: 'button' }, t('See the working'));
+    again.addEventListener('click', () => { say('try', t('Have another go'), hintHTML()); (body.querySelector('.blank.bad, .blank, .opt, .cmp-btn') || checkBtn).focus(); });
+    see.addEventListener('click', () => { finish('shown'); againBtn.focus(); });
+    row.append(again, see);
+    fb.lastElementChild.append(row);
   }
   function revealProof() {
     locked = true;
@@ -208,31 +187,28 @@ export function renderQuestion(q, n, topicId, onChange) {
     say('sol', t('Model answer'), solutionHTML(), list ? `${t('<b>Check your own answer:</b>')}</p><div class="checklist">${list}</div><p>` : '');
     tag(); onChange && onChange();
   }
-  function markWrong(r) {
+  function markWrong(d, r) {
     if (q.type === 'mcq') body.querySelectorAll('.opt').forEach((x, j) => x.classList.toggle('wrong', r.includes(j) && ![].concat(q.answer).includes(j)));
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => b.classList.toggle('wrong', b.dataset.sym === r[i] && r[i] !== q.pairs[i][2])));
-    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { const ok = checkBlank(q.blanks[i.dataset.i], i.value); i.classList.toggle('bad', !ok); i.classList.toggle('ok', ok); });
+    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { const ok = !d.whys[i.dataset.i]; i.classList.toggle('bad', !ok); i.classList.toggle('ok', ok); i.setAttribute('aria-invalid', !ok); });
   }
   function showAnswers() {
     if (q.type === 'mcq') body.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; x.classList.toggle('right', [].concat(q.answer).includes(j)); });
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = true; if (b.dataset.sym === q.pairs[i][2]) { b.classList.add('right'); b.classList.remove('wrong'); } }));
-    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => {
+    if (q.type === 'blanks') { const d = diagnose(q, readResp()); body.querySelectorAll('.blank').forEach(i => {
       const b = q.blanks[i.dataset.i];
-      if (!checkBlank(b, i.value)) { i.value = showDigits(String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥')); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
+      if (d.whys[i.dataset.i]) { i.value = showDigits(String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥')); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
       else i.classList.add('ok');
-      i.readOnly = true;
-    });
+      i.readOnly = true; i.removeAttribute('aria-invalid');
+    }); }
   }
   function finish(status, afterTwo = false) {
     locked = true;
-    const prev = getQ(topicId, q.id);
-    // never downgrade a better earlier result
-    const rank = { first: 3, later: 2, shown: 1 };
-    const keep = prev && rank[prev.status] > rank[status] ? prev.status : status;
-    setQ(topicId, q.id, { status: keep, tries });
+    const alone = status === 'solved' && noteSolved(topicId, q.id);
+    if (status === 'shown') noteShown(topicId, q.id);
     showAnswers();
     checkBtn.style.display = 'none';
-    againBtn.style.display = status === 'first' ? 'none' : '';
+    againBtn.style.display = alone ? 'none' : '';
     showBtn.textContent = t('Hide solution');
     if (status === 'shown') {
       say('sol', t(afterTwo ? 'Let\'s look at it together' : 'Here\'s how to do it'), solutionHTML(), afterTwo ? t('Read the steps, then press <b>Try it again</b> to have another go.') : '');
@@ -241,7 +217,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     }
     tag();
     onChange && onChange();
-    if (status === 'first') burst();
+    if (alone) burst();
   }
   function solutionHTML() {
     const s = q.solution;
@@ -265,23 +241,21 @@ export function renderQuestion(q, n, topicId, onChange) {
     fb.innerHTML = `<div class="fb-ico">${artLabel(leoFace(mood))}</div><div><h4>${title}</h4>${html}${extra ? `<p>${extra}</p>` : ''}</div>`;
   }
   function resetQ() {
-    locked = false; tries = Math.max(tries, 1); // a retry never counts as a first try
+    locked = false; tries = 0; lastWrong = ''; // the saved record already says help was used
     checkBtn.style.display = ''; againBtn.style.display = 'none'; showBtn.textContent = t('Show me how');
     fb.className = 'feedback'; fb.innerHTML = '';
     if (q.type === 'mcq') { resp.clear(); body.querySelectorAll('.opt').forEach(x => { x.disabled = false; x.className = 'opt' + (Array.isArray(q.answer) ? ' multi' : ''); }); }
     if (q.type === 'compare') { resp = q.pairs.map(() => null); body.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = false; b.className = 'cmp-btn'; }); }
-    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { i.value = ''; i.readOnly = false; i.className = i.className.replace(/\b(ok|bad)\b/g, '').trim(); i.style.fontStyle = ''; });
+    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { i.value = ''; i.readOnly = false; i.className = i.className.replace(/\b(ok|bad)\b/g, '').trim(); i.style.fontStyle = ''; i.removeAttribute('aria-invalid'); });
     el.classList.remove('correct', 'revealed');
   }
   function tag() {
-    const r = getQ(topicId, q.id);
-    const t = el.querySelector('.q-tag');
-    el.classList.toggle('correct', !!r && r.status !== 'shown');
-    el.classList.toggle('revealed', !!r && r.status === 'shown');
-    if (!r) { t.className = 'q-tag'; t.textContent = tr(q.type === 'proof' ? 'Self-check' : 'Not tried'); return; }
-    if (r.status === 'proof') { t.className = 'q-tag done'; t.textContent = tr('✓ Self-checked'); return; }
-    t.className = 'q-tag ' + (r.status === 'shown' ? 'seen' : 'done');
-    t.textContent = tr(r.status === 'first' ? '✓ First try!' : r.status === 'later' ? '✓ Solved' : 'Solution seen');
+    const e = el.querySelector('.q-tag'), s = getQ(topicId, q.id)?.status, done = ['first', 'later', 'proof'].includes(s);
+    el.classList.toggle('correct', done);
+    el.classList.toggle('revealed', s === 'shown');
+    e.className = 'q-tag' + (done ? ' done' : s ? ' seen' : '');
+    e.textContent = s === 'first' ? t('✓ First try!') : s === 'later' ? t('✓ Solved with help') : s === 'proof' ? t('✓ Self-checked') : s === 'shown' ? t('Solution opened') : s === 'tried' ? t('Not solved yet')
+      : t(q.type === 'proof' ? 'Self-check' : 'Not tried');
   }
   tag();
   return el;

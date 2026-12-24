@@ -71,7 +71,7 @@ const t01 = {
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'In <b>36.47</b>, what is the value of each digit?',
-      template: '4 stands for {0} tenths &nbsp;&nbsp; 7 stands for {1} hundredths', blanks: [{ answer: 4, label: 'tenths' }, { answer: 7, label: 'hundredths' }],
+      template: '4 stands for {0} tenths &nbsp;&nbsp; 7 stands for {1} hundredths', blanks: [{ answer: 4, label: 'tenths' }, { answer: 7, unit: '', label: 'hundredths' }],
       hint: 'The first digit after the point is tenths; the next is hundredths.',
       solution: ['36.47 = 3 tens + 6 ones + <b>4</b> tenths + <b>7</b> hundredths'] },
     { id: 'b', level: 1, type: 'compare', prompt: 'Compare. Choose &lt;, = or &gt;.',

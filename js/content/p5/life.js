@@ -1,6 +1,6 @@
 // Grade 5 "Maths in Life": how the Tonle Sap lake grows every year, and the 24-hour clock.
 import { svg, T, INK } from './draw.js';
-import { isKm } from '../../i18n.js';
+import { isKm } from '../../i18n.js?v=20261224';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);
