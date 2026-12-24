@@ -1,12 +1,14 @@
 // Grade 5 "Maths in Life": how the Tonle Sap lake grows every year, and the 24-hour clock.
 import { svg, T, INK } from './draw.js';
-import { isKm } from '../../i18n.js?v=20261224';
+import { dataTable } from '../../datatable.js';
+import { isKm } from '../../i18n.js?v=20261224b';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);
 const W = (x, y, txt, o = {}) => T(x, y, txt, isKm ? { font: 'Kantumruy Pro, Noto Sans Khmer, sans-serif', weight: 700, ...o } : o);
 
 const MONTHS = isKm ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DEPTH = [4, 3, 2, 1, 1, 2, 4, 6, 8, 9, 8, 6]; // invented, simplified readings in metres
 function depthGraph() {
   const x0 = 46, y0 = 236, dx = 28, dy = 21, X = i => x0 + 16 + i * dx, Y = v => y0 - v * dy;
@@ -16,7 +18,8 @@ function depthGraph() {
   g += `<path d="M${DEPTH.map((v, i) => `${X(i)} ${Y(v)}`).join(' L')}" fill="none" stroke="#2f7fd6" stroke-width="3.5" stroke-linejoin="round"/>`;
   DEPTH.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#fff" stroke="#2f7fd6" stroke-width="3"/>` + T(X(i), y0 + 20, MONTHS[i], { size: 14 }); });
   g += W(x0 + 170, 276, say('Month (January to December)', 'ខែ (មករា ដល់ ធ្នូ)'), { size: 13 }) + W(x0 + 170, 14, say('Depth of water (m)', 'ជម្រៅទឹក (m)'), { size: 13 });
-  return svg('0 0 400 284', g, 'Line graph of water depth in metres for each month from January to December', 'style="max-width:460px"');
+  return svg('0 0 400 284', g, 'Line graph of water depth in metres for each month from January to December', 'style="max-width:460px"')
+    + dataTable(['Month', 'Depth of water (m)'], DEPTH.map((v, i) => [MONTH_NAMES[i], v]));
 }
 // Two squares whose areas are in the ratio 2,500 : 16,000.
 function lakeSquares() {

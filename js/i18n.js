@@ -206,7 +206,6 @@ export const KM = {
   'is less than': 'តូចជាង',
   'is equal to': 'ស្មើនឹង',
   'is greater than': 'ធំជាង',
-  'Write your working or proof here': 'សរសេរការគណនា ឬការបង្ហាញហេតុផលរបស់ប្អូននៅទីនេះ',
   'Write your argument here first. Then reveal the model answer and tick off what you covered.':
     'សរសេរការពន្យល់របស់ប្អូននៅទីនេះជាមុនសិន។ បន្ទាប់មក បង្ហាញចម្លើយគំរូ ហើយគូសធីកចំណុចដែលប្អូនបានសរសេររួច។',
   'For more than one answer, type them all, e.g. <code>3 or -5</code>.': 'បើមានចម្លើយច្រើនជាងមួយ វាយបញ្ចូលទាំងអស់ ឧទាហរណ៍ <code>3 or -5</code>។',
@@ -227,7 +226,6 @@ export const KM = {
   '<b>Hint:</b> {0}': '<b>តម្រុយ៖</b> {0}',
   'Read the question again carefully.': 'អានសំណួរម្តងទៀតដោយយកចិត្តទុកដាក់។',
   'Model answer': 'ចម្លើយគំរូ',
-  '<b>Check your own answer:</b>': '<b>ពិនិត្យចម្លើយរបស់ប្អូនដោយខ្លួនឯង៖</b>',
   'Hide solution': 'លាក់ដំណោះស្រាយ',
   'Show solution': 'បង្ហាញដំណោះស្រាយ',
   "Let's look at it together": 'តោះមើលជាមួយគ្នា',
@@ -299,6 +297,11 @@ export const KM = {
   'dollars': 'ដុល្លារ',
   'cents': 'សេន',
   'riel': 'រៀល',
+  'On this page': 'នៅលើទំព័រនេះ',
+  'Example': 'ឧទាហរណ៍',
+  'Key idea': 'ចំណុចសំខាន់',
+  'Question {0}: write your working or proof here': 'សំណួរ {0}៖ សរសេរការគណនា ឬការបង្ហាញហេតុផលរបស់ប្អូននៅទីនេះ',
+  '<b>Check your own answer, or swap with a partner or your teacher.</b> Look for the claim, the reasons that justify it, and a conclusion that answers the question. Tick what is there. This is for discussion and does not change your stars.': '<b>ពិនិត្យចម្លើយដោយខ្លួនឯង ឬប្តូរគ្នាពិនិត្យជាមួយមិត្តភក្តិ ឬគ្រូ។</b> រកមើលសេចក្តីអះអាង ហេតុផលដែលគាំទ្រវា និងសេចក្តីសន្និដ្ឋានដែលឆ្លើយនឹងសំណួរ។ គូសធីកអ្វីដែលមាន។ នេះសម្រាប់ការពិភាក្សា ហើយមិនប៉ះពាល់ដល់ផ្កាយរបស់ប្អូនទេ។',
   // engine.js: thinking-skill labels
   'Spot the error': 'រកកំហុស',
   'Explain your thinking': 'ពន្យល់ពីការគិតរបស់ប្អូន',

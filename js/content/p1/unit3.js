@@ -19,7 +19,7 @@ export function cards(items, { label = '' } = {}) {
       x += w + 8;
     }
   });
-  return svg(`0 0 ${x + 6} 66`, g, label || 'number cards', `style="max-width:${Math.min((x + 6) * 1.1, 440)}px"`);
+  return svg(`0 0 ${x + 6} 66`, g, label || 'In a row: ' + items.map(i => i === '○' || i === '?' ? 'empty circle' : i).join(', '), `style="max-width:${Math.min((x + 6) * 1.1, 440)}px"`);
 }
 
 // ---------- t07 · Using + and − ----------

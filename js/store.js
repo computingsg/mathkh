@@ -1,5 +1,5 @@
 // Progress kept on this device (localStorage, falls back to memory).
-import { t } from './i18n.js?v=20261224';
+import { t } from './i18n.js?v=20261224b';
 const KEY = 'khmath:v1';
 let mem = {};
 function load() {

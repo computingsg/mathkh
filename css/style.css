@@ -165,7 +165,7 @@ main{max-width:1120px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 60px;outli
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 
 /* key ideas */
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
 .key{background:var(--paper);border:1px solid var(--line);border-top:0;padding:26px 18px 16px;position:relative}
 .key::before{content:'';position:absolute;left:-1px;right:-1px;top:0;height:10px;background-color:var(--k);background-image:var(--checks);background-size:10px 10px}
 .key h4{margin:0 0 6px;font-size:20px;color:var(--k)}
@@ -435,3 +435,25 @@ html:lang(km) h3,html:lang(km) h4,html:lang(km) .tale span>b,html:lang(km) .part
 html:lang(km) .brand-text small{letter-spacing:0;text-transform:none}
 
 .lang-toggle button[lang="km"]{font-family:'Battambang','Noto Sans Khmer',var(--font);font-weight:700}
+
+/* Lesson pages: a strip of section links stays in view, and the site header scrolls away to leave room */
+.in-lesson .topbar{position:relative}
+.lesson-nav{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:8px;background:var(--paper);border:1px solid var(--stone-d);border-top:0}
+.lesson-nav button{flex:none;min-height:44px;padding:6px 12px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);font:700 16px var(--font);cursor:pointer}
+.lesson-nav button:hover{background:var(--bg)}
+.lesson-nav button[aria-current]{border-bottom-color:var(--teal);color:var(--teal-d)}
+.lesson-nav .now{position:sticky;right:0;margin-left:auto;border:0;border-radius:8px;background:var(--teal);color:#fff;box-shadow:12px 0 0 var(--paper),-6px 0 0 var(--paper)}
+.lesson-nav .now:hover{background:var(--teal-d)}
+.in-lesson .q,.in-lesson .section{scroll-margin-top:76px}
+.in-lesson .story>.art{top:76px}
+.q:focus,.section-title h2:focus{outline:3px solid var(--grape);outline-offset:4px;border-radius:8px}
+.data-table{margin-top:8px;font-size:16px}
+.data-table summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--teal-d)}
+.data-table summary::before{content:'▸';width:1.2em}.data-table[open] summary::before{content:'▾'}
+
+/* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */
+.opt>span:last-child{min-width:0;overflow-wrap:break-word}
+@media (max-width:350px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.q-art:has(>table),.q-prompt:has(>table){overflow-x:auto}}
+.part-head>div{min-width:0;overflow-wrap:break-word}
+@media (max-width:350px){.part-head{flex-wrap:wrap}}

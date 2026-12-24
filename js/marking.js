@@ -1,8 +1,8 @@
 // Marking: pure functions, no page needed (tests.mjs uses the same ones).
 // diagnose() says what is wrong with each answer box; feedback() turns that into words for the pupil.
 import { khDigits, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
-import { splitUnit, boxContext, unitClash, showUnit } from './units.js';
-import { t } from './i18n.js?v=20261224';
+import { splitUnit, boxContext, unitClash, showUnit } from './units.js?v=20261224b';
+import { t } from './i18n.js?v=20261224b';
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 // A typed fraction ("10/24", "1 6/8") must be in its simplest form.

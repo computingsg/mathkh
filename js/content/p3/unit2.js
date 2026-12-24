@@ -143,7 +143,7 @@ const t04 = {
       hint: 'Read the scale at the top of the water.',
       solution: ['The water reaches the 800 mark: <b>800 mL</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'How many 1 cm cubes make this solid? What is its volume?',
-      art: isoCubes([[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]], { maxw: 200 }),
+      art: isoCubes([[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]], { label: 'A flat layer of small cubes: 3 along the front and 2 deep', maxw: 200 }),
       template: '{0} cm³', blanks: [{ answer: 6 }],
       hint: 'Count the cubes: 2 rows of 3.',
       solution: ['2 rows of 3 cubes = 6 cubes', 'Volume = <b>6 cm³</b>'] },

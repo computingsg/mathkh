@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // English and Khmer names are both understood in both languages, and so are Khmer digits.
 import { khDigits } from './format.js';
-import { t } from './i18n.js?v=20261224';
+import { t } from './i18n.js?v=20261224b';
 const sq = w => [w + 'ការ៉េ', w + 'ការេ'];
 export const UNITS = {
   $: ['$', 'us$', 'usd', 'dollar', 'dollars', 'ដុល្លារ'], cents: ['¢', 'cent', 'cents', 'សេន'], riel: ['riel', 'riels', 'khr', '៛', 'រៀល'], '%': ['%', 'percent', 'per cent', 'ភាគរយ'],
@@ -43,7 +43,7 @@ export function splitUnit(raw) {
   return { num: m[1], unit: known || '', word: known ? '' : word };
 }
 
-const plain = s => s.replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+const plain = s => s.replace(/\s+/g, ' ').replace(/ ?<br *\/?> ?/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
 // What is printed around each answer box: { before, after, unit } by blank number.
 export function boxContext(q) {
   const tpl = String(q.template || ''), out = [];
@@ -51,9 +51,10 @@ export function boxContext(q) {
   toks.forEach((t, k) => {
     const prevEnd = k ? toks[k - 1].index + toks[k - 1][0].length : 0;
     const before = plain(tpl.slice(prevEnd, t.index)), after = plain(tpl.slice(t.index + t[0].length, toks[k + 1]?.index ?? tpl.length));
-    // "{0}   g = {1}": this g is the name of the next box, not grams
-    const w = tidy(after).match(/^\s*([a-z°¢²³/%]+)(?!\s*=)(?![a-z])/);
-    const unit = /\$\s*$/.test(before) ? '$' : /៛\s*$/.test(before) ? 'riel' : (w && ALIAS.get(w[1])) || (/^\s*៛/.test(after) ? 'riel' : khmerUnit(after.trim()));
+    // Only a word right beside the box can be its unit: after a wide gap comes the next box's label ("g = "), and "five {0}s" is a plural.
+    const near = after.split('\n')[0], beside = /^\s{2}/.test(near) ? '' : near.trim();
+    const w = /^s(?![\w/])/.test(near) ? null : tidy(beside).match(/^([a-z°¢²³/%]+)/);
+    const unit = /\$\s*$/.test(before) ? '$' : /៛\s*$/.test(before) ? 'riel' : (w && ALIAS.get(w[1])) || (/^៛/.test(beside) ? 'riel' : khmerUnit(beside));
     for (const i of t[1].split(',')) out[+i] = { before, after, unit: q.blanks?.[i]?.unit ?? unit };
   });
   return out;

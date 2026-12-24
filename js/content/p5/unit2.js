@@ -546,7 +546,7 @@ function machine(a, b, rule, out) {
     <rect x="14" y="26" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 47, 0, a, { size: 16 })}
     <rect x="14" y="66" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 87, 0, b, { size: 16 })}
     <path d="M76 41 h18 M76 81 h18 M248 60 h20" stroke="${INK}" stroke-width="3" marker-end=""/>
-    <rect x="270" y="42" width="60" height="36" rx="10" fill="#3dbb6b" stroke="${INK}" stroke-width="2.5"/>${T(300, 66, 0, out, { size: 17, fill: '#fff' })}`, 'Code machine', 'style="max-width:380px"');
+    <rect x="270" y="42" width="60" height="36" rx="10" fill="#3dbb6b" stroke="${INK}" stroke-width="2.5"/>${T(300, 66, 0, out, { size: 17, fill: '#fff' })}`, `Code machine: ${a} and ${b} go in, the rule is ${rule}, ${out} comes out`, 'style="max-width:380px"');
 }
 
 /* ===================== Topic 8: Make-Your-Own Operations ===================== */

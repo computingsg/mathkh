@@ -21,9 +21,21 @@ function countAll(edges, from, blocked = []) {
     memo.set(k, v); return v; };
   return f;
 }
+// The same map in words: positions are (steps right, steps up) from A, so nothing is counted for the pupil.
+function describe(cells, { from, to, diag, cuts, blocked, marks, counts, fromLab, toLab }) {
+  const at = p => `(${p[0] - from[0]}, ${p[1] - from[1]})`, rows = new Map();
+  cells.forEach(([x, y]) => rows.set(y, [...(rows.get(y) || []), x + 1]));
+  const list = [...rows].sort((a, b) => a[0] - b[0]).map(([y, xs]) => `row ${y + 1} has squares ${xs.sort((a, b) => a - b).join(', ')}`).join('; ');
+  let s = `Street grid. Counting rows from the bottom and squares from the left, ${list}. Places are steps right, then steps up from ${fromLab}. ${toLab} is at ${at(to)}.`;
+  for (const [k, lab] of Object.entries(marks)) s += ` ${lab} is at ${at(k.split(',').map(Number))}.`;
+  if (blocked.length) s += ` Blocked crossings: ${blocked.map(at).join(', ')}.`;
+  for (const [a, b] of cuts) s += ` The street from ${at(a)} to ${at(b)} is closed.`;
+  if (diag.length) s += ` Extra diagonal streets cross ${diag.length} of the squares: ${diag.map(d => `column ${d[0] + 1}, row ${d[1] + 1}`).join('; ')}.`;
+  return s + (counts ? ' The number of routes is written at each crossing.' : '');
+}
 // Draw a route map. Counts (if asked) are computed, not typed in, so they always match the picture.
-function routeMap(cells, { from = [0, 0], to, diag = [], cuts = [], blocked = [], marks = {}, counts = false, holes = [], scale = 46, maxw = 330, label = 'route map', fromLab = 'A', toLab = 'B' } = {}) {
-  const F = fig({ scale, pad: 30, maxw, label });
+function routeMap(cells, { from = [0, 0], to, diag = [], cuts = [], blocked = [], marks = {}, counts = false, holes = [], scale = 46, maxw = 330, label = '', fromLab = 'A', toLab = 'B' } = {}) {
+  const F = fig({ scale, pad: 30, maxw, label: label || describe(cells, { from, to, diag, cuts, blocked, marks, counts, fromLab, toLab }) });
   for (const [x, y] of holes) F.rect(x, y, 1, 1, { fill: '#9fd3ff', stroke: 'none', sw: 0 });
   const edges = edgesOf(cells, { diag, cuts });
   for (const [a, b] of edges) F.line(a, b, { sw: 2.2 });

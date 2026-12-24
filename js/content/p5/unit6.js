@@ -31,7 +31,7 @@ function areaModel(cols, rows, { k = 3, fills } = {}) {
   rows.forEach(([rh, rl], i) => { let x = 0; cols.forEach(([cw, cl], j) => { g += `<rect x="${40 + x}" y="${30 + y}" width="${cw * k}" height="${rh * k}" fill="${(fills && fills[i][j]) || C[(i * 2 + j) % C.length]}" stroke="${INK}" stroke-width="2"/>`; x += cw * k; }); y += rh * k; });
   let x = 0; cols.forEach(([cw, cl]) => { g += T(40 + x + cw * k / 2, 22, cl, { size: 13 }); x += cw * k; });
   y = 0; rows.forEach(([rh, rl]) => { g += T(34, 30 + y + rh * k / 2 + 5, rl, { size: 13, anchor: 'end' }); y += rh * k; });
-  return svg(`0 0 ${W + 60} ${H + 44}`, g, 'Area model', `style="max-width:${W + 80}px"`);
+  return svg(`0 0 ${W + 60} ${H + 44}`, g, `Area model: a rectangle split into parts. Along the top: ${cols.map(c => c[1]).join(', ')}. Down the side: ${rows.map(r => r[1]).join(', ')}`, `style="max-width:${W + 80}px"`);
 }
 
 /* ===================== Topic 17: Drawing Diagrams to Calculate ===================== */

@@ -1,6 +1,7 @@
 // Grade 6 "Maths in Life": riel, dollars, and interest on savings.
 import { svg, T, INK } from './draw.js';
-import { isKm } from '../../i18n.js?v=20261224';
+import { dataTable } from '../../datatable.js';
+import { isKm } from '../../i18n.js?v=20261224b';
 
 // Drawing labels in the page's language. Khmer needs a Khmer typeface.
 const say = (en, km) => (isKm ? km : en);
@@ -17,7 +18,7 @@ function pie(parts, { label, hide = [] } = {}) {
     g += W(x, y, name, { size: 14 }) + T(x, y + 18, hide.includes(name) ? '?' : pc + '%', { size: 15 });
     a = b;
   });
-  return svg('30 10 240 240', g, label, 'style="max-width:300px"');
+  return svg('30 10 240 240', g, label, 'style="max-width:300px"') + dataTable(['Part', 'Share'], parts.map(([name, pc]) => [name, hide.includes(name) ? '?' : pc + '%']));
 }
 const MONTH = [[say('Food', 'អាហារ'), 50, '#ffd98a'], [say('School', 'សាលារៀន'), 20, '#a9d8ff'], [say('Travel', 'ធ្វើដំណើរ'), 18, '#ffb9b0'], [say('Savings', 'សន្សំ'), 12, '#a8e6c1']];
 

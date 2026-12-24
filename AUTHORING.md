@@ -189,3 +189,11 @@ The English in the `.js` files is the source; Khmer lives in JSON files, so Engl
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **Khmer:** every line in `SAY` and `SHOW` needs an entry in `js/i18n.js`; `tools/i18n/test.mjs` checks this.
 - **After changing `engine.js`, `store.js` or `i18n.js`:** change the `?v=` date in every import (`grep -rn "?v=2026" js index.html`), or returning visitors may get a mix of old and new files.
+
+## 18. Lesson pages: section links and data tables (December 2026, ported from mathsg section 17b)
+
+- **Section links:** `js/lesson.js` draws the strip that stays in view (example, key idea, current question). They are buttons, not `#` links, because the router uses the part after `#`.
+- **Graphs:** `dataTable()` in `js/datatable.js` adds "Read this graph as a table" under a graph. Put in it only what the graph shows, never the answer. Its words need Khmer in `js/i18n/labels.js`.
+- **Picture descriptions:** say what is drawn, with its numbers, and leave the reasoning to the pupil.
+- **Narrow phones:** check 320, 360 and 390 px in both languages. Nothing should be wider than the screen.
+- **After a deploy with new file addresses** (a new file or a new `?v=`): wait about a minute after GitHub reports success before opening the site, or Cloudflare may keep a "missing file" answer.
