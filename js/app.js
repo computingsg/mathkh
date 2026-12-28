@@ -14,9 +14,11 @@ import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, is
 import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main, tr);
 const SITE = 'KH Maths Thinkers';
 
@@ -74,7 +76,7 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6, built on the MoEYS mathematics curriculum. Questions and stories are set in Cambodia. Scene illustrations are AI-generated; Kiri and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -360,8 +362,8 @@ function renderProgress() {
 // ---------- For parents & teachers (English and Khmer versions) ----------
 const SEAPLM_LINK = 'https://www.unicef.org/cambodia/press-releases/cambodias-primary-schools-show-strong-improvements-learning-outcomes-inequality';
 const ALIGN_DOC = 'https://github.com/computingsg/mathkh/blob/main/docs/MOEYS-ALIGNMENT.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
-const MY = 'https://github.com/computingsg/mathmy';
+const ORIGINAL = 'https://computing.sg/mathsg/';
+const MY = 'https://computing.sg/mathmy/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathkh/issues';
 const ABOUT_EN = `

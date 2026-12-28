@@ -2,7 +2,7 @@
 
 Free, interactive maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6 (ថ្នាក់ទី១ ដល់ ថ្នាក់ទី៦), built
 on the MoEYS primary mathematics curriculum. In English, with a full **Khmer** (ភាសាខ្មែរ) toggle on every page.
-**Live site:** https://computingsg.github.io/mathkh/ (once GitHub Pages is enabled; the home page lists every grade)
+**Live site:** https://computing.sg/mathkh/ (the home page lists every grade)
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
 - 💡 **Remember**: the key ideas in a few sentences

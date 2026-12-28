@@ -30,7 +30,7 @@ function pile(n, k, { first = 0, color = '#ff8fb1' } = {}) {
   const draw = (cnt, c, gap) => { for (let i = 0; i < cnt; i++) { g += `<rect x="${x}" y="14" width="7" height="34" rx="3" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`; x += 10; } x += gap; };
   if (first) draw(first, '#ffc94a', 10);
   for (let r = 0; r < (n - first) / k; r++) draw(k, r % 2 ? color : '#7fd4cf', 10);
-  return svg(`0 0 ${x + 6} 62`, g + (first ? T(10 + first * 5, 60, 'first move', { size: 11 }) : ''), `${n} sticks in groups`, `style="max-width:${Math.min(380, x + 6)}px"`);
+  return svg(`0 0 ${x + 6} 62`, g + (first ? T(10, 60, 'first move', { size: 11, anchor: 'start' }) : ''), `${n} sticks in groups`, `style="max-width:${Math.min(380, x + 6)}px"`);
 }
 // Square tables in a row, each side seating `per` people
 function tables(n, per = 2) {
