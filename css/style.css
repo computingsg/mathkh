@@ -467,3 +467,25 @@ html:lang(km) .brand-text small{letter-spacing:0;text-transform:none}
 .num-note th,.num-note td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid var(--line)}
 .num-note thead th,.num-note thead td{border-top:0}
 .num-note code{white-space:nowrap;margin-right:6px;display:inline-block}
+
+/* ---- drawings and tables wider than the screen (js/wide.js) ---- */
+:has(> .sideways){min-width:0}
+.art:has(> .sideways){width:100%}
+.sideways.sideways{display:block;width:100%;min-width:0;max-width:100%}
+.sideways>.sideways-in.sideways-in{display:block;width:100%}
+.sideways-in{overflow-x:auto;overscroll-behavior-x:contain}
+.sideways.rest-hidden .sideways-in{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.sideways>.sideways-in>table.snug{display:table;max-width:none;overflow:visible}
+.tbl.snug,table.snug{font-size:15px}
+table.snug td,table.snug th{padding:5px 4px}
+.sideways-hint{display:none;margin:2px 0 0;font-size:14px;color:var(--ink-soft)}
+.sideways.can-slide>.sideways-hint{display:block}
+@media (max-width:560px){
+  /* a drawing beside a speaker or inside a solution uses the full width */
+  .step:has(.art-inline){flex-wrap:wrap;gap:6px 12px}
+  .step:has(.art-inline) .bubble{flex:1 0 100%;padding:12px 10px}
+  .solution{padding:12px 10px}
+  .solution li>svg,.solution li>table{margin-left:-22px;max-width:calc(100% + 22px)}
+  .solution li>.sideways.sideways{margin-left:-22px;width:calc(100% + 22px);max-width:none}
+  .opts:has(svg text){grid-template-columns:minmax(0,1fr)}
+}

@@ -286,6 +286,7 @@ export const KM = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'ខ្ញុំអាន {box} មិនបានទេ។ វាយតែលេខ ដូចជា <b>12</b>, <b>0.5</b> ឬ <b>3/4</b>។',
   'I cannot read that answer. Look at the example under the box.': 'ខ្ញុំអានចម្លើយនេះមិនបានទេ។ មើលឧទាហរណ៍នៅក្រោមប្រអប់។',
   'I cannot read {box}. Look at the example under the boxes.': 'ខ្ញុំអាន {box} មិនបានទេ។ មើលឧទាហរណ៍នៅក្រោមប្រអប់។',
+  'Slide sideways to see the rest': 'អូសទៅចំហៀង ដើម្បីមើលផ្នែកដែលនៅសល់',
   'How to type numbers': 'របៀបវាយលេខ',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'វាយចំនួនគត់ដោយប្រើតែតួលេខប៉ុណ្ណោះ។ កុំវាយក្បៀស ចំណុច ឬដកឃ្លា ដែលប្អូនឃើញនៅក្នុងចំនួនធំៗ។',
   'Accepted': 'ទទួលយក',

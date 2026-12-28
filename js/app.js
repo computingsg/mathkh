@@ -14,8 +14,10 @@ import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, is
 import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 const SITE = 'KH Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.
