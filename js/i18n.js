@@ -63,7 +63,7 @@ export async function translateCatalogs(levels) {
 // ---------- topic content ----------
 const files = {};
 const done = new Set();
-const loadLevel = level => (files[level] ||= fetch(`js/i18n/km/${level}.json`)
+const loadWords = id => (files[id] ||= fetch(`js/i18n/km/topics/${id}.json`)
   .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 export const isTranslated = id => !isKm || done.has(id);
 function setAt(obj, path, val) {
@@ -73,10 +73,10 @@ function setAt(obj, path, val) {
   if (typeof o[ks[ks.length - 1]] === 'string') o[ks[ks.length - 1]] = val;
 }
 // Swap the Khmer into one topic object (once). Resolves quietly to English if the file is missing.
-export async function translateTopic(id, topic, level) {
-  if (!isKm || !topic || done.has(id)) return;
-  let map = {};
-  try { map = (await loadLevel(level)) || {}; } catch { map = {}; }
+// `loading` is the promise of the topic, so that the topic and its words download at the same time.
+export async function translateTopic(id, loading) {
+  if (!isKm || done.has(id)) return;
+  const [topic, map] = await Promise.all([loading, loadWords(id)]);
   if (done.has(id)) return;
   for (const [p, s] of walk(topic, '', [])) {
     const e = map[id + '|' + p];
@@ -104,6 +104,8 @@ export const KM = {
   'Choose a grade': 'ជ្រើសរើសថ្នាក់',
   'All grades': 'គ្រប់ថ្នាក់',
   'Loading…': 'កំពុងផ្ទុក…',
+  'This page did not load. Check the internet connection, then try again.': 'ទំព័រនេះមិនបានផ្ទុកទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្ដងទៀត។',
+  'Try again': 'ព្យាយាមម្ដងទៀត',
   // lists
   'Coming soon': 'ឆាប់ៗនេះ',
   '{0} of 3 stars': 'ផ្កាយ {0} ក្នុងចំណោម 3',

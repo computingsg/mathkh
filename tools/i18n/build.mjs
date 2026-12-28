@@ -1,4 +1,4 @@
-// Builds js/i18n/km/<level>.json from the translator files in i18n/km/*.json.
+// Builds js/i18n/km/topics/<topic id>.json from the translator files in i18n/km/*.json.
 // Usage: node tools/i18n/build.mjs [--check i18n/km/p1-unit1.json]   (--check validates one file and writes nothing)
 // i18n/km/catalog.json (level and topic titles, English -> Khmer) is not built: the site fetches it as is.
 // Each output entry is key -> [hash of current English, Khmer]. The browser drops an entry whose hash no longer
@@ -10,7 +10,6 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const { TOPICS } = await import(ROOT + '/js/content/index.js');
 const en = {};
 for (const [tid, t] of Object.entries(TOPICS)) for (const [p, s] of walk(t, '', [])) en[tid + '|' + p] = s;
-const levelOf = tid => (tid.match(/^(p[1-6])/) || [, 'p4'])[1];
 const tokens = s => [
   ...(s.match(/\{[^}]*\}/g) || []),
   ...(s.match(/\[\[[^\]]*\]\]/g) || []),
@@ -33,13 +32,14 @@ for (const f of files) {
     if (tokens(e) !== tokens(ms)) { bad++; console.log(`MARKUP MISMATCH ${f}: ${k}\n  en: ${tokens(e)}\n  ms: ${tokens(ms)}`); continue; }
     if (nums(e) !== nums(ms)) { warn++; if (check) console.log(`NUMBERS DIFFER (check) ${k}\n  en: ${nums(e)}\n  ms: ${nums(ms)}`); }
     ok++;
-    (out[levelOf(k)] ||= {})[k] = [hash(e), ms];
+    (out[k.split('|')[0]] ||= {})[k] = [hash(e), ms];
   }
   for (const k of Object.keys(en)) if (tids.has(k.split('|')[0]) && !(k in tr)) { missing++; if (check) console.log(`MISSING ${k}`); }
 }
 if (!check) {
-  fs.mkdirSync(ROOT + '/js/i18n/km', { recursive: true });
-  for (const [lv, o] of Object.entries(out)) fs.writeFileSync(`${ROOT}/js/i18n/km/${lv}.json`, JSON.stringify(o));
+  fs.rmSync(ROOT + '/js/i18n/km/topics', { recursive: true, force: true });
+  fs.mkdirSync(ROOT + '/js/i18n/km/topics', { recursive: true });
+  for (const [id, o] of Object.entries(out)) fs.writeFileSync(`${ROOT}/js/i18n/km/topics/${id}.json`, JSON.stringify(o));
   const total = Object.keys(en).length;
   console.log(`coverage: ${ok} of ${total} strings translated (${(100 * ok / total).toFixed(1)}%)`);
 }

@@ -1,7 +1,7 @@
 // Checks the Khmer layer. Usage: node tools/i18n/test.mjs
 //  1. js/walk.js (browser) and tools/i18n/walk.mjs (build) find the same strings and hashes.
 //  2. i18n/km/catalog.json has a Khmer entry for every catalog title and blurb, and no stale ones.
-//  3. Every js/i18n/km/<level>.json (if built) parses, and each key names a real string of a topic in that level.
+//  3. Every topic has a js/i18n/km/topics/<topic id>.json that parses, and each key in it names a real string of that topic.
 //  4. Every UI string the shell passes to t('…') has a Khmer entry in js/i18n.js.
 import fs from 'fs';
 import path from 'path';
@@ -24,31 +24,30 @@ for (const [tid, t] of Object.entries(TOPICS)) {
 // 2. catalog
 const cat = JSON.parse(fs.readFileSync(ROOT + '/i18n/km/catalog.json', 'utf8'));
 const want = new Set();
-const levelOfTopic = {};
-for (const [lv, f] of [['p1', 'p1/catalog.js'], ['p2', 'p2/catalog.js'], ['p3', 'p3/catalog.js'], ['p4', 'catalog.js'], ['p5', 'p5/catalog.js'], ['p6', 'p6/catalog.js']]) {
+for (const f of ['p1/catalog.js', 'p2/catalog.js', 'p3/catalog.js', 'catalog.js', 'p5/catalog.js', 'p6/catalog.js']) {
   const { PARTS, UNITS } = await import(ROOT + '/js/content/' + f);
   for (const p of PARTS) for (const k of ['title', 'blurb', 'tag']) if (p[k]) want.add(p[k]);
   for (const u of UNITS) {
     for (const k of ['title', 'kicker', 'chapter']) if (u[k]) want.add(u[k]);
-    for (const t of u.topics) { want.add(t.title); levelOfTopic[t.id] = lv; }
+    for (const t of u.topics) want.add(t.title);
   }
 }
 for (const s of want) if (typeof cat[s] !== 'string' || !cat[s].trim()) fail(`catalog.json has no Khmer for "${s}"`);
 for (const k of Object.keys(cat)) if (!want.has(k)) console.log(`note: catalog.json entry not used: "${k}"`);
 
 // 3. built content files
-const dir = ROOT + '/js/i18n/km';
+const dir = ROOT + '/js/i18n/km', words = dir + '/topics';
 let files = 0, keys = 0, stale = 0;
-if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+for (const tid of Object.keys(TOPICS)) if (!fs.existsSync(`${words}/${tid}.json`)) fail(`topics/${tid}.json is missing: run node tools/i18n/build.mjs`);
+if (fs.existsSync(words)) for (const f of fs.readdirSync(words)) {
   files++;
-  const lv = f.replace(/\.json$/, '');
   let d;
-  try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { fail(`${f} does not parse: ${e.message}`); continue; }
+  try { d = JSON.parse(fs.readFileSync(path.join(words, f), 'utf8')); } catch (e) { fail(`${f} does not parse: ${e.message}`); continue; }
   for (const [k, v] of Object.entries(d)) {
     keys++;
     const tid = k.split('|')[0];
     if (!(k in en)) { fail(`${f}: unknown key ${k}`); continue; }
-    if ((levelOfTopic[tid] || (tid.match(/^(p[1-6])/) || [, 'p4'])[1]) !== lv) fail(`${f}: ${k} belongs to another level`);
+    if (tid + '.json' !== f) fail(`${f}: ${k} belongs to another topic`);
     if (!Array.isArray(v) || v.length !== 2 || typeof v[1] !== 'string' || !v[1].trim()) { fail(`${f}: ${k} is not [hash, text]`); continue; }
     if (v[0] !== W1.hash(en[k])) stale++;
   }

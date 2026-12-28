@@ -189,6 +189,7 @@ The English in the `.js` files is the source; Khmer lives in JSON files, so Engl
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **Khmer:** every line in `SAY` and `SHOW` needs an entry in `js/i18n.js`; `tools/i18n/test.mjs` checks this.
 - **After changing `engine.js`, `store.js` or `i18n.js`:** change the `?v=` date in every import (`grep -rn "?v=2026" js index.html`), or returning visitors may get a mix of old and new files.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date. The local words are built the same way, one file per topic, in `js/i18n/km/topics/`.
 
 ## 18. Lesson pages: section links and data tables (December 2026, ported from mathsg section 17b)
 
