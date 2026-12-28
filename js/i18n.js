@@ -2,7 +2,7 @@
 //  - The choice is kept in localStorage ('kmt-lang'); ?lang=km or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Khmer version of a UI string in Khmer mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/km/catalog.json (English → Khmer), applied once at startup.
-//  - Topic content: js/i18n/km/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/km/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Khmer]; a stale or missing entry leaves the English in place.
 import { walk, hash } from './walk.js';
 
@@ -104,6 +104,7 @@ export const KM = {
   'Choose a grade': 'ជ្រើសរើសថ្នាក់',
   'All grades': 'គ្រប់ថ្នាក់',
   'Loading…': 'កំពុងផ្ទុក…',
+  'Other countries: {0}': 'ប្រទេសផ្សេងទៀត៖ {0}',
   'This page did not load. Check the internet connection, then try again.': 'ទំព័រនេះមិនបានផ្ទុកទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្ដងទៀត។',
   'Try again': 'ព្យាយាមម្ដងទៀត',
   // lists

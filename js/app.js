@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever engine.js, store.js or i18n.js changes.
-import { renderQuestion } from './engine.js?v=20261228b';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228b';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228b';
-import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228b';
+import { renderQuestion } from './engine.js?v=20261228c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
+import { t as tr, isKm, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
 import { khmerDigitsOn, setKhmerDigits } from './digits.js';
 import * as A from './art.js';
 
@@ -28,7 +28,7 @@ const LEVELS = {
   p6: { key: 'p6', label: tr('Grade 6'), home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
 };
 await translateCatalogs(Object.values(LEVELS)); // Khmer titles and blurbs, before anything copies them
-if (isKm) (await import('./labels.js?v=20261228b')).startLabels(); // Khmer words inside the drawings
+if (isKm) (await import('./labels.js?v=20261228c')).startLabels(); // Khmer words inside the drawings
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 
@@ -71,7 +71,8 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Cambodian pupils from Grade 1 to Grade 6, built on the MoEYS mathematics curriculum. Questions and stories are set in Cambodia. Scene illustrations are AI-generated; Kiri and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
 

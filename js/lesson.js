@@ -1,6 +1,6 @@
 // The strip of section links that stays in view on a lesson page: worked example, key idea, current question.
 // The site's router uses the address after "#", so these are buttons that move focus, not links.
-import { t } from './i18n.js?v=20261228b';
+import { t } from './i18n.js?v=20261228c';
 let stop = null;
 
 export function clearSectionNav() { stop?.(); stop = null; document.body.classList.remove('in-lesson'); }
