@@ -1,6 +1,6 @@
 // Unit 1 · Number Sense — original content, Cambodian context.
 import * as A from '../art.js';
-import { frac } from '../format.js';
+import { frac, fmt } from '../format.js';
 const { svg, kid, leo } = A;
 
 const rd = d => `<span class="rd">${d}</span>`;           // a single dotted digit (raw HTML)
@@ -17,9 +17,13 @@ function divSteps(a, b, n, note = '') {
   return `<table class="tbl"><thead><tr><th>Divide</th><th>Digit</th><th>Left over</th></tr></thead><tbody>${rows}</tbody></table>${note ? `<small>${note}</small>` : ''}`;
 }
 function placeTable(rows) {
-  // rows: [label, [digits...]]
+  // rows: [label, [digits...], index of the digit that decides]
+  // The place names stand upright and the cells shrink on narrow screens, so that every column fits on a phone.
   const cols = ['ones', '.', 'tenths', 'hundredths', 'thousandths', '4th place'];
-  return `<table class="tbl"><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, ds, hi]) => `<tr><th>${l}</th>${ds.map((d, i) => `<td class="${hi === i ? 'hl' : ''}">${d}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const pad = 'style="padding:6px clamp(1px, 2vw - 5px, 10px)"';
+  const head = cols.map(c => `<th ${pad}><span style="writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.1">${c}</span></th>`).join('');
+  const row = ([l, ds, hi]) => `<tr><th ${pad}>${fmt(l)}</th>${ds.map((d, i) => `<td ${pad} class="${hi === i ? 'hl' : ''}">${d}</td>`).join('')}</tr>`;
+  return `<table class="tbl" style="font-size:clamp(13px, 4vw, 17px)"><thead><tr><th></th>${head}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`;
 }
 
 /* ===================== Topic 1 ===================== */
