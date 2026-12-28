@@ -58,8 +58,8 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
 // decimal commas, thousands, units and Khmer digits and words
-pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answer: 2.5 }, '២,៥', true], [{ answer: 0.125 }, '0,125', true], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1,200 riel', true],
-  [{ answer: 1234567 }, '1,234,567', true], [{ answer: 1234.5 }, '1,234.5', true], [{ answer: 123 }, '1,2,3', false], [{ answer: 14000 }, '១៤,០០០ រៀល', true],
+pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answer: 2.5 }, '២,៥', true], [{ answer: 0.125 }, '0,125', true], [{ answer: 1200 }, '1,200', false], [{ answer: 1200 }, '1,200 riel', false],
+  [{ answer: 1234567 }, '1,234,567', false], [{ answer: 1234.5 }, '1,234.5', false], [{ answer: 123 }, '1,2,3', false], [{ answer: 14000 }, '១៤,០០០ រៀល', false],
   [{ answer: 50 }, '50%', true], [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 12 }, '12 ម៉ែត្រការ៉េ', true], [{ answer: 12 }, '12 mm', true], [{ answer: 3 }, '3 ខែ', true], [{ answer: 3 }, '3 weeks', true], [{ answer: 3 }, '3 days', true],
   [{ kind: 'set', answer: [3, 5] }, '៣ ឬ ៥', true], [{ kind: 'pair', answer: [2, 5] }, '2 និង 5', true], [{ answer: 0.5 }, '១០/២០', false], [{ answer: 0.5 }, '១/២', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
@@ -90,8 +90,8 @@ const marks = [
   ['{0} cm', one(300), ['3 m'], 'nearly', 'unit', 'cm', ''], ['{0} kg', one(80), ['80 kg'], '', '', '', ''], ['{0} pupils', one(20), ['20 pupils.'], '', '', '', ''], ['{0} pupils', one(20), ['20 apples'], 'entry', 'syntax', 'just the number', ''],
   ['{0}', [{ kind: 'expr', answer: '3x-4', simplified: true }], ['-(4-3x)'], 'nearly', 'brackets', 'brackets', ''],
   // riel, dollars, Khmer units and Khmer digits
-  ['{0} kg', one(1.125), ['1,125 kg'], '', '', '', ''], ['{0} kg', one(1125), ['1,125 kg'], '', '', '', ''], ['{0} kg', one(1.125), ['11,25'], 'value', 'value', '', ''],
-  ['{0} riel', one(8000), ['8,000៛'], '', '', '', ''], ['{0} riel', one(8000), ['៛8,000'], '', '', '', ''], ['{0} riel', one(8000), ['៨,០០០ រៀល'], '', '', '', ''], ['{0} riel', one(8000), ['$8,000'], 'nearly', 'unit', 'riel', ''],
+  ['{0} kg', one(1.125), ['1,125 kg'], '', '', '', ''], ['{0} kg', one(1125), ['1,125 kg'], 'entry', 'sep', '20000', ''], ['{0} kg', one(1.125), ['11,25'], 'value', 'value', '', ''],
+  ['{0} riel', one(8000), ['8,000៛'], 'entry', 'sep', '20000', ''], ['{0} riel', one(8000), ['៛8,000'], 'entry', 'sep', '20000', ''], ['{0} riel', one(8000), ['៨,០០០ រៀល'], 'entry', 'sep', '20000', ''], ['{0} riel', one(8000), ['$8,000'], 'entry', 'sep', '20000', ''],
   ['{0} រៀល', one(8000), ['8000 riel'], '', '', '', ''], ['{0} រៀល', one(8000), ['8000 ដុល្លារ'], 'nearly', 'unit', 'riel', ''], ['${0}', one(4.5), ['US$4,50'], '', '', '', ''], ['${0}', one(4.5), ['4.5 riel'], 'nearly', 'unit', 'dollars', ''],
   ['{0} នាទី', one(30), ['30 min'], '', '', '', ''], ['{0} នាទី', one(30), ['30 វិនាទី'], 'nearly', 'unit', 'minutes', ''], ['{0} m²', one(12), ['12 ម៉ែត្រការ៉េ'], '', '', '', ''], ['{0} m²', one(12), ['12 ម៉ែត្រ'], 'nearly', 'unit', 'm²', ''],
   ['{0} នាក់កំពុងកុហក', one(3), ['3 នាក់'], '', '', '', ''], ['{0} នាក់', one(3), ['3 ក្បាល'], 'entry', 'syntax', 'just the number', ''],
@@ -150,6 +150,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

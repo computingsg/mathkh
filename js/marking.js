@@ -1,8 +1,9 @@
 // Marking: pure functions, no page needed (tests.mjs uses the same ones).
 // diagnose() says what is wrong with each answer box; feedback() turns that into words for the pupil.
 import { khDigits, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
-import { splitUnit, boxContext, unitClash, showUnit } from './units.js?v=20261228c';
-import { t } from './i18n.js?v=20261228c';
+import { splitUnit, boxContext, unitClash, showUnit } from './units.js?v=20261229a';
+import { t } from './i18n.js?v=20261229a';
+import { grouped, ungroup, pointDecimal } from './numbers.js?v=20261229a';
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 // A typed fraction ("10/24", "1 6/8") must be in its simplest form.
@@ -34,7 +35,7 @@ export function answerShow(b) {
 const num = a => (typeof a === 'number' ? a : parseNum(a));
 // One box. why: '' right · 'value' wrong value · 'form' equal but not simplest · 'brackets' equal but not expanded
 //               'unit' contradicts the unit asked for · 'zero' denominator 0 · 'syntax' cannot be read
-export function diagnoseBlank(b, val, box) {
+function judge(b, val, box) {
   val = khDigits(val);
   const answers = [].concat(b.answer);
   if (b.kind === 'text') return answers.some(a => norm(a) === norm(val)) ? '' : 'value';
@@ -58,10 +59,16 @@ export function diagnoseBlank(b, val, box) {
   const typed = splitUnit(val), v = parseNum(typed.num), clash = unitClash(typed, box);
   if (!isFinite(v) || clash === 'word') return 'syntax';
   if (clash) return 'unit';
-  // "1,125" can be 1125 or, with a decimal comma, 1.125: either reading may be the answer
-  const also = /^[-−–]?\d{1,3},\d{3}$/.test(typed.num.trim()) ? parseNum(typed.num.replace(',', '.')) : v;
-  if (!answers.some(a => sameNum(v, num(a)) || sameNum(also, num(a)))) return 'value';
+  if (!answers.some(a => sameNum(v, num(a)))) return 'value';
   return notSimplest(typed.num) ? 'form' : '';
+}
+// The rules for typing numbers come first (see numbers.js): 20,000 is not accepted for 20000, and 0,5 is read as 0.5.
+export function diagnoseBlank(b, val, box) {
+  if (b.kind === 'text') return judge(b, val, box);
+  const typed = khDigits(val);
+  if (grouped(typed, b)) return 'sep';
+  const why = judge(b, pointDecimal(typed, b), box), whole = ungroup(typed);
+  return why === 'value' && !b.kind && whole !== typed && ['', 'form'].includes(judge(b, whole, box)) ? 'sep' : why; // "1,200/3" for 400
 }
 export const checkBlank = (b, val, box) => diagnoseBlank(b, val, box) === '';
 
@@ -71,6 +78,7 @@ export function diagnose(q, resp) {
   const ctx = boxContext(q), whys = q.blanks.map((b, i) => diagnoseBlank(b, resp[i], ctx[i]));
   for (const [, a, b] of String(q.template || '').matchAll(/\{(?:f:|m:\d+,)(\d+),(\d+)\}/g)) {
     const n = parseNum(resp[a]), d = parseNum(resp[b]);
+    if (whys[a] === 'sep' || whys[b] === 'sep') continue;
     if (d === 0) { whys[b] = 'zero'; continue; }
     if (!whys[a] && !whys[b]) continue;
     const an = num([].concat(q.blanks[a].answer)[0]), ad = num([].concat(q.blanks[b].answer)[0]);
@@ -78,7 +86,7 @@ export function diagnose(q, resp) {
   }
   const has = w => whys.includes(w);
   // Only a wrong value uses up a try. The rest can be put right without new thinking about the question.
-  const kind = !whys.some(Boolean) ? '' : has('value') ? 'value' : has('zero') || has('syntax') ? 'entry' : 'nearly';
+  const kind = !whys.some(Boolean) ? '' : has('value') ? 'value' : has('zero') || has('syntax') || has('sep') ? 'entry' : 'nearly';
   return { ok: !kind, whys, kind, units: ctx.map(c => c?.unit || '') };
 }
 export function checkQuestion(q, resp) {
@@ -98,6 +106,7 @@ export const SAY = {
   unit: ['Check the <b>unit</b>. This answer is in <b>{unit}</b>.', 'Check the <b>unit</b> of {box}. It is in <b>{unit}</b>.'],
   noUnit: ['Check the <b>unit</b>. This answer does not use the one you typed.', 'Check the <b>unit</b> of {box}. It does not use the one you typed.'],
   zero: ['The denominator cannot be <b>0</b>: nothing can be shared into zero equal parts.', '{box}: the denominator cannot be <b>0</b>, because nothing can be shared into zero equal parts.'],
+  sep: ['Check how you typed the number. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.', 'Check how you typed {box}. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.'],
   syntax: ['I cannot read that answer. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.', 'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.'],
   syntaxKind: ['I cannot read that answer. Look at the example under the box.', 'I cannot read {box}. Look at the example under the boxes.'],
   right: ['', '{box} is right.'],

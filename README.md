@@ -54,7 +54,8 @@ The **EN | ខ្មែរ** switch in the top bar saves the choice in `localSto
 `?lang=km` (or `?lang=en`) sets it once. Khmer text uses Kantumruy Pro / Noto Sans Khmer (Google Fonts) with a taller
 line height. Numbers are stored in Western digits. The **១២៣ / 123** button in the header shows every number on the page,
 including diagram labels, in Khmer digits (`js/digits.js`, kept in localStorage `kmt-digits`, off by default, works in both
-languages). Children may type Western or Khmer digits, and a decimal point or a decimal comma, at any time.
+languages). Children may type Western or Khmer digits, and a decimal point or a decimal comma, at any time. A big number is
+typed with digits only: `20000`, not `20,000`, `20.000` or `20 000` (`js/numbers.js`).
 Answer checking is the same in both languages. A bare number is always fine; a typed unit, in English or Khmer (`$`, `riel`, `៛`, `រៀល`, `cm`, `នាទី`), must be the one the question asks for (`js/units.js`).
 
 How the Khmer text gets to the page:

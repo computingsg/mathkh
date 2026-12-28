@@ -43,7 +43,8 @@ in use: notes are 100, 200, 500, 1,000, 2,000, 5,000, 10,000, 20,000, 50,000 and
    - Do not mix riel and dollars in one question unless it is an exchange question (then use 4,000 riel = $1).
 3. Write riel as `2,000 riel` in English prose (number, space, "riel"; plural stays "riel"). Do not put `៛` right next to
    an answer box. Coins → notes ("coins" in Malaysia/Singapore contexts become "notes", or "riel notes").
-4. Answer boxes ignore `$`, `riel`, `៛`, `រៀល`, `ដុល្លារ` and commas, so `2,000 riel` and `2000` are both accepted.
+4. Answer boxes ignore `$`, `riel`, `៛`, `រៀល`, `ដុល្លារ`, so `2000 riel` and `2000` are both accepted. `2,000`, `2.000` and
+   `2 000` are not: big numbers are typed with digits only.
 
 ### Levels, school, names, places
 - **Levels:** Year 4 / Tahun 4 / Primary 4 → **Grade 4**. Form 1 / Secondary → **Grade 7** / lower secondary. KSSR → the

@@ -458,3 +458,12 @@ html:lang(km) .brand-text small{letter-spacing:0;text-transform:none}
 @media (max-width:560px){.q-art:has(>table),.q-prompt:has(>table){overflow-x:auto}}
 .part-head>div{min-width:0;overflow-wrap:break-word}
 @media (max-width:350px){.part-head{flex-wrap:wrap}}
+
+/* ---- how to type numbers (js/numbers.js) ---- */
+.num-note{margin-bottom:18px;padding:14px 20px}
+.num-note summary{cursor:pointer;font-weight:800}
+.num-note p{margin:10px 0}
+.num-note table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.num-note th,.num-note td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid var(--line)}
+.num-note thead th,.num-note thead td{border-top:0}
+.num-note code{white-space:nowrap;margin-right:6px;display:inline-block}
