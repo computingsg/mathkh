@@ -67,7 +67,7 @@ How the Khmer text gets to the page:
    then
    ```
    node tools/i18n/build.mjs --check i18n/km/p1-unit1.json   # check one file (markup, numbers, missing keys)
-   node tools/i18n/build.mjs                                  # build js/i18n/km/p1.json … p6.json
+   node tools/i18n/build.mjs                                  # build js/i18n/km/topics/<topic id>.json
    ```
    Each built entry is `"<topicId>|<path>": [hash of the English, Khmer]`. A missing or stale translation (the English
    changed since) simply stays in English.
