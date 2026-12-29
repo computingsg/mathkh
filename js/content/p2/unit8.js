@@ -289,7 +289,7 @@ const L5 = {
       template: '{0}', blanks: [{ answer: 64 }], hint: 'Double 32.', solution: ['2, 4, 8, 16, 32, <b>64</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'How many folds give <b>16</b> layers?',
       template: '{0} folds', blanks: [{ answer: 4 }], hint: '2, 4, 8, 16.', solution: ['<b>4</b> folds.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A stack of <b>10</b> sheets of paper is <b>1 mm</b> thick. A single sheet is folded <b>7</b> times. Is the folded paper thicker or thinner than 1 cm (10 mm)? Give its thickness.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A stack of <b>10</b> sheets of paper is <b>1 mm</b> thick. A single sheet is folded <b>7</b> times. How many layers does it have? Is it thicker or thinner than 1 cm (10 mm)?',
       template: '{0} layers', blanks: [{ answer: 128 }], hint: '7 folds = 128 layers. 10 layers = 1 mm.', solution: ['7 folds: <b>128</b> layers.', '128 layers is about 13 mm: thicker than 1 cm!'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A rumour starts with <b>1</b> person. Each hour, everyone who knows it tells <b>one</b> new person. How many people know it after <b>5</b> hours?',
       template: '{0} people', blanks: [{ answer: 32 }], hint: 'The number of people doubles each hour.', solution: ['1 → 2 → 4 → 8 → 16 → <b>32</b>.'] },
